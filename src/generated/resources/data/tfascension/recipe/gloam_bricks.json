@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": {
+      "item": "twilightforest:castle_brick"
+    },
+    "F": {
+      "item": "tfascension:gloamsteel_fragment"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BFB",
+    "BBB"
+  ],
+  "result": {
+    "count": 8,
+    "id": "tfascension:gloam_bricks"
+  }
+}

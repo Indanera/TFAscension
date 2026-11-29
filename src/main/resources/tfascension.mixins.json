@@ -1,0 +1,34 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.indanera.tfascension.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockCollisionsMixin",
+    "ControlledSpawningStructureMixin",
+    "FinalCastleBridgeMixin",
+    "FinalCastleDamagedTowerMixin",
+    "FinalCastleDungeonEntranceMixin",
+    "FinalCastleDungeonExitMixin",
+    "FinalCastleDungeonRoomMixin",
+    "FinalCastleDungeonStepsMixin",
+    "FinalCastleForgeRoomMixin",
+    "FinalCastleMainComponentMixin",
+    "FinalCastleMazeTowerMixin",
+    "FinalCastleMuralMixin",
+    "FinalCastleRoof13ConicalMixin",
+    "FinalCastleRoof13CrenellatedMixin",
+    "FinalCastleRoof13PeakedMixin",
+    "FinalCastleStairTowerMixin",
+    "DungeonRoomInvoker",
+    "LandmarkStructureMixin",
+    "ProgressionStructureMixin",
+    "StructurePieceInvoker"
+  ],
+  "client": [
+    "client.GameRendererPickMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

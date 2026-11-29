@@ -1,0 +1,28 @@
+{
+  "values": [
+    "tfascension:gloam_bricks",
+    "tfascension:cracked_gloam_bricks",
+    "tfascension:chiseled_gloam_bricks",
+    "tfascension:gloam_brick_stairs",
+    "tfascension:gloam_brick_slab",
+    "tfascension:gloam_brick_wall",
+    "tfascension:gloamsteel_block",
+    "tfascension:bell_bronze_block",
+    "tfascension:dawn_lamp",
+    "tfascension:yellow_rune_anchor",
+    "tfascension:blue_rune_anchor",
+    "tfascension:pink_rune_anchor",
+    "tfascension:chronicle_lectern",
+    "tfascension:pedestal_of_ascension",
+    "tfascension:great_bell",
+    "tfascension:regent_throne",
+    "tfascension:regent_trophy",
+    "tfascension:rune_barrier",
+    "tfascension:dissolved_field",
+    "tfascension:sentry_floorboard",
+    "tfascension:star_atlas",
+    "tfascension:echo_bell",
+    "tfascension:moth_lantern",
+    "tfascension:ember_brazier"
+  ]
+}

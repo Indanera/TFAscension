@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "tfascension:gloam_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "tfascension:gloam_brick_slab"
+  }
+}

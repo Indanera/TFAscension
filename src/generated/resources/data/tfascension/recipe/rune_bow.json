@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "item": "tfascension:gloamsteel_ingot"
+    },
+    "R": {
+      "item": "tfascension:pink_rune_shard"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    " IS",
+    "R S",
+    " IS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "tfascension:rune_bow"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tfascension:gloamsteel_fragment"
+    },
+    {
+      "item": "tfascension:gloamsteel_fragment"
+    },
+    {
+      "item": "tfascension:gloamsteel_fragment"
+    },
+    {
+      "item": "tfascension:gloamsteel_fragment"
+    },
+    {
+      "item": "twilightforest:knightmetal_ingot"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "tfascension:gloamsteel_ingot"
+  }
+}

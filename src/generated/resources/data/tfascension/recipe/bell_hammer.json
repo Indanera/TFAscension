@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "tfascension:bell_bronze_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BSB",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "tfascension:bell_hammer"
+  }
+}

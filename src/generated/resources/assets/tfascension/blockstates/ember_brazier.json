@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "glowing=false": {
+      "model": "tfascension:block/ember_brazier"
+    },
+    "glowing=true": {
+      "model": "tfascension:block/ember_brazier_glowing"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "tfascension:gloamsteel_ingot"
+  },
+  "base": {
+    "item": "twilightforest:knightmetal_chestplate"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfascension:dawn_chestplate"
+  },
+  "template": {
+    "item": "tfascension:dawn_upgrade_template"
+  }
+}

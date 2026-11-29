@@ -1,0 +1,35 @@
+{
+  "parent": "tfascension:ascension/root",
+  "display": {
+    "icon": {
+      "id": "tfascension:bell_bronze_ingot",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.tfascension.bellwarden"
+    },
+    "description": {
+      "translate": "advancement.tfascension.bellwarden.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "tfascension:bellwarden"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

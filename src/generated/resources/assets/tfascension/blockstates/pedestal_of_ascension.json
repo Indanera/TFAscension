@@ -1,0 +1,73 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "tfascension:block/pedestal_of_ascension"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/pedestal_gem_lich_on"
+      },
+      "when": {
+        "lich": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/pedestal_gem_lich_off"
+      },
+      "when": {
+        "lich": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/pedestal_gem_hydra_on"
+      },
+      "when": {
+        "hydra": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/pedestal_gem_hydra_off"
+      },
+      "when": {
+        "hydra": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/pedestal_gem_ur_ghast_on"
+      },
+      "when": {
+        "ur_ghast": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/pedestal_gem_ur_ghast_off"
+      },
+      "when": {
+        "ur_ghast": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/pedestal_gem_snow_queen_on"
+      },
+      "when": {
+        "snow_queen": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/pedestal_gem_snow_queen_off"
+      },
+      "when": {
+        "snow_queen": "false"
+      }
+    }
+  ]
+}

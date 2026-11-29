@@ -1,0 +1,6 @@
+{
+  "parent": "tfascension:block/rune_pylon",
+  "textures": {
+    "crystal": "tfascension:block/yellow_rune_anchor"
+  }
+}

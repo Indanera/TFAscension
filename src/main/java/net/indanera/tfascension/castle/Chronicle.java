@@ -1,0 +1,46 @@
+package net.indanera.tfascension.castle;
+
+import net.indanera.tfascension.registry.ModDataComponents;
+import net.indanera.tfascension.registry.ModItems;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+
+public final class Chronicle {
+    public static final int PAGES = 7;
+    private static final String ROOT = "tfascension", KEY = "ChroniclePages";
+
+    public static int mask(Player player) {
+        return player.getPersistentData().getCompound(ROOT).getInt(KEY);
+    }
+
+    public static boolean has(Player player, int page) {
+        return (mask(player) & 1 << page - 1) != 0;
+    }
+
+    public static boolean collect(Player player, int page) {
+        if (has(player, page)) {
+            return false;
+        }
+        CompoundTag data = player.getPersistentData().getCompound(ROOT);
+        int mask = data.getInt(KEY) | 1 << page - 1;
+        data.putInt(KEY, mask);
+        player.getPersistentData().put(ROOT, data);
+        ItemStack stack = page(page);
+        if (!player.getInventory().add(stack)) {
+            player.drop(stack, false);
+        }
+        if (mask == (1 << PAGES) - 1) {
+            Awards.award(player, Awards.CHRONICLE);
+        }
+        return true;
+    }
+
+    public static ItemStack page(int page) {
+        ItemStack stack = new ItemStack(ModItems.CHRONICLE_PAGE.get());
+        stack.set(ModDataComponents.CHRONICLE_PAGE.get(), page);
+        return stack;
+    }
+
+    private Chronicle() {}
+}
