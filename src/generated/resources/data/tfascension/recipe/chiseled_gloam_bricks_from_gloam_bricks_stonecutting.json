@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "tfascension:gloam_bricks",
+  "result": {
+    "id": "tfascension:chiseled_gloam_bricks"
+  }
+}

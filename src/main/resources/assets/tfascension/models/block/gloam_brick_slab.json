@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "tfascension:block/gloam_bricks",
+    "side": "tfascension:block/gloam_bricks",
+    "top": "tfascension:block/gloam_bricks"
+  }
+}

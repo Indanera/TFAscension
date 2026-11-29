@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "tfascension:dawn_regalia"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "tfascension:dawn_regalia"
+      }
+    ]
+  }
+}

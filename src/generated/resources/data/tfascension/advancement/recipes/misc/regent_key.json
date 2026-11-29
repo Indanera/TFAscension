@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "tfascension:regent_key"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_trophy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "tfascension:regent_trophy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_trophy"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tfascension:regent_key"
+    ]
+  }
+}

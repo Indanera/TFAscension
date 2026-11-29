@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "page=0": {
+      "model": "tfascension:block/star_atlas"
+    },
+    "page=1": {
+      "model": "tfascension:block/star_atlas_1"
+    },
+    "page=2": {
+      "model": "tfascension:block/star_atlas_2"
+    }
+  }
+}

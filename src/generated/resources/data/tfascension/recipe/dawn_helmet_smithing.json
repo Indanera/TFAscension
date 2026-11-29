@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "tfascension:gloamsteel_ingot",
+  "base": "twilightforest:knightmetal_helmet",
+  "result": {
+    "id": "tfascension:dawn_helmet"
+  },
+  "template": "tfascension:dawn_upgrade_template"
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "tfascension:block/castle_ivory_trim",
+    "ivory": "tfascension:block/castle_ivory_trim",
+    "slate": "tfascension:block/gloam_bricks",
+    "carved": "tfascension:block/chiseled_gloam_bricks",
+    "bronze": "tfascension:block/bell_bronze_block",
+    "cushion": "minecraft:block/purple_wool",
+    "gem": "tfascension:block/dawn_lamp"
+  },
+  "elements": [
+    {"from": [0, 0, 1], "to": [16, 6, 15], "faces": {
+      "down": {"texture": "#ivory", "cullface": "down"}, "up": {"texture": "#ivory"},
+      "north": {"texture": "#carved", "uv": [0, 10, 16, 16]}, "south": {"texture": "#ivory", "uv": [0, 10, 16, 16]},
+      "west": {"texture": "#ivory", "uv": [0, 10, 16, 16]}, "east": {"texture": "#ivory", "uv": [0, 10, 16, 16]}}},
+    {"from": [2, 6, 2], "to": [14, 7.5, 12], "faces": {
+      "up": {"texture": "#cushion"}, "north": {"texture": "#cushion"}, "west": {"texture": "#cushion"}, "east": {"texture": "#cushion"}}},
+    {"from": [0, 6, 1], "to": [2.5, 11, 13], "faces": {
+      "up": {"texture": "#bronze"}, "north": {"texture": "#bronze"}, "south": {"texture": "#slate"}, "west": {"texture": "#ivory"}, "east": {"texture": "#slate"}}},
+    {"from": [13.5, 6, 1], "to": [16, 11, 13], "faces": {
+      "up": {"texture": "#bronze"}, "north": {"texture": "#bronze"}, "south": {"texture": "#slate"}, "west": {"texture": "#slate"}, "east": {"texture": "#ivory"}}},
+    {"from": [1, 6, 12], "to": [15, 28, 15.5], "faces": {
+      "up": {"texture": "#ivory"}, "north": {"texture": "#carved"}, "south": {"texture": "#ivory"},
+      "west": {"texture": "#ivory"}, "east": {"texture": "#ivory"}}},
+    {"from": [5, 28, 12], "to": [11, 31, 15.5], "faces": {
+      "up": {"texture": "#bronze"}, "north": {"texture": "#bronze"}, "south": {"texture": "#bronze"}, "west": {"texture": "#bronze"}, "east": {"texture": "#bronze"}}},
+    {"from": [6.5, 22, 11.2], "to": [9.5, 25, 12], "faces": {"north": {"texture": "#gem", "uv": [6, 6, 10, 10]}}}
+  ],
+  "display": {
+    "gui": {"rotation": [30, 225, 0], "translation": [0, -2.5, 0], "scale": [0.46, 0.46, 0.46]},
+    "ground": {"translation": [0, 2, 0], "scale": [0.22, 0.22, 0.22]},
+    "fixed": {"scale": [0.4, 0.4, 0.4]}
+  }
+}

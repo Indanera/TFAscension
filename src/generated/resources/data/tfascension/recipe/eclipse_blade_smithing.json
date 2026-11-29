@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "tfascension:gloamsteel_ingot",
+  "base": "twilightforest:knightmetal_sword",
+  "result": {
+    "id": "tfascension:eclipse_blade"
+  },
+  "template": "tfascension:dawn_upgrade_template"
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "tfascension:ascension/root",
+  "display": {
+    "icon": {
+      "id": "tfascension:chronicle_page",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.tfascension.chronicle"
+    },
+    "description": {
+      "translate": "advancement.tfascension.chronicle.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

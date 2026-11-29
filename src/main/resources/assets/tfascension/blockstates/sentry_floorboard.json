@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "pressed=false": {
+      "model": "tfascension:block/sentry_floorboard"
+    },
+    "pressed=true": {
+      "model": "tfascension:block/sentry_floorboard_pressed"
+    }
+  }
+}

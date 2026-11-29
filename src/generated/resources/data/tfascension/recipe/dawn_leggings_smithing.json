@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "tfascension:gloamsteel_ingot",
+  "base": "twilightforest:knightmetal_leggings",
+  "result": {
+    "id": "tfascension:dawn_leggings"
+  },
+  "template": "tfascension:dawn_upgrade_template"
+}

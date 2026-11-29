@@ -1,0 +1,37 @@
+{
+  "parent": "twilightforest:progression_end",
+  "display": {
+    "icon": {
+      "id": "tfascension:chronicle_lectern",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.tfascension.root"
+    },
+    "description": {
+      "translate": "advancement.tfascension.root.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "castle": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "twilightforest:final_castle"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

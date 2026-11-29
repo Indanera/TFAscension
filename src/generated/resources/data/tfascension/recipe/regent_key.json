@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tfascension:regent_trophy",
+    "tfascension:gloamsteel_ingot",
+    "tfascension:yellow_rune_shard",
+    "tfascension:blue_rune_shard",
+    "tfascension:pink_rune_shard"
+  ],
+  "result": {
+    "id": "tfascension:regent_key"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "tfascension:block/moth_lantern"
+    },
+    "lit=true": {
+      "model": "tfascension:block/moth_lantern_lit"
+    }
+  }
+}

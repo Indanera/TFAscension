@@ -1,0 +1,109 @@
+{
+  "variants": {
+    "facing=east,page=1": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 90
+    },
+    "facing=east,page=2": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 90
+    },
+    "facing=east,page=3": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 90
+    },
+    "facing=east,page=4": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 90
+    },
+    "facing=east,page=5": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 90
+    },
+    "facing=east,page=6": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 90
+    },
+    "facing=east,page=7": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 90
+    },
+    "facing=north,page=1": {
+      "model": "tfascension:block/chronicle_lectern"
+    },
+    "facing=north,page=2": {
+      "model": "tfascension:block/chronicle_lectern"
+    },
+    "facing=north,page=3": {
+      "model": "tfascension:block/chronicle_lectern"
+    },
+    "facing=north,page=4": {
+      "model": "tfascension:block/chronicle_lectern"
+    },
+    "facing=north,page=5": {
+      "model": "tfascension:block/chronicle_lectern"
+    },
+    "facing=north,page=6": {
+      "model": "tfascension:block/chronicle_lectern"
+    },
+    "facing=north,page=7": {
+      "model": "tfascension:block/chronicle_lectern"
+    },
+    "facing=south,page=1": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 180
+    },
+    "facing=south,page=2": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 180
+    },
+    "facing=south,page=3": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 180
+    },
+    "facing=south,page=4": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 180
+    },
+    "facing=south,page=5": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 180
+    },
+    "facing=south,page=6": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 180
+    },
+    "facing=south,page=7": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 180
+    },
+    "facing=west,page=1": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 270
+    },
+    "facing=west,page=2": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 270
+    },
+    "facing=west,page=3": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 270
+    },
+    "facing=west,page=4": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 270
+    },
+    "facing=west,page=5": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 270
+    },
+    "facing=west,page=6": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 270
+    },
+    "facing=west,page=7": {
+      "model": "tfascension:block/chronicle_lectern",
+      "y": 270
+    }
+  }
+}

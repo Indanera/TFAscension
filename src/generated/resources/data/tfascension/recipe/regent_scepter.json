@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "tfascension:blue_rune_shard",
+    "I": "tfascension:gloamsteel_ingot",
+    "P": "tfascension:pink_rune_shard",
+    "Y": "tfascension:yellow_rune_shard"
+  },
+  "pattern": [
+    "YPB",
+    " I ",
+    " I "
+  ],
+  "result": {
+    "id": "tfascension:regent_scepter"
+  }
+}

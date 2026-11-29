@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gloam_brick_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "tfascension:gloam_brick_slab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "tfascension:chiseled_gloam_bricks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gloam_brick_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tfascension:chiseled_gloam_bricks"
+    ]
+  }
+}

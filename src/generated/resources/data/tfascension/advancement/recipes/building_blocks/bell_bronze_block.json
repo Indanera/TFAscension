@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bell_bronze": {
+      "conditions": {
+        "items": [
+          {
+            "items": "tfascension:bell_bronze_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "tfascension:bell_bronze_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bell_bronze"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tfascension:bell_bronze_block"
+    ]
+  }
+}

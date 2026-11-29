@@ -1,0 +1,601 @@
+{
+  "entity.rune_sentinel.ambient": {
+    "subtitle": "subtitles.tfascension.entity.rune_sentinel.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block.stone.hit",
+        "type": "event",
+        "pitch": 0.55,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block.chain.step",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.rune_sentinel.hurt": {
+    "subtitle": "subtitles.tfascension.entity.rune_sentinel.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.hurt",
+        "type": "event",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.rune_sentinel.death": {
+    "subtitle": "subtitles.tfascension.entity.rune_sentinel.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.death",
+        "type": "event",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block.deepslate_bricks.break",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "entity.rune_sentinel.step": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.step",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.rune_sentinel.block": {
+    "subtitle": "subtitles.tfascension.entity.rune_sentinel.block",
+    "sounds": [
+      {
+        "name": "minecraft:item.shield.block",
+        "type": "event",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block.amethyst_block.hit",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.rune_sentinel.stun": {
+    "subtitle": "subtitles.tfascension.entity.rune_sentinel.stun",
+    "sounds": [
+      {
+        "name": "minecraft:item.shield.break",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "entity.rune_sentinel.slam": {
+    "subtitle": "subtitles.tfascension.entity.rune_sentinel.slam",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.fieldweaver.ambient": {
+    "subtitle": "subtitles.tfascension.entity.fieldweaver.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.fieldweaver.hurt": {
+    "subtitle": "subtitles.tfascension.entity.fieldweaver.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.vex.hurt",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.fieldweaver.death": {
+    "subtitle": "subtitles.tfascension.entity.fieldweaver.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.vex.death",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.fieldweaver.heal": {
+    "subtitle": "subtitles.tfascension.entity.fieldweaver.heal",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.power_select",
+        "type": "event",
+        "pitch": 1.6,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.fieldweaver.weave": {
+    "subtitle": "subtitles.tfascension.entity.fieldweaver.weave",
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.charge",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.gloam_wisp.ambient": {
+    "subtitle": "subtitles.tfascension.entity.gloam_wisp.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 1.6,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.gloam_wisp.burst": {
+    "subtitle": "subtitles.tfascension.entity.gloam_wisp.burst",
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event",
+        "pitch": 1.2,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:entity.firework_rocket.blast",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.hollow_courtier.ambient": {
+    "subtitle": "subtitles.tfascension.entity.hollow_courtier.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.vex.ambient",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.hollow_courtier.hurt": {
+    "subtitle": "subtitles.tfascension.entity.hollow_courtier.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.vex.hurt",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.hollow_courtier.death": {
+    "subtitle": "subtitles.tfascension.entity.hollow_courtier.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.allay.death",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.hollow_courtier.blink": {
+    "subtitle": "subtitles.tfascension.entity.hollow_courtier.blink",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event",
+        "pitch": 1.3,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.imprisoned_soul.ambient": {
+    "subtitle": "subtitles.tfascension.entity.imprisoned_soul.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.allay.ambient_without_item",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.imprisoned_soul.freed": {
+    "subtitle": "subtitles.tfascension.entity.imprisoned_soul.freed",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event",
+        "pitch": 1.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:entity.allay.item_given",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.bellwarden.ambient": {
+    "subtitle": "subtitles.tfascension.entity.bellwarden.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.resonate",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.bellwarden.hurt": {
+    "subtitle": "subtitles.tfascension.entity.bellwarden.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.hurt",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.bellwarden.death": {
+    "subtitle": "subtitles.tfascension.entity.bellwarden.death",
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.use",
+        "type": "event",
+        "pitch": 0.4,
+        "volume": 2
+      },
+      {
+        "name": "minecraft:entity.iron_golem.death",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.bellwarden.step": {
+    "subtitle": "subtitles.tfascension.entity.bellwarden.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.step",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.bellwarden.punch": {
+    "subtitle": "subtitles.tfascension.entity.bellwarden.punch",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.attack",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.bellwarden.windup": {
+    "subtitle": "subtitles.tfascension.entity.bellwarden.windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.resonate",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.5
+      }
+    ]
+  },
+  "entity.bellwarden.toll": {
+    "subtitle": "subtitles.tfascension.entity.bellwarden.toll",
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.use",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 3
+      }
+    ]
+  },
+  "entity.gloamsmith.ambient": {
+    "subtitle": "subtitles.tfascension.entity.gloamsmith.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block.blastfurnace.fire_crackle",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.gloamsmith.hurt": {
+    "subtitle": "subtitles.tfascension.entity.gloamsmith.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.hurt",
+        "type": "event",
+        "pitch": 0.9,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.gloamsmith.death": {
+    "subtitle": "subtitles.tfascension.entity.gloamsmith.death",
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.destroy",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.gloamsmith.hammer": {
+    "subtitle": "subtitles.tfascension.entity.gloamsmith.hammer",
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.gloamsmith.throw": {
+    "subtitle": "subtitles.tfascension.entity.gloamsmith.throw",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.gloamsmith.temper": {
+    "subtitle": "subtitles.tfascension.entity.gloamsmith.temper",
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.use",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:item.firecharge.use",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.gloamsmith.quench": {
+    "subtitle": "subtitles.tfascension.entity.gloamsmith.quench",
+    "sounds": [
+      {
+        "name": "minecraft:block.fire.extinguish",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.5
+      },
+      {
+        "name": "minecraft:entity.generic.extinguish_fire",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.gloamsmith.clang": {
+    "subtitle": "subtitles.tfascension.entity.gloamsmith.clang",
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.place",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.twilight_regent.ambient": {
+    "subtitle": "subtitles.tfascension.entity.twilight_regent.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.ambient",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.twilight_regent.hurt": {
+    "subtitle": "subtitles.tfascension.entity.twilight_regent.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.hurt",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.twilight_regent.death": {
+    "subtitle": "subtitles.tfascension.entity.twilight_regent.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.death",
+        "type": "event",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.twilight_regent.swing": {
+    "subtitle": "subtitles.tfascension.entity.twilight_regent.swing",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.twilight_regent.decree": {
+    "subtitle": "subtitles.tfascension.entity.twilight_regent.decree",
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.charge",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.twilight_regent.summon": {
+    "subtitle": "subtitles.tfascension.entity.twilight_regent.summon",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_summon",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.twilight_regent.blink": {
+    "subtitle": "subtitles.tfascension.entity.twilight_regent.blink",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.twilight_regent.lightning": {
+    "subtitle": "subtitles.tfascension.entity.twilight_regent.lightning",
+    "sounds": [
+      {
+        "name": "minecraft:entity.lightning_bolt.thunder",
+        "type": "event",
+        "pitch": 1.2,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:entity.lightning_bolt.impact",
+        "type": "event",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.twilight_regent.wave": {
+    "subtitle": "subtitles.tfascension.entity.twilight_regent.wave",
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:entity.player.hurt_freeze",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.twilight_regent.echo": {
+    "subtitle": "subtitles.tfascension.entity.twilight_regent.echo",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_charge",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.twilight_regent.crown_fall": {
+    "subtitle": "subtitles.tfascension.entity.twilight_regent.crown_fall",
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.spawn",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.twilight_regent.phase": {
+    "subtitle": "subtitles.tfascension.entity.twilight_regent.phase",
+    "sounds": [
+      {
+        "name": "minecraft:block.end_portal.spawn",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.twilight_regent.dawn": {
+    "subtitle": "subtitles.tfascension.entity.twilight_regent.dawn",
+    "sounds": [
+      {
+        "name": "minecraft:ui.toast.challenge_complete",
+        "type": "event",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  }
+}

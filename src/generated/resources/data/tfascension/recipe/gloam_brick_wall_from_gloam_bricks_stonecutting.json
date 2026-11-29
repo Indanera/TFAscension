@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "tfascension:gloam_bricks",
+  "result": {
+    "id": "tfascension:gloam_brick_wall"
+  }
+}

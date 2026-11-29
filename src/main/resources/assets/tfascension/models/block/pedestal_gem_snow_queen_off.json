@@ -1,0 +1,67 @@
+{
+  "textures": {
+    "particle": "tfascension:block/gloamsteel_block",
+    "gem": "tfascension:block/gloamsteel_block"
+  },
+  "elements": [
+    {
+      "from": [
+        11,
+        15,
+        11
+      ],
+      "to": [
+        14,
+        17,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#gem",
+          "uv": [
+            6,
+            6,
+            9,
+            9
+          ]
+        },
+        "north": {
+          "texture": "#gem",
+          "uv": [
+            6,
+            6,
+            9,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#gem",
+          "uv": [
+            6,
+            6,
+            9,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#gem",
+          "uv": [
+            6,
+            6,
+            9,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#gem",
+          "uv": [
+            6,
+            6,
+            9,
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

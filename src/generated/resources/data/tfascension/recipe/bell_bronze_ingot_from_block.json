@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tfascension:bell_bronze_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "tfascension:bell_bronze_ingot"
+  }
+}

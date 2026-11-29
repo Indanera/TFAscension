@@ -1,0 +1,24 @@
+{
+  "parent": "tfascension:ascension/bellwarden",
+  "display": {
+    "icon": {
+      "id": "tfascension:great_bell",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.tfascension.great_bell"
+    },
+    "description": {
+      "translate": "advancement.tfascension.great_bell.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
