@@ -64,7 +64,7 @@ final class ModLang {
             add("subtitles.tfascension.entity.fieldweaver.hurt", "Fieldweaver hurts");
             add("subtitles.tfascension.entity.fieldweaver.death", "Fieldweaver unravels");
             add("subtitles.tfascension.entity.fieldweaver.heal", "Fieldweaver mends");
-            add("subtitles.tfascension.entity.fieldweaver.weave", "Force field weaves");
+            add("subtitles.tfascension.entity.fieldweaver.weave", "Fieldweaver throws a shuttle");
             add("subtitles.tfascension.entity.gloam_wisp.ambient", "Gloam Wisp chimes");
             add("subtitles.tfascension.entity.gloam_wisp.burst", "Gloam Wisp bursts");
             add("subtitles.tfascension.entity.hollow_courtier.ambient", "Hollow Courtier whispers");
@@ -269,7 +269,7 @@ final class ModLang {
             add("subtitles.tfascension.entity.fieldweaver.hurt", "Плетельщик получает урон");
             add("subtitles.tfascension.entity.fieldweaver.death", "Плетельщик распускается");
             add("subtitles.tfascension.entity.fieldweaver.heal", "Плетельщик лечит");
-            add("subtitles.tfascension.entity.fieldweaver.weave", "Сплетается силовое поле");
+            add("subtitles.tfascension.entity.fieldweaver.weave", "Плетельщик бросает челнок");
             add("subtitles.tfascension.entity.gloam_wisp.ambient", "Огонёк звенит");
             add("subtitles.tfascension.entity.gloam_wisp.burst", "Огонёк вспыхивает");
             add("subtitles.tfascension.entity.hollow_courtier.ambient", "Придворный шепчет");

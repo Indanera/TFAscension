@@ -15,6 +15,7 @@ import net.indanera.tfascension.client.render.RegentThroneRenderer;
 import net.indanera.tfascension.client.render.RuneSentinelRenderer;
 import net.indanera.tfascension.client.render.RuneWardModel;
 import net.indanera.tfascension.client.render.TwilightRegentModel;
+import net.indanera.tfascension.client.render.WovenShuttleRenderer;
 import net.indanera.tfascension.registry.ModBlockEntities;
 import net.indanera.tfascension.registry.ModEntities;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -58,6 +59,7 @@ public final class ModClient {
         event.registerEntityRenderer(ModEntities.RUNE_WARD.get(), ctx -> new AscensionMobRenderer<>(ctx, new RuneWardModel(), .5f,
                 "rune_ward", e -> scaled(0xEC78BA, .8f + .2f * Mth.sin(e.tickCount * .15f)), false, true));
         event.registerEntityRenderer(ModEntities.REGENT_BOLT.get(), RegentBoltRenderer::new);
+        event.registerEntityRenderer(ModEntities.WOVEN_SHUTTLE.get(), WovenShuttleRenderer::new);
 
         event.registerBlockEntityRenderer(ModBlockEntities.REGENT_THRONE.get(), RegentThroneRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GREAT_BELL.get(), GreatBellRenderer::new);
