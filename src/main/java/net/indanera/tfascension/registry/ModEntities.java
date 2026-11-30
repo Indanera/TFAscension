@@ -12,6 +12,7 @@ import net.indanera.tfascension.entity.RegentBolt;
 import net.indanera.tfascension.entity.RuneSentinel;
 import net.indanera.tfascension.entity.RuneWard;
 import net.indanera.tfascension.entity.TwilightRegent;
+import net.indanera.tfascension.entity.WovenShuttle;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -57,6 +58,9 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<RegentBolt>> REGENT_BOLT = ENTITIES.register("regent_bolt",
             () -> EntityType.Builder.<RegentBolt>of(RegentBolt::new, MobCategory.MISC).sized(.3f, .3f)
                     .clientTrackingRange(6).updateInterval(5).build("regent_bolt"));
+    public static final DeferredHolder<EntityType<?>, EntityType<WovenShuttle>> WOVEN_SHUTTLE = ENTITIES.register("woven_shuttle",
+            () -> EntityType.Builder.<WovenShuttle>of(WovenShuttle::new, MobCategory.MISC).sized(.9f, .4f)
+                    .clientTrackingRange(10).updateInterval(1).build("woven_shuttle"));
 
     public static void attributes(EntityAttributeCreationEvent event) {
         event.put(RUNE_SENTINEL.get(), RuneSentinel.createAttributes().build());
