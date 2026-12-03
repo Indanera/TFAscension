@@ -4,7 +4,13 @@
   "package": "net.indanera.tfascension.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BellGameEventMixin",
     "BlockCollisionsMixin",
+    "EntityDataMixin",
+    "LivingEntityMixin",
+    "MobTargetMixin",
+    "ProjectileMixin",
+    "SpawnPlacementsInvoker",
     "ControlledSpawningStructureMixin",
     "FinalCastleBridgeMixin",
     "FinalCastleDamagedTowerMixin",

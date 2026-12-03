@@ -2,7 +2,7 @@ package net.indanera.tfascension.block;
 
 import java.util.ArrayList;
 import java.util.List;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import net.indanera.tfascension.castle.Awards;
 import net.indanera.tfascension.entity.Bellwarden;
 import net.indanera.tfascension.registry.ModBlockEntities;
@@ -51,7 +51,7 @@ public class GreatBellBlockEntity extends BlockEntity {
     private final List<BlockPos> beacons = new ArrayList<>();
 
     public GreatBellBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.GREAT_BELL.get(), pos, state);
+        super(ModBlockEntities.GREAT_BELL, pos, state);
     }
 
     public enum Result { RUNG, GUARDED, COOLING_DOWN }

@@ -15,5 +15,5 @@ public enum GloamsteelTier implements Tier {
     @Override public float getAttackDamageBonus() { return 3.5f; }
     @Override public TagKey<Block> getIncorrectBlocksForDrops() { return BlockTags.INCORRECT_FOR_NETHERITE_TOOL; }
     @Override public int getEnchantmentValue() { return 18; }
-    @Override public Ingredient getRepairIngredient() { return Ingredient.of(ModItems.GLOAMSTEEL_INGOT.get()); }
+    @Override public Ingredient getRepairIngredient() { return Ingredient.of(ModItems.GLOAMSTEEL_INGOT); }
 }

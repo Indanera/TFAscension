@@ -1,5 +1,9 @@
 package net.indanera.tfascension.registry;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import java.util.function.Supplier;
 import net.indanera.tfascension.TFAscension;
 import net.indanera.tfascension.block.ChronicleLecternBlock;
 import net.indanera.tfascension.block.DissolvedFieldBlock;
@@ -15,6 +19,8 @@ import net.indanera.tfascension.block.SentryFloorboardBlock;
 import net.indanera.tfascension.block.StarAtlasBlock;
 import net.indanera.tfascension.block.TrophyStandBlock;
 import net.indanera.tfascension.entity.RuneColor;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
@@ -24,79 +30,101 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModBlocks {
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(TFAscension.MOD_ID);
+    private static final List<Block> ENTRIES = new ArrayList<>();
 
     private static BlockBehaviour.Properties gloamStone() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(50f, 1200f)
                 .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE_BRICKS);
     }
 
-    public static final DeferredBlock<Block> GLOAM_BRICKS = BLOCKS.registerSimpleBlock("gloam_bricks", gloamStone());
-    public static final DeferredBlock<Block> CRACKED_GLOAM_BRICKS = BLOCKS.registerSimpleBlock("cracked_gloam_bricks", gloamStone());
-    public static final DeferredBlock<Block> CHISELED_GLOAM_BRICKS = BLOCKS.registerSimpleBlock("chiseled_gloam_bricks", gloamStone());
-    public static final DeferredBlock<StairBlock> GLOAM_BRICK_STAIRS = BLOCKS.register("gloam_brick_stairs", () -> new StairBlock(GLOAM_BRICKS.get().defaultBlockState(), gloamStone()));
-    public static final DeferredBlock<SlabBlock> GLOAM_BRICK_SLAB = BLOCKS.register("gloam_brick_slab", () -> new SlabBlock(gloamStone()));
-    public static final DeferredBlock<WallBlock> GLOAM_BRICK_WALL = BLOCKS.register("gloam_brick_wall", () -> new WallBlock(gloamStone().forceSolidOn()));
+    public static final Block GLOAM_BRICKS = registerSimpleBlock("gloam_bricks", gloamStone());
+    public static final Block CRACKED_GLOAM_BRICKS = registerSimpleBlock("cracked_gloam_bricks", gloamStone());
+    public static final Block CHISELED_GLOAM_BRICKS = registerSimpleBlock("chiseled_gloam_bricks", gloamStone());
+    public static final StairBlock GLOAM_BRICK_STAIRS = register("gloam_brick_stairs", () -> new StairBlock(GLOAM_BRICKS.defaultBlockState(), gloamStone()));
+    public static final SlabBlock GLOAM_BRICK_SLAB = register("gloam_brick_slab", () -> new SlabBlock(gloamStone()));
+    public static final WallBlock GLOAM_BRICK_WALL = register("gloam_brick_wall", () -> new WallBlock(gloamStone().forceSolidOn()));
 
-    public static final DeferredBlock<Block> GLOAMSTEEL_BLOCK = BLOCKS.registerSimpleBlock("gloamsteel_block", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(8f, 12f).requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK));
-    public static final DeferredBlock<Block> BELL_BRONZE_BLOCK = BLOCKS.registerSimpleBlock("bell_bronze_block", BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(6f, 10f).requiresCorrectToolForDrops().sound(SoundType.METAL));
-    public static final DeferredBlock<Block> DAWN_LAMP = BLOCKS.registerSimpleBlock("dawn_lamp", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2f).lightLevel(s -> 15).sound(SoundType.GLASS));
+    public static final Block GLOAMSTEEL_BLOCK = registerSimpleBlock("gloamsteel_block", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(8f, 12f).requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK));
+    public static final Block BELL_BRONZE_BLOCK = registerSimpleBlock("bell_bronze_block", BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(6f, 10f).requiresCorrectToolForDrops().sound(SoundType.METAL));
+    public static final Block DAWN_LAMP = registerSimpleBlock("dawn_lamp", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2f).lightLevel(s -> 15).sound(SoundType.GLASS));
 
-    public static final DeferredBlock<Block> YELLOW_RUNE_ANCHOR = anchor(DyeColor.YELLOW);
-    public static final DeferredBlock<Block> BLUE_RUNE_ANCHOR = anchor(DyeColor.LIGHT_BLUE);
-    public static final DeferredBlock<Block> PINK_RUNE_ANCHOR = anchor(DyeColor.PINK);
+    public static final Block YELLOW_RUNE_ANCHOR = anchor(DyeColor.YELLOW);
+    public static final Block BLUE_RUNE_ANCHOR = anchor(DyeColor.LIGHT_BLUE);
+    public static final Block PINK_RUNE_ANCHOR = anchor(DyeColor.PINK);
 
-    public static final DeferredBlock<ChronicleLecternBlock> CHRONICLE_LECTERN = BLOCKS.register("chronicle_lectern",
+    public static final ChronicleLecternBlock CHRONICLE_LECTERN = register("chronicle_lectern",
             () -> new ChronicleLecternBlock(gloamStone().noOcclusion().strength(-1, 3600000).noLootTable()));
-    public static final DeferredBlock<PedestalOfAscensionBlock> PEDESTAL_OF_ASCENSION = BLOCKS.register("pedestal_of_ascension",
+    public static final PedestalOfAscensionBlock PEDESTAL_OF_ASCENSION = register("pedestal_of_ascension",
             () -> new PedestalOfAscensionBlock(gloamStone().noOcclusion().strength(-1, 3600000).noLootTable().lightLevel(s ->
                     (int) PedestalOfAscensionBlock.SLOTS.stream().filter(s::getValue).count() * 3)));
-    public static final DeferredBlock<GreatBellBlock> GREAT_BELL = BLOCKS.register("great_bell",
+    public static final GreatBellBlock GREAT_BELL = register("great_bell",
             () -> new GreatBellBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(-1, 3600000).noOcclusion()
                     .lightLevel(s -> 9).sound(SoundType.ANVIL).pushReaction(PushReaction.BLOCK).noLootTable()));
-    public static final DeferredBlock<RegentThroneBlock> REGENT_THRONE = BLOCKS.register("regent_throne",
+    public static final RegentThroneBlock REGENT_THRONE = register("regent_throne",
             () -> new RegentThroneBlock(gloamStone().noOcclusion().strength(-1, 3600000).lightLevel(s -> 6).noLootTable()));
-    public static final DeferredBlock<Block> REGENT_TROPHY = BLOCKS.register("regent_trophy",
+    public static final Block REGENT_TROPHY = register("regent_trophy",
             () -> new TrophyStandBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD)
                     .strength(1f).noOcclusion().lightLevel(s -> 8).sound(SoundType.METAL)));
-    public static final DeferredBlock<RuneBarrierBlock> RUNE_BARRIER = BLOCKS.register("rune_barrier",
+    public static final RuneBarrierBlock RUNE_BARRIER = register("rune_barrier",
             () -> new RuneBarrierBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
                     .strength(-1, 3600000).noOcclusion().noLootTable().lightLevel(s -> 6).sound(SoundType.AMETHYST)
                     .pushReaction(PushReaction.BLOCK).isViewBlocking((s, l, p) -> false)));
-    public static final DeferredBlock<DissolvedFieldBlock> DISSOLVED_FIELD = BLOCKS.register("dissolved_field",
+    public static final DissolvedFieldBlock DISSOLVED_FIELD = register("dissolved_field",
             () -> new DissolvedFieldBlock(BlockBehaviour.Properties.of().noCollission().noOcclusion().noLootTable()
                     .strength(-1, 3600000).replaceable().pushReaction(PushReaction.BLOCK)));
 
-    public static final DeferredBlock<SentryFloorboardBlock> SENTRY_FLOORBOARD = BLOCKS.register("sentry_floorboard",
+    public static final SentryFloorboardBlock SENTRY_FLOORBOARD = register("sentry_floorboard",
             () -> new SentryFloorboardBlock(BlockBehaviour.Properties.of().strength(1f).noOcclusion().sound(SoundType.METAL)
                     .lightLevel(state -> state.getValue(SentryFloorboardBlock.PRESSED) ? 7 : 0)));
 
-    public static final DeferredBlock<StarAtlasBlock> STAR_ATLAS = BLOCKS.register("star_atlas",
+    public static final StarAtlasBlock STAR_ATLAS = register("star_atlas",
             () -> new StarAtlasBlock(BlockBehaviour.Properties.of().strength(1f).noOcclusion().sound(SoundType.WOOD)
                     .lightLevel(state -> 7)));
 
-    public static final DeferredBlock<EchoBellBlock> ECHO_BELL = BLOCKS.register("echo_bell",
+    public static final EchoBellBlock ECHO_BELL = register("echo_bell",
             () -> new EchoBellBlock(BlockBehaviour.Properties.of().strength(1f).noOcclusion().sound(SoundType.METAL)
                     .lightLevel(state -> state.getValue(EchoBellBlock.RINGING) ? 10 : 3)));
 
-    public static final DeferredBlock<MothLanternBlock> MOTH_LANTERN = BLOCKS.register("moth_lantern",
+    public static final MothLanternBlock MOTH_LANTERN = register("moth_lantern",
             () -> new MothLanternBlock(BlockBehaviour.Properties.of().strength(1f).noOcclusion().sound(SoundType.LANTERN)
                     .lightLevel(state -> state.getValue(MothLanternBlock.LIT) ? 15 : 8)));
 
-    public static final DeferredBlock<EmberBrazierBlock> EMBER_BRAZIER = BLOCKS.register("ember_brazier",
+    public static final EmberBrazierBlock EMBER_BRAZIER = register("ember_brazier",
             () -> new EmberBrazierBlock(BlockBehaviour.Properties.of().strength(1f).noOcclusion().sound(SoundType.METAL)
                     .lightLevel(state -> state.getValue(EmberBrazierBlock.GLOWING) ? 15 : 10)));
 
-    private static DeferredBlock<Block> anchor(DyeColor color) {
+    private static Block anchor(DyeColor color) {
         String name = (color == DyeColor.LIGHT_BLUE ? "blue" : color.getName()) + "_rune_anchor";
         RuneColor rune = color == DyeColor.YELLOW ? RuneColor.YELLOW : color == DyeColor.PINK ? RuneColor.PINK : RuneColor.BLUE;
-        return BLOCKS.register(name, () -> new RuneAnchorBlock(rune, BlockBehaviour.Properties.of()
+        return register(name, () -> new RuneAnchorBlock(rune, BlockBehaviour.Properties.of()
                 .mapColor(color).noOcclusion().strength(1.2f, 12f).lightLevel(s -> 13).sound(SoundType.AMETHYST)));
     }
+
+    static List<Block> entries() {
+        return List.copyOf(ENTRIES);
+    }
+
+    private static <T extends Block> T registerBlock(String name, Function<BlockBehaviour.Properties, T> factory,
+                                                       BlockBehaviour.Properties properties) {
+        T value = Registry.register(BuiltInRegistries.BLOCK, TFAscension.id(name),
+                factory.apply(properties));
+        ENTRIES.add(value);
+        return value;
+    }
+
+    private static Block registerSimpleBlock(String name, BlockBehaviour.Properties properties) {
+        return registerBlock(name, Block::new, properties);
+    }
+
+    private static <T extends Block> T register(String name, Supplier<T> factory) {
+        T value = Registry.register(BuiltInRegistries.BLOCK, TFAscension.id(name), factory.get());
+        ENTRIES.add(value);
+        return value;
+    }
+
+    public static void register() {}
 
     private ModBlocks() {}
 }

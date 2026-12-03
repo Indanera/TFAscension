@@ -17,13 +17,13 @@ public class ChroniclePageItem extends Item {
 
     @Override
     public Component getName(ItemStack stack) {
-        Integer page = stack.get(ModDataComponents.CHRONICLE_PAGE.get());
+        Integer page = stack.get(ModDataComponents.CHRONICLE_PAGE);
         return page == null ? super.getName(stack) : Component.translatable("item.tfascension.chronicle_page.numbered", page);
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        Integer page = stack.get(ModDataComponents.CHRONICLE_PAGE.get());
+        Integer page = stack.get(ModDataComponents.CHRONICLE_PAGE);
         if (page == null) {
             return;
         }

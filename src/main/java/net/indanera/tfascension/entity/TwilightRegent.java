@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import net.indanera.tfascension.Config;
 import net.indanera.tfascension.TFAscension;
 import net.indanera.tfascension.block.RegentThroneBlockEntity;
@@ -368,7 +368,7 @@ public class TwilightRegent extends CastleBoss {
         if (aw == 1) {
             setNoGravity(phase() >= 2);
             setDeltaMovement(Vec3.ZERO);
-            playSound(ModSounds.REGENT_PHASE.get(), 2.2f, 1.15f);
+            playSound(ModSounds.REGENT_PHASE, 2.2f, 1.15f);
             if (level() instanceof ServerLevel server) {
                 emitRingParticles(server, ParticleTypes.END_ROD, 28, 2.2);
             }
@@ -449,7 +449,7 @@ public class TwilightRegent extends CastleBoss {
         setNoGravity(phase >= 2);
         getNavigation().stop();
         syncBossBarStyle(phase);
-        playSound(ModSounds.REGENT_PHASE.get(), 3f, phase == 3 ? .85f : 1f);
+        playSound(ModSounds.REGENT_PHASE, 3f, phase == 3 ? .85f : 1f);
         announce(Component.translatable("message.tfascension.regent_phase" + phase));
         if (level() instanceof ServerLevel server) {
             emitRingParticles(server, ParticleTypes.REVERSE_PORTAL, 36, 2.5);
@@ -499,7 +499,7 @@ public class TwilightRegent extends CastleBoss {
         if (level() instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.5, getZ(), 90, .8, 1.8, .8, .08);
         }
-        playSound(ModSounds.REGENT_PHASE.get(), 1.5f, .7f);
+        playSound(ModSounds.REGENT_PHASE, 1.5f, .7f);
         discard();
     }
 
@@ -519,9 +519,9 @@ public class TwilightRegent extends CastleBoss {
     public void oath() {
         summons++;
         cast(CAST_STYLE_SKY);
-        playSound(ModSounds.REGENT_SUMMON.get(), 2f, 1f);
+        playSound(ModSounds.REGENT_SUMMON, 2f, 1f);
         for (int i = 0; i < 2; i++) {
-            RuneSentinel s = ModEntities.RUNE_SENTINEL.get().create(level());
+            RuneSentinel s = ModEntities.RUNE_SENTINEL.create(level());
             if (s == null) {
                 continue;
             }
@@ -551,7 +551,7 @@ public class TwilightRegent extends CastleBoss {
         getNavigation().stop();
         holdDecreeStance();
         showDecreeFan(server, false);
-        playSound(ModSounds.REGENT_DECREE.get(), 1.5f, 1f);
+        playSound(ModSounds.REGENT_DECREE, 1.5f, 1f);
         return true;
     }
 
@@ -570,7 +570,7 @@ public class TwilightRegent extends CastleBoss {
             showDecreeFan(server, false);
         } else if (remaining == DECREE_RECOVERY_TICKS) {
             showDecreeFan(server, true);
-            playSound(ModSounds.REGENT_SWING.get(), 2f, .8f);
+            playSound(ModSounds.REGENT_SWING, 2f, .8f);
             for (LivingEntity foe : foesAround(decreeOrigin, DECREE_REACH)) {
                 Vec3 offset = foe.position().subtract(decreeOrigin);
                 Vec3 horizontal = offset.multiply(1, 0, 1);
@@ -622,7 +622,7 @@ public class TwilightRegent extends CastleBoss {
     @Override
     public boolean doHurtTarget(Entity target) {
         level().broadcastEntityEvent(this, EVENT_SWING);
-        playSound(ModSounds.REGENT_SWING.get(), 1.2f, 1f);
+        playSound(ModSounds.REGENT_SWING, 1.2f, 1f);
         return super.doHurtTarget(target);
     }
 
@@ -659,7 +659,7 @@ public class TwilightRegent extends CastleBoss {
 
     private void shootVioletVolley(LivingEntity target) {
         cast(CAST_STYLE_VOLLEY);
-        playSound(ModSounds.REGENT_SWING.get(), 1.5f, 1.3f);
+        playSound(ModSounds.REGENT_SWING, 1.5f, 1.3f);
         for (int i = -1; i <= 1; i++) {
             shoot(new RegentBolt(level(), this, RegentBolt.Kind.VIOLET), target, i * .14, 1.15f);
         }
@@ -697,7 +697,7 @@ public class TwilightRegent extends CastleBoss {
                 bolt.setVisualOnly(true);
                 server.addFreshEntity(bolt);
             }
-            playSound(ModSounds.REGENT_LIGHTNING.get(), 2f, 1f);
+            playSound(ModSounds.REGENT_LIGHTNING, 2f, 1f);
             for (LivingEntity e : foesAround(Vec3.atBottomCenterOf(pos), 1.8)) {
                 e.hurt(damageSources().lightningBolt(), 10);
             }
@@ -709,7 +709,7 @@ public class TwilightRegent extends CastleBoss {
         cast(CAST_STYLE_WAVE);
         waveRadius = 0;
         waveHit.clear();
-        playSound(ModSounds.REGENT_WAVE.get(), 2f, 1f);
+        playSound(ModSounds.REGENT_WAVE, 2f, 1f);
     }
 
     public void tickWave() {
@@ -748,7 +748,7 @@ public class TwilightRegent extends CastleBoss {
     }
 
     public void raiseWard() {
-        RuneWard ward = ModEntities.RUNE_WARD.get().create(level());
+        RuneWard ward = ModEntities.RUNE_WARD.create(level());
         if (ward == null) {
             return;
         }
@@ -804,7 +804,7 @@ public class TwilightRegent extends CastleBoss {
         }
         teleportTo(to.x, to.y, to.z);
         lookAt(target, 360, 360);
-        playSound(ModSounds.REGENT_BLINK.get(), 1.5f, 1f);
+        playSound(ModSounds.REGENT_BLINK, 1.5f, 1f);
         return true;
     }
 
@@ -851,7 +851,7 @@ public class TwilightRegent extends CastleBoss {
 
     public void echo(Steward steward, LivingEntity target) {
         cast(steward == Steward.HYDRA || steward == Steward.NAGA ? CAST_STYLE_WAVE : CAST_STYLE_VOLLEY);
-        playSound(ModSounds.REGENT_ECHO.get(), 2f, switch (steward) {
+        playSound(ModSounds.REGENT_ECHO, 2f, switch (steward) {
             case NAGA -> .7f; case LICH -> 1.2f; case HYDRA -> .8f; case UR_GHAST -> .6f; case SNOW_QUEEN -> 1.4f;
         });
         switch (steward) {
@@ -942,7 +942,7 @@ public class TwilightRegent extends CastleBoss {
         crownFallDone = true;
         entityData.set(CROWN_FALL, CROWN_FALL_WARNING);
         cast(CAST_STYLE_SKY);
-        playSound(ModSounds.REGENT_CROWN_FALL.get(), 3f, .8f);
+        playSound(ModSounds.REGENT_CROWN_FALL, 3f, .8f);
         announce(Component.translatable("message.tfascension.crown_fall"));
     }
 
@@ -969,7 +969,7 @@ public class TwilightRegent extends CastleBoss {
             return;
         }
         entityData.set(CROWN_FALL, -1);
-        playSound(ModSounds.REGENT_PHASE.get(), 4f, .6f);
+        playSound(ModSounds.REGENT_PHASE, 4f, .6f);
         if (level() instanceof ServerLevel server) {
             emitRingParticles(server, ParticleTypes.END_ROD, 48, 4.5);
             emitRingParticles(server, ParticleTypes.EXPLOSION, 12, 3.0);
@@ -1009,7 +1009,7 @@ public class TwilightRegent extends CastleBoss {
                 level().setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             }
         }
-        playSound(ModSounds.REGENT_DAWN.get(), 4f, 1f);
+        playSound(ModSounds.REGENT_DAWN, 4f, 1f);
         if (level() instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 200, 3, 6, 3, .2);
             for (Player p : server.getEntitiesOfClass(Player.class, new AABB(c).inflate(64))) {
@@ -1081,17 +1081,17 @@ public class TwilightRegent extends CastleBoss {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.REGENT_AMBIENT.get();
+        return ModSounds.REGENT_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return ModSounds.REGENT_HURT.get();
+        return ModSounds.REGENT_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.REGENT_DEATH.get();
+        return ModSounds.REGENT_DEATH;
     }
 
     @Override

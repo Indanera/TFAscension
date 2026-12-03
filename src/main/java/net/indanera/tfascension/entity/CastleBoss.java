@@ -1,7 +1,7 @@
 package net.indanera.tfascension.entity;
 
 import java.util.EnumSet;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;

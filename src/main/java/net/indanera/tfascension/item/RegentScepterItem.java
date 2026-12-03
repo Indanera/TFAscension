@@ -51,8 +51,8 @@ public class RegentScepterItem extends SwordItem {
         int placed = 0;
         for (BlockPos pos : TemporaryBlocks.wall(centre, dir, 2, 3)) {
             if (level.getBlockState(pos).canBeReplaced()) {
-                level.setBlock(pos, ModBlocks.RUNE_BARRIER.get().defaultBlockState(), Block.UPDATE_ALL);
-                level.scheduleTick(pos, ModBlocks.RUNE_BARRIER.get(), RuneBarrierBlock.LIFETIME);
+                level.setBlock(pos, ModBlocks.RUNE_BARRIER.defaultBlockState(), Block.UPDATE_ALL);
+                level.scheduleTick(pos, ModBlocks.RUNE_BARRIER, RuneBarrierBlock.LIFETIME);
                 placed++;
             }
         }

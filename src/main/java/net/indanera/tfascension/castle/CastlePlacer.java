@@ -60,12 +60,12 @@ public final class CastlePlacer {
 
     public static void keep(StructurePiece keep, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
         StructurePieceInvoker inv = (StructurePieceInvoker) keep;
-        BlockState slate = ModBlocks.GLOAM_BRICKS.get().defaultBlockState();
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
+        BlockState slate = ModBlocks.GLOAM_BRICKS.defaultBlockState();
+        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.defaultBlockState();
         BlockState blueRune = TFBlocks.BLUE_CASTLE_RUNE_BRICK.get().defaultBlockState();
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        BlockState brazier = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
+        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.defaultBlockState().setValue(WallBlock.UP, true);
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
+        BlockState brazier = ModBlocks.EMBER_BRAZIER.defaultBlockState();
 
         inv.tfascension$generateBox(level, chunkBox, 27, 0, 23, 47, 0, 25, slate, slate, false);
         inv.tfascension$generateBox(level, chunkBox, 29, 0, 14, 31, 0, 34, slate, slate, false);
@@ -155,11 +155,11 @@ public final class CastlePlacer {
 
     public static void bellTower(FinalCastleBellTower21Component tower, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
         StructurePieceInvoker inv = (StructurePieceInvoker) tower;
-        BlockState slate = ModBlocks.GLOAM_BRICKS.get().defaultBlockState();
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
+        BlockState slate = ModBlocks.GLOAM_BRICKS.defaultBlockState();
+        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.defaultBlockState();
         BlockState pillar = TFBlocks.BOLD_CASTLE_BRICK_PILLAR.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
         BlockState blueRune = TFBlocks.BLUE_CASTLE_RUNE_BRICK.get().defaultBlockState();
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
         BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
         BlockState hangingLantern = Blocks.SOUL_LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
 
@@ -233,11 +233,11 @@ public final class CastlePlacer {
         };
         place(room, level, chunkBox, random, template, 15, 0, 15);
 
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        BlockState moth = ModBlocks.MOTH_LANTERN.get().defaultBlockState();
-        BlockState brazier = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
+        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.defaultBlockState();
+        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.defaultBlockState().setValue(WallBlock.UP, true);
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
+        BlockState moth = ModBlocks.MOTH_LANTERN.defaultBlockState();
+        BlockState brazier = ModBlocks.EMBER_BRAZIER.defaultBlockState();
         BlockState barrel = Blocks.BARREL.defaultBlockState();
         BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
 
@@ -264,19 +264,19 @@ public final class CastlePlacer {
         if (!roomBuilt(inv, level, chunkBox)) {
             return;
         }
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
+        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.defaultBlockState().setValue(WallBlock.UP, true);
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
         for (int z : new int[]{9, 21}) {
             inv.tfascension$placeBlock(level, wallPost, 21, 0, z, chunkBox);
             inv.tfascension$placeBlock(level, wallPost, 21, 1, z, chunkBox);
             inv.tfascension$placeBlock(level, lamp, 21, 2, z, chunkBox);
         }
-        inv.tfascension$placeBlock(level, ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState(), 20, 0, 10, chunkBox);
-        inv.tfascension$placeBlock(level, ModBlocks.MOTH_LANTERN.get().defaultBlockState(), 20, 1, 10, chunkBox);
+        inv.tfascension$placeBlock(level, ModBlocks.CHISELED_GLOAM_BRICKS.defaultBlockState(), 20, 0, 10, chunkBox);
+        inv.tfascension$placeBlock(level, ModBlocks.MOTH_LANTERN.defaultBlockState(), 20, 1, 10, chunkBox);
         BlockPos lecternPos = inv.tfascension$worldPos(18, 0, 15).immutable();
         if (chunkBox.isInside(lecternPos) && level.getBlockState(lecternPos).isAir()) {
             Direction facing = entrance.getRotation().rotate(Direction.WEST);
-            BlockState state = ModBlocks.CHRONICLE_LECTERN.get().defaultBlockState()
+            BlockState state = ModBlocks.CHRONICLE_LECTERN.defaultBlockState()
                     .setValue(HorizontalDirectionalBlock.FACING, facing)
                     .setValue(ChronicleLecternBlock.PAGE, 4);
             level.setBlock(lecternPos, state, Block.UPDATE_CLIENTS);
@@ -320,12 +320,12 @@ public final class CastlePlacer {
         BlockState thick = TFBlocks.THICK_CASTLE_BRICK.get().defaultBlockState();
         BlockState pillar = TFBlocks.BOLD_CASTLE_BRICK_PILLAR.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
         BlockState pinkRune = TFBlocks.PINK_CASTLE_RUNE_BRICK.get().defaultBlockState();
-        BlockState slate = ModBlocks.GLOAM_BRICKS.get().defaultBlockState();
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        BlockState brazier = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
-        BlockState moth = ModBlocks.MOTH_LANTERN.get().defaultBlockState();
+        BlockState slate = ModBlocks.GLOAM_BRICKS.defaultBlockState();
+        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.defaultBlockState();
+        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.defaultBlockState().setValue(WallBlock.UP, true);
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
+        BlockState brazier = ModBlocks.EMBER_BRAZIER.defaultBlockState();
+        BlockState moth = ModBlocks.MOTH_LANTERN.defaultBlockState();
         BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
         BlockState lava = Blocks.LAVA.defaultBlockState();
         BlockState water = Blocks.WATER.defaultBlockState();
@@ -471,7 +471,7 @@ public final class CastlePlacer {
 
     public static void decorateBridge(StructurePiece piece, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
         StructurePieceInvoker inv = (StructurePieceInvoker) piece;
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
         BoundingBox bounds = piece.getBoundingBox();
         int length = piece.getOrientation().getAxis() == Direction.Axis.Z ? bounds.getXSpan() : bounds.getZSpan();
         for (int x : new int[]{0, length - 1}) {
@@ -496,7 +496,7 @@ public final class CastlePlacer {
 
     public static void decorateDungeonSteps(StructurePiece piece, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
         StructurePieceInvoker inv = (StructurePieceInvoker) piece;
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
         for (int z : new int[]{2, 7, 13}) {
             inv.tfascension$placeBlock(level, lamp, 0, 14 - z, z, chunkBox);
         }
@@ -512,7 +512,7 @@ public final class CastlePlacer {
 
     public static void decorateMural(StructurePiece piece, WorldGenLevel level, BoundingBox chunkBox) {
         StructurePieceInvoker inv = (StructurePieceInvoker) piece;
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
         int width = Math.max(piece.getBoundingBox().getXSpan(), piece.getBoundingBox().getZSpan());
         for (int side : new int[]{0, width - 1}) {
             for (int y = 2; y < piece.getBoundingBox().getYSpan(); y += 8) {
@@ -523,9 +523,9 @@ public final class CastlePlacer {
 
     public static void decorateDamagedTower(StructurePiece piece, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
         StructurePieceInvoker inv = (StructurePieceInvoker) piece;
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState moth = ModBlocks.MOTH_LANTERN.get().defaultBlockState();
-        BlockState brazier = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
+        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.defaultBlockState();
+        BlockState moth = ModBlocks.MOTH_LANTERN.defaultBlockState();
+        BlockState brazier = ModBlocks.EMBER_BRAZIER.defaultBlockState();
         BlockState barrel = Blocks.BARREL.defaultBlockState();
         BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
         boolean placedChest = false;
@@ -555,8 +555,8 @@ public final class CastlePlacer {
     public static void stairTower(FinalCastleStairTowerComponent tower, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
         StructurePieceInvoker inv = (StructurePieceInvoker) tower;
         BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
+        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.defaultBlockState().setValue(WallBlock.UP, true);
         BlockState lantern = Blocks.SOUL_LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, false);
 
         for (int y = 4; y <= 48; y++) {
@@ -580,19 +580,19 @@ public final class CastlePlacer {
     public static void mazeTower(FinalCastleMazeTower13Component tower, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
         StructurePieceInvoker inv = (StructurePieceInvoker) tower;
         int height = tower.getBoundingBox().getYSpan() - 1;
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
+        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.defaultBlockState().setValue(WallBlock.UP, true);
+        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.defaultBlockState();
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
         BlockState lantern = Blocks.SOUL_LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, false);
         BlockState hangingLantern = Blocks.SOUL_LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
         BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
         BlockState shelf = Blocks.BOOKSHELF.defaultBlockState();
         BlockState barrel = Blocks.BARREL.defaultBlockState();
-        BlockState moth = ModBlocks.MOTH_LANTERN.get().defaultBlockState();
-        BlockState brazier = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
-        BlockState echoBell = ModBlocks.ECHO_BELL.get().defaultBlockState();
-        BlockState starAtlas = ModBlocks.STAR_ATLAS.get().defaultBlockState();
-        BlockState sentry = ModBlocks.SENTRY_FLOORBOARD.get().defaultBlockState();
+        BlockState moth = ModBlocks.MOTH_LANTERN.defaultBlockState();
+        BlockState brazier = ModBlocks.EMBER_BRAZIER.defaultBlockState();
+        BlockState echoBell = ModBlocks.ECHO_BELL.defaultBlockState();
+        BlockState starAtlas = ModBlocks.STAR_ATLAS.defaultBlockState();
+        BlockState sentry = ModBlocks.SENTRY_FLOORBOARD.defaultBlockState();
 
         RuneColor color = tower.color != null && tower.color.is(TFBlocks.YELLOW_CASTLE_RUNE_BRICK.get())
                 ? RuneColor.YELLOW : RuneColor.BLUE;
@@ -687,17 +687,17 @@ public final class CastlePlacer {
     public static void entranceTower(FinalCastleMazeTower13Component tower, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
         StructurePieceInvoker inv = (StructurePieceInvoker) tower;
         int height = tower.getBoundingBox().getYSpan() - 1;
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
+        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.defaultBlockState().setValue(WallBlock.UP, true);
+        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.defaultBlockState();
         BlockState yellowRune = TFBlocks.YELLOW_CASTLE_RUNE_BRICK.get().defaultBlockState();
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
         BlockState lantern = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, false);
         BlockState hangingLantern = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
         BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
         BlockState barrel = Blocks.BARREL.defaultBlockState();
-        BlockState moth = ModBlocks.MOTH_LANTERN.get().defaultBlockState();
-        BlockState brazier = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
-        BlockState sentry = ModBlocks.SENTRY_FLOORBOARD.get().defaultBlockState();
+        BlockState moth = ModBlocks.MOTH_LANTERN.defaultBlockState();
+        BlockState brazier = ModBlocks.EMBER_BRAZIER.defaultBlockState();
+        BlockState sentry = ModBlocks.SENTRY_FLOORBOARD.defaultBlockState();
         BlockState banner = Blocks.YELLOW_WALL_BANNER.defaultBlockState();
 
         for (int fy = 0; fy <= height - 6; fy += 8) {
@@ -741,16 +741,16 @@ public final class CastlePlacer {
 
     public static void conicalAttic(FinalCastleRoof13ConicalComponent roof, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
         StructurePieceInvoker inv = (StructurePieceInvoker) roof;
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
+        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.defaultBlockState();
+        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.defaultBlockState().setValue(WallBlock.UP, true);
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
         BlockState shelf = Blocks.BOOKSHELF.defaultBlockState();
         BlockState barrel = Blocks.BARREL.defaultBlockState();
-        BlockState starAtlas = ModBlocks.STAR_ATLAS.get().defaultBlockState();
-        BlockState echoBell = ModBlocks.ECHO_BELL.get().defaultBlockState();
-        BlockState ember = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
-        BlockState moth = ModBlocks.MOTH_LANTERN.get().defaultBlockState();
-        BlockState sentry = ModBlocks.SENTRY_FLOORBOARD.get().defaultBlockState();
+        BlockState starAtlas = ModBlocks.STAR_ATLAS.defaultBlockState();
+        BlockState echoBell = ModBlocks.ECHO_BELL.defaultBlockState();
+        BlockState ember = ModBlocks.EMBER_BRAZIER.defaultBlockState();
+        BlockState moth = ModBlocks.MOTH_LANTERN.defaultBlockState();
+        BlockState sentry = ModBlocks.SENTRY_FLOORBOARD.defaultBlockState();
 
         int maxScan = Math.min(roof.getBoundingBox().getYSpan() - 2, 16);
         int topAir = -1;
@@ -825,8 +825,8 @@ public final class CastlePlacer {
 
     public static void peakedAttic(FinalCastleRoof13PeakedComponent roof, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
         StructurePieceInvoker inv = (StructurePieceInvoker) roof;
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
+        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.defaultBlockState();
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
         BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
         BlockState hangingLantern = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
         BlockState shelf = Blocks.BOOKSHELF.defaultBlockState();
@@ -840,16 +840,16 @@ public final class CastlePlacer {
             placeIfAir(inv, level, chunkBox, x, 5, 8, hangingLantern);
         }
 
-        if (!placeCornerColumn(inv, level, chunkBox, 8, 0, 8, chiseled, ModBlocks.STAR_ATLAS.get().defaultBlockState())) {
-            placeCornerColumn(inv, level, chunkBox, 6, 0, 8, chiseled, ModBlocks.STAR_ATLAS.get().defaultBlockState());
+        if (!placeCornerColumn(inv, level, chunkBox, 8, 0, 8, chiseled, ModBlocks.STAR_ATLAS.defaultBlockState())) {
+            placeCornerColumn(inv, level, chunkBox, 6, 0, 8, chiseled, ModBlocks.STAR_ATLAS.defaultBlockState());
         }
-        placeIfFloorAndAir(inv, level, chunkBox, 5, 0, 8, ModBlocks.EMBER_BRAZIER.get().defaultBlockState());
-        placeIfFloorAndAir(inv, level, chunkBox, 11, 0, 8, ModBlocks.EMBER_BRAZIER.get().defaultBlockState());
-        placeCornerColumn(inv, level, chunkBox, 4, 0, 6, chiseled, ModBlocks.MOTH_LANTERN.get().defaultBlockState());
-        placeCornerColumn(inv, level, chunkBox, 12, 0, 10, chiseled, ModBlocks.MOTH_LANTERN.get().defaultBlockState());
+        placeIfFloorAndAir(inv, level, chunkBox, 5, 0, 8, ModBlocks.EMBER_BRAZIER.defaultBlockState());
+        placeIfFloorAndAir(inv, level, chunkBox, 11, 0, 8, ModBlocks.EMBER_BRAZIER.defaultBlockState());
+        placeCornerColumn(inv, level, chunkBox, 4, 0, 6, chiseled, ModBlocks.MOTH_LANTERN.defaultBlockState());
+        placeCornerColumn(inv, level, chunkBox, 12, 0, 10, chiseled, ModBlocks.MOTH_LANTERN.defaultBlockState());
         placeTallColumn(inv, level, chunkBox, 4, 0, 10, shelf, shelf, lamp);
         placeTallColumn(inv, level, chunkBox, 12, 0, 6, shelf, shelf, lamp);
-        placeIfFloorAndAir(inv, level, chunkBox, 8, 0, 6, ModBlocks.SENTRY_FLOORBOARD.get().defaultBlockState());
+        placeIfFloorAndAir(inv, level, chunkBox, 8, 0, 6, ModBlocks.SENTRY_FLOORBOARD.defaultBlockState());
         for (int z : new int[]{7, 8, 9}) {
             placeIfFloorAndAir(inv, level, chunkBox, 3, 0, z, barrel);
             placeIfFloorAndAir(inv, level, chunkBox, 13, 0, z, barrel);
@@ -861,9 +861,9 @@ public final class CastlePlacer {
     public static void crenellatedRoof(FinalCastleRoof13CrenellatedComponent roof, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
         StructurePieceInvoker inv = (StructurePieceInvoker) roof;
         int max = roof.getBoundingBox().getXSpan() - 1;
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        BlockState brazier = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
+        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.defaultBlockState();
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
+        BlockState brazier = ModBlocks.EMBER_BRAZIER.defaultBlockState();
         BlockState barrel = Blocks.BARREL.defaultBlockState();
 
         for (int[] m : new int[][]{{2, 2}, {max - 2, 2}, {2, max - 2}, {max - 2, max - 2}}) {
@@ -875,8 +875,8 @@ public final class CastlePlacer {
         }
 
         if (max == 16) {
-            placeCornerColumn(inv, level, chunkBox, 8, 0, 12, chiseled, ModBlocks.ECHO_BELL.get().defaultBlockState());
-            placeCornerColumn(inv, level, chunkBox, 12, 0, 8, chiseled, ModBlocks.MOTH_LANTERN.get().defaultBlockState());
+            placeCornerColumn(inv, level, chunkBox, 8, 0, 12, chiseled, ModBlocks.ECHO_BELL.defaultBlockState());
+            placeCornerColumn(inv, level, chunkBox, 12, 0, 8, chiseled, ModBlocks.MOTH_LANTERN.defaultBlockState());
             placeIfFloorAndAir(inv, level, chunkBox, 6, 0, 4, barrel);
             placeIfFloorAndAir(inv, level, chunkBox, 10, 0, 4, barrel);
             placeLootChest(roof, inv, level, chunkBox, random, 8, 0, 4, Direction.SOUTH);
@@ -942,8 +942,8 @@ public final class CastlePlacer {
     private static void hangChandelier(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
                                        int lx, int lz, int topY, int hubY) {
         BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
+        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.defaultBlockState();
+        BlockState lamp = ModBlocks.DAWN_LAMP.defaultBlockState();
         BlockState hangingLantern = Blocks.SOUL_LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
         for (int y = topY; y > hubY; y--) {
             placeIfAir(inv, level, chunkBox, lx, y, lz, chain);
@@ -1011,7 +1011,7 @@ public final class CastlePlacer {
                 && level.getBlockState(spawnPos.above()).isAir()
                 && level.getBlockState(spawnPos.above(2)).isAir()
                 && level.getBlockState(spawnPos.below()).isFaceSturdy(level, spawnPos.below(), Direction.UP)) {
-            RuneSentinel guard = ModEntities.RUNE_SENTINEL.get().create(level.getLevel());
+            RuneSentinel guard = ModEntities.RUNE_SENTINEL.create(level.getLevel());
             if (guard != null) {
                 guard.setRuneColor(color);
                 guard.setPersistenceRequired();
@@ -1030,7 +1030,7 @@ public final class CastlePlacer {
                 && level.getBlockState(spawnPos.above()).isAir()
                 && level.getBlockState(spawnPos.above(2)).isAir()
                 && level.getBlockState(spawnPos.below()).isFaceSturdy(level, spawnPos.below(), Direction.UP)) {
-            Fieldweaver weaver = ModEntities.FIELDWEAVER.get().create(level.getLevel());
+            Fieldweaver weaver = ModEntities.FIELDWEAVER.create(level.getLevel());
             if (weaver != null) {
                 weaver.setRuneColor(color);
                 weaver.setPersistenceRequired();
@@ -1049,7 +1049,7 @@ public final class CastlePlacer {
                 && level.getBlockState(spawnPos.above()).isAir()
                 && level.getBlockState(spawnPos.above(2)).isAir()
                 && level.getBlockState(spawnPos.below()).isFaceSturdy(level, spawnPos.below(), Direction.UP)) {
-            HollowCourtier courtier = ModEntities.HOLLOW_COURTIER.get().create(level.getLevel());
+            HollowCourtier courtier = ModEntities.HOLLOW_COURTIER.create(level.getLevel());
             if (courtier != null) {
                 courtier.setPersistenceRequired();
                 courtier.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, random.nextFloat() * 360f, 0f);
@@ -1064,7 +1064,7 @@ public final class CastlePlacer {
                                      int lx, int ly, int lz) {
         BlockPos spawnPos = inv.tfascension$worldPos(lx, ly, lz).immutable();
         if (chunkBox.isInside(spawnPos) && level.getBlockState(spawnPos).isAir()) {
-            GloamWisp wisp = ModEntities.GLOAM_WISP.get().create(level.getLevel());
+            GloamWisp wisp = ModEntities.GLOAM_WISP.create(level.getLevel());
             if (wisp != null) {
                 wisp.setPersistenceRequired();
                 wisp.moveTo(spawnPos.getX() + 0.5, spawnPos.getY() + 0.2, spawnPos.getZ() + 0.5, random.nextFloat() * 360f, 0f);

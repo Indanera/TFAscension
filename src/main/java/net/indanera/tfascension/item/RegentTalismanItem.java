@@ -68,8 +68,8 @@ public class RegentTalismanItem extends Item {
             }
         }
         for (BlockPos p : found) {
-            level.setBlock(p, ModBlocks.DISSOLVED_FIELD.get().defaultBlockState(), Block.UPDATE_ALL);
-            level.scheduleTick(p, ModBlocks.DISSOLVED_FIELD.get(), OPEN_TICKS);
+            level.setBlock(p, ModBlocks.DISSOLVED_FIELD.defaultBlockState(), Block.UPDATE_ALL);
+            level.scheduleTick(p, ModBlocks.DISSOLVED_FIELD, OPEN_TICKS);
         }
         return found.size();
     }

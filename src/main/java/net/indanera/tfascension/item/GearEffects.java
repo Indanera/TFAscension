@@ -1,6 +1,8 @@
 package net.indanera.tfascension.item;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.indanera.tfascension.TFAscension;
+import net.indanera.tfascension.entity.AscensionEntityData;
 import net.indanera.tfascension.entity.RuneColor;
 import net.indanera.tfascension.registry.ModItems;
 import net.indanera.tfascension.registry.ModTags;
@@ -11,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -22,16 +25,13 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
-import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import twilightforest.init.TFMobEffects;
 
 public final class GearEffects {
@@ -45,10 +45,13 @@ public final class GearEffects {
     private static final String WARD_KEY = "RegaliaWardReady";
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(GearEffects::tick);
-        NeoForge.EVENT_BUS.addListener(GearEffects::incoming);
-        NeoForge.EVENT_BUS.addListener(GearEffects::fall);
-        NeoForge.EVENT_BUS.addListener(GearEffects::arrowImpact);
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (Player player : server.getPlayerList().getPlayers()) {
+                if (player.tickCount % 10 == 0) {
+                    apply(player);
+                }
+            }
+        });
     }
 
     public static boolean wearing(LivingEntity e, EquipmentSlot slot, Item item) {
@@ -56,20 +59,12 @@ public final class GearEffects {
     }
 
     public static boolean fullSet(LivingEntity e) {
-        return wearing(e, EquipmentSlot.HEAD, ModItems.DAWN_HELMET.get()) && wearing(e, EquipmentSlot.CHEST, ModItems.DAWN_CHESTPLATE.get())
-                && wearing(e, EquipmentSlot.LEGS, ModItems.DAWN_LEGGINGS.get()) && wearing(e, EquipmentSlot.FEET, ModItems.DAWN_BOOTS.get());
-    }
-
-    private static void tick(PlayerTickEvent.Post event) {
-        Player player = event.getEntity();
-        if (player.level().isClientSide || player.tickCount % 10 != 0) {
-            return;
-        }
-        apply(player);
+        return wearing(e, EquipmentSlot.HEAD, ModItems.DAWN_HELMET) && wearing(e, EquipmentSlot.CHEST, ModItems.DAWN_CHESTPLATE)
+                && wearing(e, EquipmentSlot.LEGS, ModItems.DAWN_LEGGINGS) && wearing(e, EquipmentSlot.FEET, ModItems.DAWN_BOOTS);
     }
 
     public static void apply(LivingEntity e) {
-        if (wearing(e, EquipmentSlot.HEAD, ModItems.DAWN_HELMET.get())) {
+        if (wearing(e, EquipmentSlot.HEAD, ModItems.DAWN_HELMET)) {
             e.removeEffect(MobEffects.DARKNESS);
             e.removeEffect(MobEffects.BLINDNESS);
         }
@@ -78,8 +73,8 @@ public final class GearEffects {
             e.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
         }
         toggle(e.getAttribute(Attributes.MOVEMENT_SPEED), SPEED_ID, LEGGINGS_SPEED_BONUS, AttributeModifier.Operation.ADD_MULTIPLIED_BASE,
-                wearing(e, EquipmentSlot.LEGS, ModItems.DAWN_LEGGINGS.get()));
-        boolean crown = wearing(e, EquipmentSlot.HEAD, ModItems.REGENT_CROWN.get());
+                wearing(e, EquipmentSlot.LEGS, ModItems.DAWN_LEGGINGS));
+        boolean crown = wearing(e, EquipmentSlot.HEAD, ModItems.REGENT_CROWN);
         if (crown) {
             e.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, true, false, true));
         }
@@ -113,53 +108,45 @@ public final class GearEffects {
         return n;
     }
 
-    private static void incoming(LivingIncomingDamageEvent event) {
-        LivingEntity e = event.getEntity();
-        if (e.level().isClientSide) {
-            return;
-        }
-        if (wearing(e, EquipmentSlot.CHEST, ModItems.DAWN_CHESTPLATE.get()) && wardReady(e)) {
-            CompoundTag data = e.getPersistentData();
+    public static boolean consumeWard(LivingEntity e) {
+        if (wearing(e, EquipmentSlot.CHEST, ModItems.DAWN_CHESTPLATE) && wardReady(e)) {
+            CompoundTag data = AscensionEntityData.get(e);
             data.putLong(WARD_KEY, e.level().getGameTime() + WARD_COOLDOWN);
-            event.setCanceled(true);
             e.level().playSound(null, e.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1.4f);
             if (e.level() instanceof ServerLevel server) {
                 server.sendParticles(ParticleTypes.END_ROD, e.getX(), e.getY() + 1, e.getZ(), 20, .4, .6, .4, .05);
             }
-            return;
+            return true;
         }
-        if (fullSet(e) && event.getSource().getEntity() != null && event.getSource().getEntity().getType().is(ModTags.DAWN_BLESSING_WARDS)) {
-            event.setAmount(event.getAmount() * (1 - SET_REDUCTION));
-        }
+        return false;
+    }
+
+    public static float reduceDamage(LivingEntity entity, DamageSource source, float amount) {
+        return fullSet(entity) && source.getEntity() != null && source.getEntity().getType().builtInRegistryHolder().is(ModTags.DAWN_BLESSING_WARDS)
+                ? amount * (1 - SET_REDUCTION) : amount;
     }
 
     public static boolean wardReady(LivingEntity e) {
-        return e.level().getGameTime() >= e.getPersistentData().getLong(WARD_KEY);
+        return e.level().getGameTime() >= AscensionEntityData.get(e).getLong(WARD_KEY);
     }
 
-    private static void fall(LivingFallEvent event) {
-        if (wearing(event.getEntity(), EquipmentSlot.FEET, ModItems.DAWN_BOOTS.get())) {
-            event.setDamageMultiplier(event.getDamageMultiplier() * BOOTS_FALL_DAMAGE_MULTIPLIER);
-        }
-    }
-
-    private static void arrowImpact(ProjectileImpactEvent event) {
-        if (!(event.getProjectile() instanceof AbstractArrow arrow) || !(arrow.level() instanceof ServerLevel server)) {
+    public static void arrowImpact(Projectile projectile, HitResult result) {
+        if (!(projectile instanceof AbstractArrow arrow) || !(arrow.level() instanceof ServerLevel server)) {
             return;
         }
-        String tag = arrow.getPersistentData().getString(RuneBowItem.TAG);
+        String tag = AscensionEntityData.get(arrow).getString(RuneBowItem.TAG);
         if (tag.isEmpty()) {
             return;
         }
-        arrow.getPersistentData().remove(RuneBowItem.TAG);
+        AscensionEntityData.get(arrow).remove(RuneBowItem.TAG);
         RuneColor color;
         try {
             color = RuneColor.valueOf(tag);
         } catch (IllegalArgumentException ex) {
             return;
         }
-        runeImpact(server, arrow, event.getRayTraceResult().getLocation(),
-                event.getRayTraceResult() instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity l ? l : null, color);
+        runeImpact(server, arrow, result.getLocation(),
+                result instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity l ? l : null, color);
     }
 
     public static void runeImpact(ServerLevel level, AbstractArrow arrow, Vec3 at, LivingEntity target, RuneColor color) {

@@ -1,6 +1,6 @@
 package net.indanera.tfascension.entity;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import net.indanera.tfascension.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -148,7 +148,7 @@ public class RuneSentinel extends Monster {
 
     private void slam() {
         level().broadcastEntityEvent(this, EVENT_SLAM);
-        playSound(ModSounds.RUNE_SENTINEL_SLAM.get(), 1.4f, .8f + random.nextFloat() * .2f);
+        playSound(ModSounds.RUNE_SENTINEL_SLAM, 1.4f, .8f + random.nextFloat() * .2f);
         float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * .8f;
         DamageSource source = damageSources().mobAttack(this);
         for (LivingEntity victim : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(3, 1, 3),
@@ -198,11 +198,11 @@ public class RuneSentinel extends Monster {
             Entity attacker = source.getEntity();
             boolean melee = attacker != null && attacker == source.getDirectEntity();
             if (melee && attacker instanceof LivingEntity living && living.getMainHandItem().getItem() instanceof AxeItem) {
-                playSound(ModSounds.RUNE_SENTINEL_STUN.get(), 1.2f, 1f);
+                playSound(ModSounds.RUNE_SENTINEL_STUN, 1.2f, 1f);
                 stun(STUN_FROM_AXE);
                 return super.hurt(source, amount * .5f);
             }
-            playSound(ModSounds.RUNE_SENTINEL_BLOCK.get(), 1f, .8f + random.nextFloat() * .4f);
+            playSound(ModSounds.RUNE_SENTINEL_BLOCK, 1f, .8f + random.nextFloat() * .4f);
             level().broadcastEntityEvent(this, EVENT_BLOCK);
             if (melee && attacker instanceof LivingEntity living) {
                 living.knockback(.5, getX() - living.getX(), getZ() - living.getZ());
@@ -246,22 +246,22 @@ public class RuneSentinel extends Monster {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.RUNE_SENTINEL_AMBIENT.get();
+        return ModSounds.RUNE_SENTINEL_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return ModSounds.RUNE_SENTINEL_HURT.get();
+        return ModSounds.RUNE_SENTINEL_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.RUNE_SENTINEL_DEATH.get();
+        return ModSounds.RUNE_SENTINEL_DEATH;
     }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        playSound(ModSounds.RUNE_SENTINEL_STEP.get(), .6f, 1f);
+        playSound(ModSounds.RUNE_SENTINEL_STEP, .6f, 1f);
     }
 
     private final class StunnedGoal extends Goal {

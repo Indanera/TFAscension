@@ -3,22 +3,21 @@ package net.indanera.tfascension.registry;
 import java.util.EnumMap;
 import java.util.List;
 import net.indanera.tfascension.TFAscension;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModArmorMaterials {
-    public static final DeferredRegister<ArmorMaterial> MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, TFAscension.MOD_ID);
 
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> DAWN_REGALIA = MATERIALS.register("dawn_regalia", () -> new ArmorMaterial(
-            defense(3, 9, 7, 3), 18, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(ModItems.GLOAMSTEEL_INGOT.get()),
+    public static final Holder<ArmorMaterial> DAWN_REGALIA = Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, TFAscension.id("dawn_regalia"), new ArmorMaterial(
+            defense(3, 9, 7, 3), 18, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(ModItems.GLOAMSTEEL_INGOT),
             List.of(new ArmorMaterial.Layer(TFAscension.id("dawn_regalia"))), 3.0f, .1f));
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> REGENT_CROWN = MATERIALS.register("regent_crown", () -> new ArmorMaterial(
-            defense(3, 0, 0, 0), 25, SoundEvents.ARMOR_EQUIP_GOLD, () -> Ingredient.of(ModItems.GLOAMSTEEL_INGOT.get()),
+    public static final Holder<ArmorMaterial> REGENT_CROWN = Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, TFAscension.id("regent_crown"), new ArmorMaterial(
+            defense(3, 0, 0, 0), 25, SoundEvents.ARMOR_EQUIP_GOLD, () -> Ingredient.of(ModItems.GLOAMSTEEL_INGOT),
             List.of(new ArmorMaterial.Layer(TFAscension.id("regent_crown"))), 2.0f, 0f));
 
     private static EnumMap<ArmorItem.Type, Integer> defense(int helmet, int chest, int legs, int boots) {
@@ -30,6 +29,8 @@ public final class ModArmorMaterials {
         map.put(ArmorItem.Type.BODY, chest);
         return map;
     }
+
+    public static void register() {}
 
     private ModArmorMaterials() {}
 }

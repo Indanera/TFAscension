@@ -1,7 +1,7 @@
 package net.indanera.tfascension.entity;
 
 import java.util.EnumSet;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import net.indanera.tfascension.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -117,7 +117,7 @@ public class GloamWisp extends PathfinderMob implements Enemy {
                 e -> e != this && e.isAlive() && !CastleAlliance.isMember(e))) {
             e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, BURST_TICKS, 0), this);
         }
-        playSound(ModSounds.GLOAM_WISP_BURST.get(), 1.2f, 1f);
+        playSound(ModSounds.GLOAM_WISP_BURST, 1.2f, 1f);
         if (level() instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.FLASH, getX(), getY() + .3, getZ(), 1, 0, 0, 0, 0);
             server.sendParticles(ParticleTypes.END_ROD, getX(), getY() + .3, getZ(), 30, .3, .3, .3, .15);
@@ -140,12 +140,12 @@ public class GloamWisp extends PathfinderMob implements Enemy {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.GLOAM_WISP_AMBIENT.get();
+        return ModSounds.GLOAM_WISP_AMBIENT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.GLOAM_WISP_BURST.get();
+        return ModSounds.GLOAM_WISP_BURST;
     }
 
     @Override

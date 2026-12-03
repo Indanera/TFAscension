@@ -9,12 +9,11 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.fabricmc.fabric.api.client.model.loading.v1.FabricBakedModelManager;
+import net.minecraft.resources.ResourceLocation;
 
 public final class EchoBellRenderer implements BlockEntityRenderer<EchoBellBlockEntity> {
-    public static final ModelResourceLocation PENDULUM =
-            ModelResourceLocation.standalone(TFAscension.id("block/echo_bell_pendulum"));
+    public static final ResourceLocation PENDULUM = TFAscension.id("block/echo_bell_pendulum");
 
     public EchoBellRenderer(BlockEntityRendererProvider.Context context) {}
 
@@ -29,9 +28,9 @@ public final class EchoBellRenderer implements BlockEntityRenderer<EchoBellBlock
         pose.translate(-.5, -pivotY, -.5);
 
         Minecraft minecraft = Minecraft.getInstance();
-        var model = minecraft.getModelManager().getModel(PENDULUM);
+        var model = ((FabricBakedModelManager) minecraft.getModelManager()).getModel(PENDULUM);
         minecraft.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.solidBlockSheet()),
-                bell.getBlockState(), model, 1f, 1f, 1f, packedLight, packedOverlay, ModelData.EMPTY, null);
+                bell.getBlockState(), model, 1f, 1f, 1f, packedLight, packedOverlay);
         pose.popPose();
     }
 }

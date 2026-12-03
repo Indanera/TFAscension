@@ -45,7 +45,7 @@ public abstract class FinalCastleMazeTowerMixin {
             int px = sideWall ? x : x + side;
             int pz = sideWall ? z + side : z;
             inv.tfascension$placeBlock(level, tower.color, px, y + 1, pz, bounds);
-            inv.tfascension$placeBlock(level, ModBlocks.DAWN_LAMP.get().defaultBlockState(),
+            inv.tfascension$placeBlock(level, ModBlocks.DAWN_LAMP.defaultBlockState(),
                     px, y + 2, pz, bounds);
         }
     }

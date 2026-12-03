@@ -16,7 +16,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4f;
 
 public final class RegentThroneRenderer implements BlockEntityRenderer<RegentThroneBlockEntity> {
@@ -32,9 +31,8 @@ public final class RegentThroneRenderer implements BlockEntityRenderer<RegentThr
     public RegentThroneRenderer(BlockEntityRendererProvider.Context ctx) {}
 
     @Override
-    public AABB getRenderBoundingBox(RegentThroneBlockEntity blockEntity) {
-        BlockPos pos = blockEntity.getBlockPos();
-        return new AABB(pos.getX() - 2, pos.getY(), pos.getZ() - 2, pos.getX() + 3, pos.getY() + 6, pos.getZ() + 3);
+    public boolean shouldRenderOffScreen(RegentThroneBlockEntity blockEntity) {
+        return true;
     }
 
     @Override

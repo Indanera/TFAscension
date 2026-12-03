@@ -1,6 +1,6 @@
 package net.indanera.tfascension.block;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import net.indanera.tfascension.entity.TwilightRegent;
 import net.indanera.tfascension.registry.ModBlocks;
 import net.indanera.tfascension.registry.ModBlockEntities;
@@ -34,7 +34,7 @@ public class RegentThroneBlockEntity extends BlockEntity {
     private AABB arena;
 
     public RegentThroneBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.REGENT_THRONE.get(), pos, state);
+        super(ModBlockEntities.REGENT_THRONE, pos, state);
     }
 
     public boolean defeated() {
@@ -104,7 +104,7 @@ public class RegentThroneBlockEntity extends BlockEntity {
                     return null;
                 }
                 BlockState s = level.getBlockState(p);
-                if (s.is(TFBlocks.VIOLET_FORCE_FIELD.get()) || s.is(ModBlocks.DISSOLVED_FIELD.get())) {
+                if (s.is(TFBlocks.VIOLET_FORCE_FIELD.get()) || s.is(ModBlocks.DISSOLVED_FIELD)) {
                     reach[i] = d;
                 }
             }
@@ -141,7 +141,7 @@ public class RegentThroneBlockEntity extends BlockEntity {
         if (!force && !challenger) {
             return null;
         }
-        TwilightRegent regent = ModEntities.TWILIGHT_REGENT.get().create(server);
+        TwilightRegent regent = ModEntities.TWILIGHT_REGENT.create(server);
         if (regent == null) {
             return null;
         }

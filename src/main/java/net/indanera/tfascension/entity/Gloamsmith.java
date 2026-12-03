@@ -79,13 +79,13 @@ public class Gloamsmith extends CastleBoss {
 
     public void temper() {
         entityData.set(TEMPER, TEMPER_TICKS);
-        playSound(ModSounds.GLOAMSMITH_TEMPER.get(), 1.5f, 1f);
+        playSound(ModSounds.GLOAMSMITH_TEMPER, 1.5f, 1f);
     }
 
     public void quench() {
         entityData.set(TEMPER, 0);
         stun(QUENCH_STUN);
-        playSound(ModSounds.GLOAMSMITH_QUENCH.get(), 1.5f, 1f);
+        playSound(ModSounds.GLOAMSMITH_QUENCH, 1.5f, 1f);
         if (level() instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1.5, getZ(), 40, .6, .8, .6, .05);
         }
@@ -147,7 +147,7 @@ public class Gloamsmith extends CastleBoss {
         billet.shoot(dx, dy + Math.sqrt(dx * dx + dz * dz) * .15, dz, 1.2f, 3f);
         level().addFreshEntity(billet);
         level().broadcastEntityEvent(this, EVENT_THROW);
-        playSound(ModSounds.GLOAMSMITH_THROW.get(), 1f, 1f);
+        playSound(ModSounds.GLOAMSMITH_THROW, 1f, 1f);
     }
 
     public int sowEmbers(LivingEntity target) {
@@ -160,7 +160,7 @@ public class Gloamsmith extends CastleBoss {
             }
         }
         if (lit > 0) {
-            playSound(ModSounds.GLOAMSMITH_THROW.get(), 1f, .6f);
+            playSound(ModSounds.GLOAMSMITH_THROW, 1f, .6f);
         }
         return lit;
     }
@@ -168,7 +168,7 @@ public class Gloamsmith extends CastleBoss {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (!level().isClientSide && isTempered() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-            playSound(ModSounds.GLOAMSMITH_CLANG.get(), 1f, .9f + random.nextFloat() * .2f);
+            playSound(ModSounds.GLOAMSMITH_CLANG, 1f, .9f + random.nextFloat() * .2f);
             return false;
         }
         return super.hurt(source, isStunned() ? amount * 1.25f : amount);
@@ -177,7 +177,7 @@ public class Gloamsmith extends CastleBoss {
     @Override
     public boolean doHurtTarget(Entity target) {
         level().broadcastEntityEvent(this, EVENT_HAMMER);
-        playSound(ModSounds.GLOAMSMITH_HAMMER.get(), 1.2f, .9f + random.nextFloat() * .2f);
+        playSound(ModSounds.GLOAMSMITH_HAMMER, 1.2f, .9f + random.nextFloat() * .2f);
         boolean hit = super.doHurtTarget(target);
         if (hit && isTempered()) {
             target.igniteForSeconds(3);
@@ -210,16 +210,16 @@ public class Gloamsmith extends CastleBoss {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.GLOAMSMITH_AMBIENT.get();
+        return ModSounds.GLOAMSMITH_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return ModSounds.GLOAMSMITH_HURT.get();
+        return ModSounds.GLOAMSMITH_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.GLOAMSMITH_DEATH.get();
+        return ModSounds.GLOAMSMITH_DEATH;
     }
 }

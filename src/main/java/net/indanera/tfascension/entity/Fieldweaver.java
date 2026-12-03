@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import net.indanera.tfascension.registry.ModSounds;
 import net.indanera.tfascension.registry.ModTags;
 import net.minecraft.core.BlockPos;
@@ -47,7 +47,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.registries.DeferredBlock;
 import org.joml.Vector3f;
 import twilightforest.block.CastleDoorBlock;
 import twilightforest.init.TFBlocks;
@@ -373,7 +372,7 @@ public class Fieldweaver extends Monster {
         entityData.set(CAST, CAST_TICKS);
         getNavigation().stop();
         lookAt(target, 360, 360);
-        playSound(ModSounds.FIELDWEAVER_WEAVE.get(), 0.75f, 1.15f);
+        playSound(ModSounds.FIELDWEAVER_WEAVE, 0.75f, 1.15f);
         return true;
     }
 
@@ -398,21 +397,21 @@ public class Fieldweaver extends Monster {
         shuttle = thrown;
         entityData.set(SHUTTLE_AWAY, true);
         entityData.set(CAST, 8);
-        playSound(ModSounds.FIELDWEAVER_WEAVE.get(), 1f, 1.65f);
+        playSound(ModSounds.FIELDWEAVER_WEAVE, 1f, 1.65f);
         return true;
     }
 
     @Nullable
     public LivingEntity tryHeal() {
         LivingEntity patient = level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(HEAL_RANGE),
-                        e -> e.isAlive() && e.getType().is(ModTags.CASTLE_GARRISON) && e.getHealth() < e.getMaxHealth())
+                        e -> e.isAlive() && e.getType().builtInRegistryHolder().is(ModTags.CASTLE_GARRISON) && e.getHealth() < e.getMaxHealth())
                 .stream().min(Comparator.comparingDouble(e -> e.getHealth() / e.getMaxHealth())).orElse(null);
         if (patient == null) {
             return null;
         }
         patient.heal(HEAL_AMOUNT);
         entityData.set(CAST, CAST_TICKS);
-        playSound(ModSounds.FIELDWEAVER_HEAL.get(), 1f, 1f);
+        playSound(ModSounds.FIELDWEAVER_HEAL, 1f, 1f);
         if (level() instanceof ServerLevel server) {
             Vec3 from = position().add(0, getBbHeight() * .8, 0), to = patient.position().add(0, patient.getBbHeight() * .6, 0);
             DustParticleOptions mote = dust();
@@ -428,12 +427,12 @@ public class Fieldweaver extends Monster {
         return new DustParticleOptions(colour(), 1.2f);
     }
 
-    private DeferredBlock<Block> forceField() {
+    private Block forceField() {
         return switch (runeColor()) {
-            case YELLOW -> TFBlocks.ORANGE_FORCE_FIELD;
-            case BLUE -> TFBlocks.BLUE_FORCE_FIELD;
-            case PINK -> TFBlocks.PINK_FORCE_FIELD;
-            case VIOLET -> TFBlocks.VIOLET_FORCE_FIELD;
+            case YELLOW -> TFBlocks.ORANGE_FORCE_FIELD.get();
+            case BLUE -> TFBlocks.BLUE_FORCE_FIELD.get();
+            case PINK -> TFBlocks.PINK_FORCE_FIELD.get();
+            case VIOLET -> TFBlocks.VIOLET_FORCE_FIELD.get();
         };
     }
 
@@ -443,7 +442,7 @@ public class Fieldweaver extends Monster {
     }
 
     private void clearLegacyWalls() {
-        Block field = forceField().get();
+        Block field = forceField();
         legacyWall.removeIf(packed -> {
             BlockPos pos = BlockPos.of(packed);
             if (!level().isLoaded(pos)) {
@@ -538,17 +537,17 @@ public class Fieldweaver extends Monster {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.FIELDWEAVER_AMBIENT.get();
+        return ModSounds.FIELDWEAVER_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return ModSounds.FIELDWEAVER_HURT.get();
+        return ModSounds.FIELDWEAVER_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.FIELDWEAVER_DEATH.get();
+        return ModSounds.FIELDWEAVER_DEATH;
     }
 
     private final class WeaveGoal extends Goal {

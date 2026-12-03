@@ -2,7 +2,7 @@ package net.indanera.tfascension.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.function.ToIntFunction;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import net.indanera.tfascension.TFAscension;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;

@@ -1,5 +1,6 @@
 package net.indanera.tfascension.block;
 
+import net.minecraft.world.phys.Vec3;
 import net.indanera.tfascension.TFAscension;
 import net.indanera.tfascension.registry.ModBlockEntities;
 import net.indanera.tfascension.registry.ModBlocks;
@@ -27,17 +28,12 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.VanillaGameEvent;
 
-@EventBusSubscriber(modid = TFAscension.MOD_ID)
 public class EchoBellBlock extends Block implements EntityBlock {
     private static final VoxelShape SHAPE = Block.box(2, 0, 3, 14, 16, 13);
     private static final int EVENT_SWING = 1;
@@ -57,7 +53,7 @@ public class EchoBellBlock extends Block implements EntityBlock {
     @Override
     @SuppressWarnings("unchecked")
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide && type == ModBlockEntities.ECHO_BELL.get()
+        return level.isClientSide && type == ModBlockEntities.ECHO_BELL
                 ? (BlockEntityTicker<T>) (BlockEntityTicker<EchoBellBlockEntity>) EchoBellBlockEntity::clientTick
                 : null;
     }
@@ -89,17 +85,15 @@ public class EchoBellBlock extends Block implements EntityBlock {
         return state.getValue(RINGING) ? 15 : 0;
     }
 
-    @SubscribeEvent
-    public static void onBellEvent(VanillaGameEvent event) {
-        if (event.getVanillaEvent() != GameEvent.BLOCK_CHANGE || !(event.getLevel() instanceof ServerLevel server)) return;
-        BlockPos source = BlockPos.containing(event.getEventPosition());
+    public static void onBellEvent(ServerLevel server, Vec3 position) {
+        BlockPos source = BlockPos.containing(position);
         BlockState state = server.getBlockState(source);
-        if (!state.is(Blocks.BELL) && !state.is(ModBlocks.GREAT_BELL.get())) return;
+        if (!state.is(Blocks.BELL) && !state.is(ModBlocks.GREAT_BELL)) return;
         for (int x = (source.getX() - 12) >> 4; x <= (source.getX() + 12) >> 4; x++) {
             for (int z = (source.getZ() - 12) >> 4; z <= (source.getZ() + 12) >> 4; z++) {
                 var chunk = server.getChunkSource().getChunkNow(x, z);
                 if (chunk != null) {
-                    chunk.findBlocks(s -> s.is(ModBlocks.ECHO_BELL.get()), (pos, bell) -> {
+                    chunk.findBlocks(s -> s.is(ModBlocks.ECHO_BELL), (pos, bell) -> {
                         if (source.distSqr(pos) <= 144) server.scheduleTick(pos.immutable(), bell.getBlock(), 5);
                     });
                 }

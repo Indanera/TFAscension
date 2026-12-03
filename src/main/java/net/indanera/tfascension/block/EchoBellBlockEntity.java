@@ -15,7 +15,7 @@ public final class EchoBellBlockEntity extends BlockEntity {
     private int ticks;
 
     public EchoBellBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.ECHO_BELL.get(), pos, state);
+        super(ModBlockEntities.ECHO_BELL, pos, state);
     }
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, EchoBellBlockEntity bell) {

@@ -1,11 +1,13 @@
 package net.indanera.tfascension.castle;
 
+import com.mojang.brigadier.CommandDispatcher;
 import java.io.IOException;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
+import net.fabricmc.loader.api.FabricLoader;
 import net.indanera.tfascension.TFAscension;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -19,15 +21,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 public final class DungeonDumpCommand {
-    public static void register(RegisterCommandsEvent event) {
-        if (FMLEnvironment.production) {
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        if (!FabricLoader.getInstance().isDevelopmentEnvironment()) {
             return;
         }
-        event.getDispatcher().register(Commands.literal("tfascension").requires(s -> s.hasPermission(2))
+        dispatcher.register(Commands.literal("tfascension").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("dungeon_dump").executes(c -> dump(c.getSource()))));
     }
 

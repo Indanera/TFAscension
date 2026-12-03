@@ -25,19 +25,19 @@ public final class CastleSpawns {
         if (config == null) {
             config = ControlledSpawningConfig.create(Map.of(
                     "0", List.of(
-                            spawn(ModEntities.RUNE_SENTINEL.get(), 10, 1, 2),
-                            spawn(ModEntities.GLOAM_WISP.get(), 8, 1, 3),
-                            spawn(ModEntities.FIELDWEAVER.get(), 3, 1, 1)),
+                            spawn(ModEntities.RUNE_SENTINEL, 10, 1, 2),
+                            spawn(ModEntities.GLOAM_WISP, 8, 1, 3),
+                            spawn(ModEntities.FIELDWEAVER, 3, 1, 1)),
                     "1", List.of(
-                            spawn(ModEntities.RUNE_SENTINEL.get(), 10, 1, 3),
-                            spawn(ModEntities.FIELDWEAVER.get(), 6, 1, 1),
-                            spawn(ModEntities.GLOAM_WISP.get(), 3, 1, 2)),
+                            spawn(ModEntities.RUNE_SENTINEL, 10, 1, 3),
+                            spawn(ModEntities.FIELDWEAVER, 6, 1, 1),
+                            spawn(ModEntities.GLOAM_WISP, 3, 1, 2)),
                     "2", List.of(
-                            spawn(ModEntities.HOLLOW_COURTIER.get(), 10, 1, 2),
-                            spawn(ModEntities.RUNE_SENTINEL.get(), 4, 1, 1),
-                            spawn(ModEntities.GLOAM_WISP.get(), 3, 1, 1)),
+                            spawn(ModEntities.HOLLOW_COURTIER, 10, 1, 2),
+                            spawn(ModEntities.RUNE_SENTINEL, 4, 1, 1),
+                            spawn(ModEntities.GLOAM_WISP, 3, 1, 1)),
                     "3", List.of(
-                            spawn(ModEntities.HOLLOW_COURTIER.get(), 6, 1, 1))
+                            spawn(ModEntities.HOLLOW_COURTIER, 6, 1, 1))
             ), List.of(), List.of());
         }
         return config;
@@ -50,7 +50,7 @@ public final class CastleSpawns {
                 List.of(Filterable.passThrough(Component.translatable("tfascension.book.castle.1")),
                         Filterable.passThrough(Component.translatable("tfascension.book.castle.2"))),
                 true));
-        book.set(TFDataComponents.TRANSLATABLE_BOOK, Unit.INSTANCE);
+        book.set(TFDataComponents.TRANSLATABLE_BOOK.get(), Unit.INSTANCE);
         return book;
     }
 

@@ -1,8 +1,10 @@
 package net.indanera.tfascension.castle;
 
+import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import java.util.Map;
 import java.util.TreeMap;
+import net.fabricmc.loader.api.FabricLoader;
 import net.indanera.tfascension.TFAscension;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -20,16 +22,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import twilightforest.world.components.structures.finalcastle.FinalCastleDungeonForgeRoomComponent;
 
 public final class CastleReportCommand {
-    public static void register(RegisterCommandsEvent event) {
-        if (FMLEnvironment.production) {
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        if (!FabricLoader.getInstance().isDevelopmentEnvironment()) {
             return;
         }
-        event.getDispatcher().register(Commands.literal("tfascension").requires(s -> s.hasPermission(2))
+        dispatcher.register(Commands.literal("tfascension").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("castle_report")
                         .executes(c -> report(c.getSource(), 12))
                         .then(Commands.argument("chunks", IntegerArgumentType.integer(1, 32))
