@@ -19,7 +19,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4f;
 
 public final class GreatBellRenderer implements BlockEntityRenderer<GreatBellBlockEntity, GreatBellRenderer.State> {
@@ -39,9 +38,8 @@ public final class GreatBellRenderer implements BlockEntityRenderer<GreatBellBlo
     public GreatBellRenderer(BlockEntityRendererProvider.Context ctx) {}
 
     @Override
-    public AABB getRenderBoundingBox(GreatBellBlockEntity blockEntity) {
-        BlockPos pos = blockEntity.getBlockPos();
-        return new AABB(pos.getX() - 2, pos.getY(), pos.getZ() - 2, pos.getX() + 3, pos.getY() + 5, pos.getZ() + 3);
+    public boolean shouldRenderOffScreen() {
+        return true;
     }
 
     @Override

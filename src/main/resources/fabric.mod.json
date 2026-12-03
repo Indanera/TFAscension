@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "tfascension",
+  "name": "Twilight Forest: Ascension",
+  "version": "${version}",
+  "description": "The missing finale of the Twilight Forest.",
+  "authors": ["Indanera"],
+  "license": "LGPL-3.0-only",
+  "icon": "tfascension_logo.png",
+  "entrypoints": {
+    "main": ["net.indanera.tfascension.TFAscension"],
+    "client": ["net.indanera.tfascension.client.ModClient"]
+  },
+  "mixins": ["tfascension.mixins.json"],
+  "depends": {
+    "minecraft": "${minecraft}",
+    "java": ">=${java}",
+    "fabricloader": ">=${loader}",
+    "fabric-api": ">=${fabricApi}",
+    "twilightforest": "${twilightforest}"
+  }
+}

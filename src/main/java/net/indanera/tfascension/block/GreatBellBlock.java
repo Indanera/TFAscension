@@ -1,7 +1,7 @@
 package net.indanera.tfascension.block;
 
 import com.mojang.serialization.MapCodec;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 import net.indanera.tfascension.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
@@ -66,7 +66,7 @@ public class GreatBellBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return createTickerHelper(type, ModBlockEntities.GREAT_BELL.get(),
+        return createTickerHelper(type, ModBlockEntities.GREAT_BELL,
                 level.isClientSide() ? GreatBellBlockEntity::clientTick : GreatBellBlockEntity::serverTick);
     }
 

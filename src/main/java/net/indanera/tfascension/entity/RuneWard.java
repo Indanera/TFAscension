@@ -41,11 +41,11 @@ public class RuneWard extends Mob {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return ModSounds.RUNE_SENTINEL_BLOCK.get();
+        return ModSounds.RUNE_SENTINEL_BLOCK;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.GLOAM_WISP_BURST.get();
+        return ModSounds.GLOAM_WISP_BURST;
     }
 }

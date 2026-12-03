@@ -1,14 +1,19 @@
 plugins {
-    id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.fabricmc.fabric-loom' version '1.17.21'
 }
 
 version = "${minecraft_version}-${mod_version}"
 group = mod_group_id
-base { archivesName = mod_id }
+base { archivesName = "${mod_id}-fabric" }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 repositories {
+    mavenCentral()
+    maven {
+        name = 'Fuzs'
+        url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'
+        content { includeGroup 'fuzs.forgeconfigapiport' }
+    }
     maven {
         name = 'CurseMaven'
         url = 'https://cursemaven.com'
@@ -16,74 +21,57 @@ repositories {
     }
 }
 
-sourceSets.main.resources {
-    srcDir 'src/generated/resources'
-    exclude 'src/generated/**/.cache'
+def twilightForestArtifact = configurations.create('twilightForestArtifact') {
+    canBeResolved = true
+    canBeConsumed = false
+    transitive = false
 }
-
-neoForge {
-    version = project.neo_version
-
-    runs {
-        client {
-            client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-        server {
-            server()
-            programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-        gameTestServer {
-            type = 'gameTestServer'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-        data {
-            clientData()
-            programArguments.addAll '--mod', project.mod_id, '--all',
-                    '--output', file('src/generated/resources/').getAbsolutePath(),
-                    '--existing', file('src/main/resources/').getAbsolutePath()
-        }
-        configureEach {
-            gameDirectory = project.file('run-26')
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-            logLevel = org.slf4j.event.Level.DEBUG
-        }
+def unpackCarminite = tasks.register('unpackCarminite', Sync) {
+    from({ zipTree(twilightForestArtifact.singleFile) }) {
+        include 'META-INF/jars/carminite-lib-*.jar'
+        eachFile { path = name }
+        includeEmptyDirs = false
     }
-
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
-        }
-    }
+    into layout.buildDirectory.dir('twilightforest-libraries')
 }
 
 dependencies {
-    implementation "curse.maven:the-twilight-forest-227639:${twilightforest_file_id}"
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    compileOnly "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.1.5"
+    def twilightForest = "curse.maven:the-twilight-forest-227639:${twilightforest_file_id}"
+    implementation twilightForest
+    add('twilightForestArtifact', twilightForest)
+    compileOnly files(layout.buildDirectory.file("twilightforest-libraries/carminite-lib-${twilightforest_version}.jar")).builtBy(unpackCarminite)
 }
 
-def replaceProperties = [
-        minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
-        neo_version: neo_version, neo_version_range: neo_version_range,
-        twilightforest_version_range: twilightforest_version_range,
-        mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
-        mod_authors: mod_authors, mod_description: mod_description
-]
-def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
-    inputs.properties replaceProperties
-    expand replaceProperties
-    from 'src/main/templates'
-    into 'build/generated/sources/modMetadata'
+sourceSets.main.resources.srcDir 'src/generated/resources'
+sourceSets.main.java {
+    exclude 'net/indanera/tfascension/gametest/**', 'net/indanera/tfascension/data/**'
 }
-sourceSets.main.resources.srcDir generateModMetadata
-neoForge.ideSyncTask generateModMetadata
+
+processResources {
+    def metadata = [
+        minecraft: minecraft_version,
+        version: mod_version,
+        twilightforest: twilightforest_version,
+        loader: loader_minimum,
+        fabricApi: fabric_api_version,
+        java: '25'
+    ]
+    inputs.properties metadata
+    filesMatching('fabric.mod.json') { expand metadata }
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.compilerArgs += ['-Xmaxerrs', '2000']
+    options.compilerArgs += ['-Xmaxerrs', '500']
 }
-sourceSets.main.java { exclude 'net/indanera/tfascension/gametest/**' }
 
-tasks.named('jar') {
-    from(rootProject.files('LICENSE', 'COPYING', 'LICENSE-ASSETS.md', 'NOTICE.md')) { into "META-INF/licenses/${mod_id}" }
-    exclude 'net/indanera/tfascension/gametest/**', 'data/tfascension/structure/platform_5x5.nbt'
+jar {
+    from(rootProject.files('LICENSE', 'COPYING', 'LICENSE-ASSETS.md', 'NOTICE.md')) {
+        into "META-INF/licenses/${mod_id}"
+    }
+    exclude 'data/tfascension/structure/platform_5x5.nbt'
 }

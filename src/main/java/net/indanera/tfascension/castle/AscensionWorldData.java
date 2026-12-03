@@ -21,7 +21,7 @@ public final class AscensionWorldData extends SavedData {
     public static final int CASTLE_RADIUS = 320;
     private static final SavedDataType<AscensionWorldData> TYPE = new SavedDataType<>(
             TFAscension.id("castles"), AscensionWorldData::new,
-            CompoundTag.CODEC.xmap(AscensionWorldData::load, data -> data.save(new CompoundTag())));
+            CompoundTag.CODEC.xmap(AscensionWorldData::load, data -> data.save(new CompoundTag())), null);
 
     public enum Steward { NAGA, LICH, HYDRA, UR_GHAST, SNOW_QUEEN }
 

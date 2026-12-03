@@ -3,7 +3,7 @@ package net.indanera.tfascension.block;
 import com.mojang.serialization.MapCodec;
 import java.util.EnumMap;
 import java.util.Map;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 import net.indanera.tfascension.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -104,7 +104,7 @@ public class RegentThroneBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide() ? null : createTickerHelper(type, ModBlockEntities.REGENT_THRONE.get(), RegentThroneBlockEntity::serverTick);
+        return level.isClientSide() ? null : createTickerHelper(type, ModBlockEntities.REGENT_THRONE, RegentThroneBlockEntity::serverTick);
     }
 
     @Override

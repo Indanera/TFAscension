@@ -50,7 +50,7 @@ public class WovenShuttle extends ThrowableProjectile {
     }
 
     public WovenShuttle(Level level, Fieldweaver owner) {
-        this(ModEntities.WOVEN_SHUTTLE.get(), level);
+        this(ModEntities.WOVEN_SHUTTLE, level);
         setOwner(owner);
         setRuneColor(owner.runeColor());
     }

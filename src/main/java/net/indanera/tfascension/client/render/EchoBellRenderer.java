@@ -17,15 +17,36 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.ModelDebugName;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
+import net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey;
+import net.fabricmc.fabric.api.client.model.loading.v1.FabricModelManager;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.fabric.api.client.model.loading.v1.UnbakedExtraModel;
+import net.minecraft.client.renderer.block.dispatch.SingleVariant;
+import net.minecraft.client.renderer.block.dispatch.Variant;
+import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.client.resources.model.ResolvableModel;
 import org.jspecify.annotations.Nullable;
 
 public final class EchoBellRenderer implements BlockEntityRenderer<EchoBellBlockEntity, EchoBellRenderer.State> {
-    public static final StandaloneModelKey<BlockStateModel> PENDULUM = new StandaloneModelKey<>(
-            (ModelDebugName) () -> TFAscension.id("block/echo_bell_pendulum").toString());
+    private static final ExtraModelKey<BlockStateModel> PENDULUM = ExtraModelKey.create(
+            () -> TFAscension.id("block/echo_bell_pendulum").toString());
+
+    public static void registerModel() {
+        var model = new SingleVariant.Unbaked(new Variant(TFAscension.id("block/echo_bell_pendulum")));
+        ModelLoadingPlugin.register(context -> context.addModel(PENDULUM, new UnbakedExtraModel<>() {
+            @Override
+            public void resolveDependencies(ResolvableModel.Resolver resolver) {
+                model.resolveDependencies(resolver);
+            }
+
+            @Override
+            public BlockStateModel bake(ModelBaker baker) {
+                return model.bake(baker);
+            }
+        }));
+    }
 
     public static final class State extends BlockEntityRenderState {
         float angle;
@@ -47,7 +68,7 @@ public final class EchoBellRenderer implements BlockEntityRenderer<EchoBellBlock
 
     @Override
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-        BlockStateModel model = Minecraft.getInstance().getModelManager().getStandaloneModel(PENDULUM);
+        BlockStateModel model = ((FabricModelManager) Minecraft.getInstance().getModelManager()).getModel(PENDULUM);
         if (model == null) {
             return;
         }

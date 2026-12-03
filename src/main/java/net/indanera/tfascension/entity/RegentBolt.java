@@ -34,7 +34,7 @@ public class RegentBolt extends ThrowableItemProjectile {
     }
 
     public RegentBolt(Level level, LivingEntity owner, Kind kind) {
-        super(ModEntities.REGENT_BOLT.get(), owner, level, new ItemStack(kind == Kind.ICE ? ModItems.BLUE_RUNE_SHARD.get() : Items.AMETHYST_SHARD));
+        super(ModEntities.REGENT_BOLT, owner, level, new ItemStack(kind == Kind.ICE ? ModItems.BLUE_RUNE_SHARD : Items.AMETHYST_SHARD));
         setKind(kind);
     }
 

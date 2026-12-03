@@ -27,19 +27,19 @@ public final class CastleSpawns {
         if (config == null) {
             config = ControlledSpawningConfig.create(Map.of(
                     "0", WeightedList.<SpawnerData>builder()
-                            .add(spawn(ModEntities.RUNE_SENTINEL.get(), 1, 2), 10)
-                            .add(spawn(ModEntities.GLOAM_WISP.get(), 1, 3), 8)
-                            .add(spawn(ModEntities.FIELDWEAVER.get(), 1, 1), 3).build(),
+                            .add(spawn(ModEntities.RUNE_SENTINEL, 1, 2), 10)
+                            .add(spawn(ModEntities.GLOAM_WISP, 1, 3), 8)
+                            .add(spawn(ModEntities.FIELDWEAVER, 1, 1), 3).build(),
                     "1", WeightedList.<SpawnerData>builder()
-                            .add(spawn(ModEntities.RUNE_SENTINEL.get(), 1, 3), 10)
-                            .add(spawn(ModEntities.FIELDWEAVER.get(), 1, 1), 6)
-                            .add(spawn(ModEntities.GLOAM_WISP.get(), 1, 2), 3).build(),
+                            .add(spawn(ModEntities.RUNE_SENTINEL, 1, 3), 10)
+                            .add(spawn(ModEntities.FIELDWEAVER, 1, 1), 6)
+                            .add(spawn(ModEntities.GLOAM_WISP, 1, 2), 3).build(),
                     "2", WeightedList.<SpawnerData>builder()
-                            .add(spawn(ModEntities.HOLLOW_COURTIER.get(), 1, 2), 10)
-                            .add(spawn(ModEntities.RUNE_SENTINEL.get(), 1, 1), 4)
-                            .add(spawn(ModEntities.GLOAM_WISP.get(), 1, 1), 3).build(),
+                            .add(spawn(ModEntities.HOLLOW_COURTIER, 1, 2), 10)
+                            .add(spawn(ModEntities.RUNE_SENTINEL, 1, 1), 4)
+                            .add(spawn(ModEntities.GLOAM_WISP, 1, 1), 3).build(),
                     "3", WeightedList.<SpawnerData>builder()
-                            .add(spawn(ModEntities.HOLLOW_COURTIER.get(), 1, 1), 6).build()
+                            .add(spawn(ModEntities.HOLLOW_COURTIER, 1, 1), 6).build()
             ), WeightedList.of(), WeightedList.of());
         }
         return config;
@@ -52,7 +52,7 @@ public final class CastleSpawns {
                         List.of(Filterable.passThrough(Component.translatable("tfascension.book.castle.1")),
                                 Filterable.passThrough(Component.translatable("tfascension.book.castle.2"))),
                         true))
-                .set(TFDataComponents.TRANSLATABLE_BOOK.value(), Unit.INSTANCE)
+                .set(TFDataComponents.TRANSLATABLE_BOOK, Unit.INSTANCE)
                 .build());
     }
 

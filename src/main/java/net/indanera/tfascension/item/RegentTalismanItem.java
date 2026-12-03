@@ -36,7 +36,7 @@ public class RegentTalismanItem extends Item {
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         BlockPos origin = context.getClickedPos();
-        if (!level.getBlockState(origin).is(TFBlocks.VIOLET_FORCE_FIELD.get())) {
+        if (!level.getBlockState(origin).is(TFBlocks.VIOLET_FORCE_FIELD)) {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {
@@ -58,7 +58,7 @@ public class RegentTalismanItem extends Item {
         seen.add(origin);
         while (!queue.isEmpty() && found.size() < MAX_BLOCKS) {
             BlockPos p = queue.poll();
-            if (!level.getBlockState(p).is(TFBlocks.VIOLET_FORCE_FIELD.get())) {
+            if (!level.getBlockState(p).is(TFBlocks.VIOLET_FORCE_FIELD)) {
                 continue;
             }
             found.add(p);
@@ -70,8 +70,8 @@ public class RegentTalismanItem extends Item {
             }
         }
         for (BlockPos p : found) {
-            level.setBlock(p, ModBlocks.DISSOLVED_FIELD.get().defaultBlockState(), Block.UPDATE_ALL);
-            level.scheduleTick(p, ModBlocks.DISSOLVED_FIELD.get(), OPEN_TICKS);
+            level.setBlock(p, ModBlocks.DISSOLVED_FIELD.defaultBlockState(), Block.UPDATE_ALL);
+            level.scheduleTick(p, ModBlocks.DISSOLVED_FIELD, OPEN_TICKS);
         }
         return found.size();
     }

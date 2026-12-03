@@ -75,7 +75,7 @@ public class ImprisonedSoul extends PathfinderMob {
         entityData.set(RISING, RISE_TICKS);
         setNoGravity(true);
         playSound(SoundEvents.CHAIN_BREAK, 1.1f, .9f);
-        playSound(ModSounds.IMPRISONED_SOUL_FREED.get(), 1f, 1f);
+        playSound(ModSounds.IMPRISONED_SOUL_FREED, 1f, 1f);
         if (level() instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.END_ROD, getX(), getY() + .9, getZ(), 24, .35, .5, .35, .06);
             server.sendParticles(ParticleTypes.CRIT, getX(), getY() + 1.3, getZ(), 10, .35, .2, .35, .1);
@@ -122,7 +122,7 @@ public class ImprisonedSoul extends PathfinderMob {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return isFreed() ? null : ModSounds.IMPRISONED_SOUL_AMBIENT.get();
+        return isFreed() ? null : ModSounds.IMPRISONED_SOUL_AMBIENT;
     }
 
     @Override

@@ -1,14 +1,15 @@
 # Twilight Forest: Ascension
 
-An add-on for **The Twilight Forest** (Minecraft 26.1.2, NeoForge) that finishes the empty Final Castle on the
+An add-on for **The Twilight Forest** (Minecraft 26.1.2, Fabric) that finishes the empty Final Castle on the
 Final Plateau. The castle gets its master, two mini-bosses, a garrison, lore and an endgame gear set. Ascension
 builds on the castle Twilight Forest already generates and does not replace it.
 
 ![The Twilight Regent](src/main/resources/tfascension_logo.png)
 
 ## Requirements
-- Minecraft **26.1.2**, NeoForge **26.1.2.130+**, Java 25
-- The Twilight Forest **4.9+** for 26.1.2
+- Minecraft **26.1.2** and Java **25**
+- Fabric Loader **0.20.1** and Fabric API **0.155.3+26.1.2**
+- The Twilight Forest **4.9.842** for Fabric
 
 ## What it adds
 **The Final Castle comes alive**
@@ -52,7 +53,6 @@ the wrong way, or that have no forge room, it places a fallback forge so the Tal
 ## Building from source
 ```sh
 ./gradlew build             # jar in build/libs
-./gradlew runData           # regenerate models, lang, loot, recipes, tags
 ```
 
 ## License

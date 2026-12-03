@@ -60,10 +60,10 @@ public class PedestalOfAscensionBlock extends Block {
     }
 
     public static Item trophy(BooleanProperty slot) {
-        if (slot == LICH) return TFBlocks.LICH_TROPHY.get().asItem();
-        if (slot == HYDRA) return TFBlocks.HYDRA_TROPHY.get().asItem();
-        if (slot == UR_GHAST) return TFBlocks.UR_GHAST_TROPHY.get().asItem();
-        return TFBlocks.SNOW_QUEEN_TROPHY.get().asItem();
+        if (slot == LICH) return TFBlocks.LICH_TROPHY.asItem();
+        if (slot == HYDRA) return TFBlocks.HYDRA_TROPHY.asItem();
+        if (slot == UR_GHAST) return TFBlocks.UR_GHAST_TROPHY.asItem();
+        return TFBlocks.SNOW_QUEEN_TROPHY.asItem();
     }
 
     public static boolean complete(BlockState state) {

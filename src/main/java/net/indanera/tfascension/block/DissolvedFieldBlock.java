@@ -20,7 +20,7 @@ public class DissolvedFieldBlock extends Block {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        BlockState field = Block.updateFromNeighbourShapes(TFBlocks.VIOLET_FORCE_FIELD.get().defaultBlockState(), level, pos);
+        BlockState field = Block.updateFromNeighbourShapes(TFBlocks.VIOLET_FORCE_FIELD.defaultBlockState(), level, pos);
         level.setBlock(pos, field, Block.UPDATE_ALL);
     }
 

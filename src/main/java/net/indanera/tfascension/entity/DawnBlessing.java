@@ -1,12 +1,12 @@
 package net.indanera.tfascension.entity;
 
+import net.minecraft.world.damagesource.DamageSource;
 import net.indanera.tfascension.registry.ModEffects;
 import net.indanera.tfascension.registry.ModTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 public final class DawnBlessing extends MobEffect {
     public static final int MAX_AMPLIFIER = 4;
@@ -24,12 +24,12 @@ public final class DawnBlessing extends MobEffect {
         return amplifier;
     }
 
-    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
-        MobEffectInstance blessing = event.getEntity().getEffect(ModEffects.DAWN_BLESSING);
-        if (blessing == null || event.getSource().getEntity() == null
-                || !event.getSource().getEntity().getType().builtInRegistryHolder().is(ModTags.DAWN_BLESSING_WARDS)) {
-            return;
+    public static float reduceDamage(LivingEntity entity, DamageSource source, float amount) {
+        MobEffectInstance blessing = entity.getEffect(ModEffects.DAWN_BLESSING);
+        if (blessing == null || source.getEntity() == null
+                || !source.getEntity().getType().builtInRegistryHolder().is(ModTags.DAWN_BLESSING_WARDS)) {
+            return amount;
         }
-        event.setAmount(event.getAmount() * (1 - REDUCTION_PER_LEVEL * (blessing.getAmplifier() + 1)));
+        return amount * (1 - REDUCTION_PER_LEVEL * (blessing.getAmplifier() + 1));
     }
 }

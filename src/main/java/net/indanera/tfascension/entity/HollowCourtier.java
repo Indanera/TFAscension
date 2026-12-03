@@ -110,7 +110,7 @@ public class HollowCourtier extends Monster {
         yHeadRot = getYRot();
         entityData.set(AMBUSH, AMBUSH_TICKS);
         puff(from);
-        playSound(ModSounds.HOLLOW_COURTIER_BLINK.get(), 1f, 1f);
+        playSound(ModSounds.HOLLOW_COURTIER_BLINK, 1f, 1f);
         return true;
     }
 
@@ -149,7 +149,7 @@ public class HollowCourtier extends Monster {
             for (int i = 0; i < 8; i++) {
                 if (randomTeleport(getX() + (random.nextDouble() - .5) * 10, getY(), getZ() + (random.nextDouble() - .5) * 10, true)) {
                     puff(from);
-                    playSound(ModSounds.HOLLOW_COURTIER_BLINK.get(), 1f, 1.2f);
+                    playSound(ModSounds.HOLLOW_COURTIER_BLINK, 1f, 1.2f);
                     break;
                 }
             }
@@ -159,16 +159,16 @@ public class HollowCourtier extends Monster {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.HOLLOW_COURTIER_AMBIENT.get();
+        return ModSounds.HOLLOW_COURTIER_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return ModSounds.HOLLOW_COURTIER_HURT.get();
+        return ModSounds.HOLLOW_COURTIER_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.HOLLOW_COURTIER_DEATH.get();
+        return ModSounds.HOLLOW_COURTIER_DEATH;
     }
 }

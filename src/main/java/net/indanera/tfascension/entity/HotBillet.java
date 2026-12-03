@@ -22,12 +22,12 @@ public class HotBillet extends ThrowableItemProjectile {
     }
 
     public HotBillet(Level level, LivingEntity owner) {
-        super(ModEntities.HOT_BILLET.get(), owner, level, new ItemStack(ModItems.HOT_BILLET.get()));
+        super(ModEntities.HOT_BILLET, owner, level, new ItemStack(ModItems.HOT_BILLET));
     }
 
     @Override
     protected Item getDefaultItem() {
-        return ModItems.HOT_BILLET.get();
+        return ModItems.HOT_BILLET;
     }
 
     @Override

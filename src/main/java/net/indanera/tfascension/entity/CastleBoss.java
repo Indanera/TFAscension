@@ -1,7 +1,7 @@
 package net.indanera.tfascension.entity;
 
 import java.util.EnumSet;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -23,7 +23,7 @@ public abstract class CastleBoss extends Monster {
     @Nullable
     private final ServerBossEvent bossEvent;
 
-    protected CastleBoss(EntityType<? extends CastleBoss> type, Level level, @Nullable BossEvent.BossBarColor color) {
+    protected CastleBoss(EntityType<? extends CastleBoss> type, Level level, BossEvent.@Nullable BossBarColor color) {
         super(type, level);
         this.bossEvent = color == null ? null : new ServerBossEvent(getUUID(), getDisplayName(), color, BossEvent.BossBarOverlay.NOTCHED_10);
         this.xpReward = 60;

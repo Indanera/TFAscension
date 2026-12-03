@@ -118,12 +118,12 @@ public class Bellwarden extends CastleBoss {
     public void startToll() {
         entityData.set(TOLL, TOLL_WINDUP);
         tollCooldown = getHealth() < getMaxHealth() / 2 ? 90 : 160;
-        playSound(ModSounds.BELLWARDEN_WINDUP.get(), 1.5f, 1f);
+        playSound(ModSounds.BELLWARDEN_WINDUP, 1.5f, 1f);
     }
 
     public void toll() {
         level().broadcastEntityEvent(this, EVENT_TOLL);
-        playSound(ModSounds.BELLWARDEN_TOLL.get(), 4f, 1f);
+        playSound(ModSounds.BELLWARDEN_TOLL, 4f, 1f);
         for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(TOLL_RADIUS),
                 e -> e != this && e.isAlive() && !CastleAlliance.isMember(e) && e.distanceToSqr(this) <= TOLL_RADIUS * TOLL_RADIUS)) {
             double d = Math.sqrt(e.distanceToSqr(this));
@@ -141,7 +141,7 @@ public class Bellwarden extends CastleBoss {
     @Override
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
         level().broadcastEntityEvent(this, EVENT_PUNCH);
-        playSound(ModSounds.BELLWARDEN_PUNCH.get(), 1f, .9f + random.nextFloat() * .2f);
+        playSound(ModSounds.BELLWARDEN_PUNCH, 1f, .9f + random.nextFloat() * .2f);
         return super.doHurtTarget(serverLevel, target);
     }
 
@@ -166,21 +166,21 @@ public class Bellwarden extends CastleBoss {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.BELLWARDEN_AMBIENT.get();
+        return ModSounds.BELLWARDEN_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return ModSounds.BELLWARDEN_HURT.get();
+        return ModSounds.BELLWARDEN_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.BELLWARDEN_DEATH.get();
+        return ModSounds.BELLWARDEN_DEATH;
     }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        playSound(ModSounds.BELLWARDEN_STEP.get(), .8f, 1f);
+        playSound(ModSounds.BELLWARDEN_STEP, .8f, 1f);
     }
 }
