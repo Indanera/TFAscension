@@ -4,6 +4,7 @@ import java.util.Comparator;
 import net.indanera.tfascension.mixin.DungeonRoomInvoker;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -18,13 +19,35 @@ import twilightforest.world.components.structures.finalcastle.FinalCastleDungeon
 public final class DungeonLayout {
     private static final ThreadLocal<Structure.GenerationContext> CONTEXT = new ThreadLocal<>();
     private static final ThreadLocal<Boolean> RELAXED = ThreadLocal.withInitial(() -> false);
+    private static final ThreadLocal<ChunkPos> REACH_CENTRE = new ThreadLocal<>();
+    private static final int REACH_CHUNKS = 8;
 
     public static void begin(Structure.GenerationContext context) {
         CONTEXT.set(context);
+        REACH_CENTRE.set(context.chunkPos());
     }
 
     public static void end() {
         CONTEXT.remove();
+        REACH_CENTRE.remove();
+    }
+
+    public static void beginReach(ChunkPos startChunk) {
+        REACH_CENTRE.set(startChunk);
+    }
+
+    public static boolean reachActive() {
+        return REACH_CENTRE.get() != null;
+    }
+
+    public static boolean outsideReach(BoundingBox box) {
+        ChunkPos centre = REACH_CENTRE.get();
+        if (centre == null) {
+            return false;
+        }
+        int minX = (centre.x - REACH_CHUNKS) << 4, maxX = ((centre.x + REACH_CHUNKS) << 4) + 15;
+        int minZ = (centre.z - REACH_CHUNKS) << 4, maxZ = ((centre.z + REACH_CHUNKS) << 4) + 15;
+        return box.minX() < minX || box.maxX() > maxX || box.minZ() < minZ || box.maxZ() > maxZ;
     }
 
     public static boolean rejectExit(BoundingBox box) {

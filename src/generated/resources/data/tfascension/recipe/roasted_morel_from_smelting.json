@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "tfascension:twilight_morel"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfascension:roasted_morel"
+  }
+}

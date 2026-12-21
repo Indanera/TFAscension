@@ -1,15 +1,32 @@
 package net.indanera.tfascension.castle;
 
 import net.indanera.tfascension.TFAscension;
+import net.indanera.tfascension.block.CastleStatueBlock;
+import net.indanera.tfascension.block.CastleTapestryBlock;
+import net.indanera.tfascension.block.CastleWeaponRackBlock;
+import net.indanera.tfascension.block.CastleWeaponRackBlockEntity;
 import net.indanera.tfascension.block.ChronicleLecternBlock;
+import net.indanera.tfascension.block.GloamSconceBlock;
+import net.indanera.tfascension.block.SealedReliquaryBlock;
+import net.indanera.tfascension.block.StatueRune;
+import net.indanera.tfascension.block.SoulCageBlock;
+import net.indanera.tfascension.block.CastleBannerBlock;
+import net.indanera.tfascension.block.CastleDecorBlock;
+import net.indanera.tfascension.block.CastleRugBlock;
+import net.indanera.tfascension.block.DisplayCaseBlock;
+import net.indanera.tfascension.block.LayeredPileBlock;
+import net.indanera.tfascension.entity.ChainWarden;
 import net.indanera.tfascension.entity.Fieldweaver;
 import net.indanera.tfascension.entity.GloamWisp;
+import net.indanera.tfascension.entity.GloomCrawler;
 import net.indanera.tfascension.entity.HollowCourtier;
 import net.indanera.tfascension.entity.RuneColor;
 import net.indanera.tfascension.entity.RuneSentinel;
+import net.indanera.tfascension.entity.ShackledWraith;
 import net.indanera.tfascension.mixin.StructurePieceInvoker;
 import net.indanera.tfascension.registry.ModBlocks;
 import net.indanera.tfascension.registry.ModEntities;
+import net.indanera.tfascension.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -17,6 +34,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -25,15 +43,18 @@ import net.minecraft.world.level.block.ChainBlock;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.WallBannerBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
@@ -43,6 +64,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.storage.loot.LootTable;
 import twilightforest.init.TFBlocks;
+import twilightforest.init.TFItems;
 import twilightforest.world.components.structures.finalcastle.FinalCastleBellTower21Component;
 import twilightforest.world.components.structures.finalcastle.FinalCastleDungeonForgeRoomComponent;
 import twilightforest.world.components.structures.finalcastle.FinalCastleMazeTower13Component;
@@ -55,102 +77,20 @@ public final class CastlePlacer {
     private static final int FORGE_REACH = 256;
     private static final ResourceKey<Structure> FINAL_CASTLE = ResourceKey.create(Registries.STRUCTURE,
             ResourceLocation.fromNamespaceAndPath("twilightforest", "final_castle"));
-    private static final ResourceKey<LootTable> KEEP_LOOT = ResourceKey.create(Registries.LOOT_TABLE,
-            TFAscension.id("chests/final_castle/keep"));
+    static final ResourceKey<LootTable> KEEP_LOOT = loot("chests/final_castle/keep");
+    static final ResourceKey<LootTable> KEEP_TREASURY_LOOT = loot("chests/final_castle/keep_treasury");
+    static final ResourceKey<LootTable> DUNGEON_LOOT = loot("chests/final_castle/dungeon");
+    static final ResourceKey<LootTable> TOWER_OBSERVATORY_LOOT = loot("chests/final_castle/tower_observatory");
+    static final ResourceKey<LootTable> TOWER_ARMORY_LOOT = loot("chests/final_castle/tower_armory");
+    static final ResourceKey<LootTable> TOWER_ARCHIVE_LOOT = loot("chests/final_castle/tower_archive");
+    static final ResourceKey<LootTable> TOWER_TREASURY_LOOT = loot("chests/final_castle/tower_treasury");
+
+    private static ResourceKey<LootTable> loot(String path) {
+        return ResourceKey.create(Registries.LOOT_TABLE, TFAscension.id(path));
+    }
 
     public static void keep(StructurePiece keep, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
-        StructurePieceInvoker inv = (StructurePieceInvoker) keep;
-        BlockState slate = ModBlocks.GLOAM_BRICKS.get().defaultBlockState();
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState blueRune = TFBlocks.BLUE_CASTLE_RUNE_BRICK.get().defaultBlockState();
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        BlockState brazier = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
-
-        inv.tfascension$generateBox(level, chunkBox, 27, 0, 23, 47, 0, 25, slate, slate, false);
-        inv.tfascension$generateBox(level, chunkBox, 29, 0, 14, 31, 0, 34, slate, slate, false);
-        inv.tfascension$generateBox(level, chunkBox, 17, 0, 25, 19, 0, 34, slate, slate, false);
-        for (int x = 28; x <= 46; x += 3) {
-            inv.tfascension$placeBlock(level, chiseled, x, 0, 24, chunkBox);
-        }
-        for (int z : new int[]{21, 27}) {
-            inv.tfascension$placeBlock(level, wallPost, 45, 1, z, chunkBox);
-            inv.tfascension$placeBlock(level, wallPost, 45, 2, z, chunkBox);
-            inv.tfascension$placeBlock(level, lamp, 45, 3, z, chunkBox);
-        }
-        place(keep, level, chunkBox, random, "keep_hall", 30, 1, 30);
-        place(keep, level, chunkBox, random, "keep_anchor", 42, 1, 30);
-        place(keep, level, chunkBox, random, "keep_armory", 30, 1, 18);
-        place(keep, level, chunkBox, random, "keep_barracks", 18, 1, 30);
-        place(keep, level, chunkBox, random, "keep_watch_desk", 6, 1, 24);
-        place(keep, level, chunkBox, random, "keep_shield_rack", 18, 1, 6);
-        place(keep, level, chunkBox, random, "keep_scribe", 30, 1, 6);
-        place(keep, level, chunkBox, random, "keep_supplies", 30, 1, 42);
-        place(keep, level, chunkBox, random, "keep_brazier_shrine", 6, 1, 18);
-        place(keep, level, chunkBox, random, "keep_chime_nook", 6, 1, 30);
-        place(keep, level, chunkBox, random, "keep_reliquary", 18, 1, 42);
-        place(keep, level, chunkBox, random, "keep_observatory", 42, 1, 18);
-        for (int[] p : new int[][]{{1, 11}, {1, 35}, {46, 11}, {46, 35}, {11, 1}, {35, 1}, {11, 46}, {35, 46}}) {
-            placeIfFloorAndAir(inv, level, chunkBox, p[0], 0, p[1], brazier);
-        }
-
-        inv.tfascension$generateBox(level, chunkBox, 7, 20, 23, 32, 20, 25, slate, slate, false);
-        inv.tfascension$generateBox(level, chunkBox, 17, 20, 14, 19, 20, 34, slate, slate, false);
-        inv.tfascension$generateBox(level, chunkBox, 29, 20, 14, 31, 20, 34, slate, slate, false);
-        for (int x = 9; x <= 30; x += 3) {
-            inv.tfascension$placeBlock(level, chiseled, x, 20, 24, chunkBox);
-        }
-        place(keep, level, chunkBox, random, "keep_library", 18, 21, 18);
-        place(keep, level, chunkBox, random, "keep_council", 18, 21, 30);
-        place(keep, level, chunkBox, random, "keep_watch", 30, 21, 18);
-        place(keep, level, chunkBox, random, "keep_gallery", 30, 21, 30);
-        place(keep, level, chunkBox, random, "keep_alcove", 6, 21, 24);
-        place(keep, level, chunkBox, random, "keep_observatory", 18, 21, 6);
-        place(keep, level, chunkBox, random, "keep_brazier_shrine", 30, 21, 6);
-        place(keep, level, chunkBox, random, "keep_chime_nook", 18, 21, 42);
-        place(keep, level, chunkBox, random, "keep_reliquary", 30, 21, 42);
-        place(keep, level, chunkBox, random, "keep_scribe", 6, 21, 16);
-        place(keep, level, chunkBox, random, "keep_shield_rack", 6, 21, 32);
-        place(keep, level, chunkBox, random, "keep_watch_desk", 42, 21, 6);
-        place(keep, level, chunkBox, random, "keep_supplies", 42, 21, 42);
-        for (int[] c : new int[][]{{2, 2}, {2, 45}, {45, 2}, {45, 45}}) {
-            placeCornerColumn(inv, level, chunkBox, c[0], 20, c[1], chiseled, brazier);
-        }
-
-        inv.tfascension$generateBox(level, chunkBox, 1, 30, 23, 11, 30, 25, slate, slate, false);
-        for (int x = 2; x <= 10; x += 2) {
-            inv.tfascension$placeBlock(level, blueRune, x, 30, 24, chunkBox);
-        }
-        place(keep, level, chunkBox, random, "keep_blue_gate", 6, 31, 24);
-        place(keep, level, chunkBox, random, "keep_brazier_shrine", 18, 31, 6);
-        place(keep, level, chunkBox, random, "keep_observatory", 30, 31, 6);
-        place(keep, level, chunkBox, random, "keep_reliquary", 42, 31, 6);
-        place(keep, level, chunkBox, random, "keep_chime_nook", 18, 31, 42);
-        place(keep, level, chunkBox, random, "keep_alcove", 30, 31, 42);
-        place(keep, level, chunkBox, random, "keep_brazier_shrine", 42, 31, 42);
-        place(keep, level, chunkBox, random, "keep_watch_desk", 6, 31, 10);
-        place(keep, level, chunkBox, random, "keep_scribe", 6, 31, 38);
-        for (int z : new int[]{12, 36}) {
-            for (int x : new int[]{18, 30}) {
-                inv.tfascension$placeBlock(level, lamp, x, 32, z, chunkBox);
-            }
-        }
-        for (int[] ch : new int[][]{{18, 18}, {30, 18}, {18, 30}, {30, 30}}) {
-            hangChandelier(inv, level, chunkBox, ch[0], ch[1], 39, 34);
-        }
-
-        for (int[] pyre : new int[][]{{6, 6}, {42, 6}, {6, 42}, {42, 42}}) {
-            if (hasFloorAndAir(inv, level, chunkBox, pyre[0], 40, pyre[1])) {
-                inv.tfascension$placeBlock(level, chiseled, pyre[0], 41, pyre[1], chunkBox);
-                inv.tfascension$placeBlock(level, brazier, pyre[0], 42, pyre[1], chunkBox);
-                for (int[] off : new int[][]{{-2, -2}, {2, -2}, {-2, 2}, {2, 2}}) {
-                    placeCornerColumn(inv, level, chunkBox, pyre[0] + off[0], 40, pyre[1] + off[1], wallPost, lamp);
-                }
-            }
-        }
-        for (int[] walk : new int[][]{{24, 6}, {24, 42}, {6, 24}, {42, 24}}) {
-            placeCornerColumn(inv, level, chunkBox, walk[0], 40, walk[1], chiseled, lamp);
-        }
+        KeepBuilder.build(keep, level, chunkBox, random);
     }
 
     public static void bellTower(FinalCastleBellTower21Component tower, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
@@ -216,74 +156,20 @@ public final class CastlePlacer {
                 hangChandelier(inv, level, chunkBox, f[0], f[1], tier[0], tier[1]);
             }
         }
+        pruneInvalidPropsInBox(level, tower.getBoundingBox(), chunkBox);
     }
 
     public static void dungeonRoom(StructurePiece room, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
-        StructurePieceInvoker inv = (StructurePieceInvoker) room;
-        if (!roomBuilt(inv, level, chunkBox)) {
-            return;
-        }
-        BlockPos centre = room.getBoundingBox().getCenter();
-        int variant = Math.floorMod(centre.getX() * 31 + centre.getZ() * 17, 5);
-        String template = switch (variant) {
-            case 0, 1 -> "soul_cell";
-            case 2 -> "dungeon_guard";
-            case 3 -> "dungeon_shrine";
-            default -> "dungeon_ruin";
-        };
-        place(room, level, chunkBox, random, template, 15, 0, 15);
+        DungeonBuilder.dungeonRoom(room, level, chunkBox, random);
+    }
 
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        BlockState moth = ModBlocks.MOTH_LANTERN.get().defaultBlockState();
-        BlockState brazier = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
-        BlockState barrel = Blocks.BARREL.defaultBlockState();
-        BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
-
-        int[][] corners = {{9, 9}, {21, 9}, {9, 21}, {21, 21}};
-        for (int i = 0; i < corners.length; i++) {
-            int cx = corners[i][0], cz = corners[i][1];
-            if (variant == 2 && (i == 0 || i == 3)) {
-                placeCornerColumn(inv, level, chunkBox, cx, -1, cz, chiseled, brazier);
-            } else if (variant == 3 && i % 2 == 0) {
-                placeCornerColumn(inv, level, chunkBox, cx, -1, cz, chiseled, moth);
-            } else if (i % 2 == 0) {
-                placeCornerColumn(inv, level, chunkBox, cx, -1, cz, wallPost, lamp);
-            } else {
-                placeCornerColumn(inv, level, chunkBox, cx, -1, cz, barrel, Blocks.SOUL_LANTERN.defaultBlockState());
-            }
-            placeIfAir(inv, level, chunkBox, cx, 5, cz, chain);
-            placeIfAir(inv, level, chunkBox, cx, 4, cz, chain);
-        }
+    public static void dungeonExit(StructurePiece exit, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
+        DungeonBuilder.dungeonExit(exit, level, chunkBox, random);
     }
 
     public static void dungeonEntrance(StructurePiece entrance, WorldGenLevel level, StructureManager manager, BoundingBox chunkBox,
                                        RandomSource random) {
-        StructurePieceInvoker inv = (StructurePieceInvoker) entrance;
-        if (!roomBuilt(inv, level, chunkBox)) {
-            return;
-        }
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        for (int z : new int[]{9, 21}) {
-            inv.tfascension$placeBlock(level, wallPost, 21, 0, z, chunkBox);
-            inv.tfascension$placeBlock(level, wallPost, 21, 1, z, chunkBox);
-            inv.tfascension$placeBlock(level, lamp, 21, 2, z, chunkBox);
-        }
-        inv.tfascension$placeBlock(level, ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState(), 20, 0, 10, chunkBox);
-        inv.tfascension$placeBlock(level, ModBlocks.MOTH_LANTERN.get().defaultBlockState(), 20, 1, 10, chunkBox);
-        BlockPos lecternPos = inv.tfascension$worldPos(18, 0, 15).immutable();
-        if (chunkBox.isInside(lecternPos) && level.getBlockState(lecternPos).isAir()) {
-            Direction facing = entrance.getRotation().rotate(Direction.WEST);
-            BlockState state = ModBlocks.CHRONICLE_LECTERN.get().defaultBlockState()
-                    .setValue(HorizontalDirectionalBlock.FACING, facing)
-                    .setValue(ChronicleLecternBlock.PAGE, 4);
-            level.setBlock(lecternPos, state, Block.UPDATE_CLIENTS);
-        }
-        if (!hasForgeRoom(entrance, level, manager)) {
-            place(entrance, level, chunkBox, random, "forge_alcove", 10, 0, 15);
-        }
+        DungeonBuilder.dungeonEntrance(entrance, level, manager, chunkBox, random);
     }
 
     public static boolean hasForgeRoom(StructurePiece piece, WorldGenLevel level, StructureManager manager) {
@@ -298,13 +184,14 @@ public final class CastlePlacer {
                 && p.getBoundingBox().getCenter().distSqr(here) < FORGE_REACH * FORGE_REACH);
     }
 
-    private static boolean roomBuilt(StructurePieceInvoker piece, WorldGenLevel level, BoundingBox chunkBox) {
+    static boolean roomBuilt(StructurePieceInvoker piece, WorldGenLevel level, BoundingBox chunkBox) {
         for (int x = 8; x <= 22; x++) {
             for (int z = 8; z <= 22; z++) {
                 BlockPos floor = piece.tfascension$worldPos(x, -1, z).immutable();
                 if (chunkBox.isInside(floor)) {
                     BlockState state = level.getBlockState(floor);
-                    return state.is(TFBlocks.CASTLE_BRICK.get()) || state.is(TFBlocks.THICK_CASTLE_BRICK.get());
+                    return state.is(TFBlocks.CASTLE_BRICK.get()) || state.is(TFBlocks.THICK_CASTLE_BRICK.get())
+                            || state.is(TFBlocks.MOSSY_CASTLE_BRICK.get()) || state.is(ModBlocks.GLOAM_BRICKS.get());
                 }
             }
         }
@@ -467,6 +354,7 @@ public final class CastlePlacer {
         for (int[] ch : new int[][]{{24, 32}, {26, 32}, {24, 34}, {26, 34}}) {
             inv.tfascension$generateBox(level, chunkBox, ch[0], 24, ch[1], ch[0], 27, ch[1], chain, chain, false);
         }
+        pruneInvalidPropsInBox(level, forge.getBoundingBox(), chunkBox);
     }
 
     public static void decorateBridge(StructurePiece piece, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
@@ -492,22 +380,11 @@ public final class CastlePlacer {
                 spawnFieldweaver(inv, level, chunkBox, random, Math.max(3, length / 4), 2, 3, RuneColor.BLUE);
             }
         }
+        pruneInvalidPropsInBox(level, piece.getBoundingBox(), chunkBox);
     }
 
     public static void decorateDungeonSteps(StructurePiece piece, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
-        StructurePieceInvoker inv = (StructurePieceInvoker) piece;
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        for (int z : new int[]{2, 7, 13}) {
-            inv.tfascension$placeBlock(level, lamp, 0, 14 - z, z, chunkBox);
-        }
-        BoundingBox bounds = piece.getBoundingBox();
-        int hash = Math.floorMod(bounds.minX() * 19 + bounds.minZ() * 7 + bounds.minY(), 2);
-        if (hash == 0) {
-            spawnCourtier(inv, level, chunkBox, random, 2, 0, 17);
-        } else {
-            spawnSentinel(inv, level, chunkBox, random, 2, 0, 17, RuneColor.PINK);
-        }
-        spawnWisp(inv, level, chunkBox, random, 2, 10, 7);
+        DungeonBuilder.decorateDungeonSteps(piece, level, chunkBox, random);
     }
 
     public static void decorateMural(StructurePiece piece, WorldGenLevel level, BoundingBox chunkBox) {
@@ -522,34 +399,7 @@ public final class CastlePlacer {
     }
 
     public static void decorateDamagedTower(StructurePiece piece, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
-        StructurePieceInvoker inv = (StructurePieceInvoker) piece;
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState moth = ModBlocks.MOTH_LANTERN.get().defaultBlockState();
-        BlockState brazier = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
-        BlockState barrel = Blocks.BARREL.defaultBlockState();
-        BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
-        boolean placedChest = false;
-        boolean spawnedWisp = false;
-
-        for (int y = 0; y < piece.getBoundingBox().getYSpan() - 2; y += 8) {
-            int floorIdx = y / 8;
-            placeCornerColumn(inv, level, chunkBox, 1, y, 1, chiseled, floorIdx % 2 == 0 ? moth : brazier);
-            placeCornerColumn(inv, level, chunkBox, 11, y, 1, barrel, Blocks.SOUL_LANTERN.defaultBlockState());
-            placeIfFloorAndAir(inv, level, chunkBox, 11, y, 11, Blocks.SOUL_LANTERN.defaultBlockState());
-            if (!placedChest && floorIdx >= 1 && placeLootChest(piece, inv, level, chunkBox, random, 2, y, 10, Direction.EAST)) {
-                placedChest = true;
-            } else {
-                placeIfFloorAndAir(inv, level, chunkBox, 1, y, 11, barrel);
-            }
-            if (!spawnedWisp && floorIdx >= 1 && spawnWisp(inv, level, chunkBox, random, 6, y + 2, 6)) {
-                spawnedWisp = true;
-            }
-            BlockPos ceil = inv.tfascension$worldPos(6, y + 8, 6);
-            if (chunkBox.isInside(ceil) && !level.getBlockState(ceil).isAir()) {
-                placeIfAir(inv, level, chunkBox, 6, y + 7, 6, chain);
-                placeIfAir(inv, level, chunkBox, 6, y + 6, 6, chain);
-            }
-        }
+        TowerBuilder.damagedTower(piece, level, chunkBox, random);
     }
 
     public static void stairTower(FinalCastleStairTowerComponent tower, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
@@ -575,374 +425,608 @@ public final class CastlePlacer {
         spawnFieldweaverOnStairLanding(inv, level, chunkBox, random, 32, RuneColor.VIOLET);
         spawnSentinel(inv, level, chunkBox, random, 2, 39, 2, RuneColor.VIOLET);
         spawnWisp(inv, level, chunkBox, random, 5, 37, 5);
+        pruneInvalidPropsInBox(level, tower.getBoundingBox(), chunkBox);
     }
 
     public static void mazeTower(FinalCastleMazeTower13Component tower, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
-        StructurePieceInvoker inv = (StructurePieceInvoker) tower;
-        int height = tower.getBoundingBox().getYSpan() - 1;
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        BlockState lantern = Blocks.SOUL_LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, false);
-        BlockState hangingLantern = Blocks.SOUL_LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
-        BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
-        BlockState shelf = Blocks.BOOKSHELF.defaultBlockState();
-        BlockState barrel = Blocks.BARREL.defaultBlockState();
-        BlockState moth = ModBlocks.MOTH_LANTERN.get().defaultBlockState();
-        BlockState brazier = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
-        BlockState echoBell = ModBlocks.ECHO_BELL.get().defaultBlockState();
-        BlockState starAtlas = ModBlocks.STAR_ATLAS.get().defaultBlockState();
-        BlockState sentry = ModBlocks.SENTRY_FLOORBOARD.get().defaultBlockState();
-
-        RuneColor color = tower.color != null && tower.color.is(TFBlocks.YELLOW_CASTLE_RUNE_BRICK.get())
-                ? RuneColor.YELLOW : RuneColor.BLUE;
-        BlockState runeBrick = color == RuneColor.YELLOW
-                ? TFBlocks.YELLOW_CASTLE_RUNE_BRICK.get().defaultBlockState()
-                : TFBlocks.BLUE_CASTLE_RUNE_BRICK.get().defaultBlockState();
-        BlockState bannerBlock = color == RuneColor.YELLOW
-                ? Blocks.YELLOW_WALL_BANNER.defaultBlockState()
-                : Blocks.BLUE_WALL_BANNER.defaultBlockState();
-
-        int seed = Math.floorMod(tower.getBoundingBox().minX() * 17 + tower.getBoundingBox().minZ() * 31, 10);
-
-        for (int fy = 0; fy <= height - 6; fy += 8) {
-            int floorIdx = fy / 8;
-            int theme = (seed + floorIdx) % 5;
-
-            placeCornerColumn(inv, level, chunkBox, 1, fy, 1, wallPost, lamp);
-            placeCornerColumn(inv, level, chunkBox, 11, fy, 11, wallPost, lamp);
-
-            switch (theme) {
-                case 0 -> {
-                    placeCornerColumn(inv, level, chunkBox, 11, fy, 1, barrel, lantern);
-                    placeIfFloorAndAir(inv, level, chunkBox, 10, fy, 1, Blocks.ANVIL.defaultBlockState());
-                    placeIfFloorAndAir(inv, level, chunkBox, 11, fy, 2, Blocks.SMITHING_TABLE.defaultBlockState());
-                    placeIfFloorAndAir(inv, level, chunkBox, 2, fy, 1, barrel);
-                    placeIfFloorAndAir(inv, level, chunkBox, 2, fy, 2, sentry);
-                    placeLootChest(tower, inv, level, chunkBox, random, 1, fy, 11, Direction.EAST);
-                    placeIfAir(inv, level, chunkBox, 1, fy + 3, 2, bannerBlock.setValue(WallBannerBlock.FACING, Direction.EAST));
-                    placeIfAir(inv, level, chunkBox, 11, fy + 3, 10, bannerBlock.setValue(WallBannerBlock.FACING, Direction.WEST));
-                    spawnSentinel(inv, level, chunkBox, random, 2, fy + 1, 10, color);
-                }
-                case 1 -> {
-                    placeTallColumn(inv, level, chunkBox, 11, fy, 1, shelf, shelf, lamp);
-                    placeCornerColumn(inv, level, chunkBox, 10, fy, 1, shelf, shelf);
-                    placeCornerColumn(inv, level, chunkBox, 1, fy, 11, chiseled, moth);
-                    placeIfFloorAndAir(inv, level, chunkBox, 2, fy, 11, Blocks.CARTOGRAPHY_TABLE.defaultBlockState());
-                    placeIfFloorAndAir(inv, level, chunkBox, 1, fy, 10, Blocks.LECTERN.defaultBlockState());
-                    placeLootChest(tower, inv, level, chunkBox, random, 11, fy, 2, Direction.WEST);
-                    spawnWisp(inv, level, chunkBox, random, 10, fy + 2, 2);
-                }
-                case 2 -> {
-                    placeCornerColumn(inv, level, chunkBox, 11, fy, 1, chiseled, brazier);
-                    placeCornerColumn(inv, level, chunkBox, 1, fy, 11, runeBrick, lantern);
-                    placeIfFloorAndAir(inv, level, chunkBox, 10, fy, 1, Blocks.IRON_BARS.defaultBlockState());
-                    placeIfFloorAndAir(inv, level, chunkBox, 11, fy, 2, Blocks.IRON_BARS.defaultBlockState());
-                    placeIfFloorAndAir(inv, level, chunkBox, 2, fy, 11, barrel);
-                    placeLootChest(tower, inv, level, chunkBox, random, 1, fy, 10, Direction.EAST);
-                    spawnFieldweaver(inv, level, chunkBox, random, 10, fy + 1, 2, color);
-                }
-                case 3 -> {
-                    placeCornerColumn(inv, level, chunkBox, 11, fy, 1, chiseled, echoBell);
-                    placeCornerColumn(inv, level, chunkBox, 1, fy, 11, chiseled, moth);
-                    placeIfFloorAndAir(inv, level, chunkBox, 10, fy, 2, sentry);
-                    placeIfFloorAndAir(inv, level, chunkBox, 10, fy, 11, barrel);
-                    placeIfFloorAndAir(inv, level, chunkBox, 11, fy, 10, barrel);
-                    placeLootChest(tower, inv, level, chunkBox, random, 2, fy, 1, Direction.SOUTH);
-                    spawnCourtier(inv, level, chunkBox, random, 2, fy + 1, 10);
-                }
-                default -> {
-                    placeCornerColumn(inv, level, chunkBox, 1, fy, 11, chiseled, floorIdx >= 1 ? starAtlas : moth);
-                    placeTallColumn(inv, level, chunkBox, 11, fy, 1, shelf, shelf, lamp);
-                    placeIfFloorAndAir(inv, level, chunkBox, 2, fy, 11, Blocks.PURPLE_CARPET.defaultBlockState());
-                    placeIfFloorAndAir(inv, level, chunkBox, 1, fy, 10, Blocks.PURPLE_CARPET.defaultBlockState());
-                    placeLootChest(tower, inv, level, chunkBox, random, 10, fy, 1, Direction.SOUTH);
-                    if (floorIdx % 2 == 0) {
-                        spawnWisp(inv, level, chunkBox, random, 2, fy + 2, 2);
-                    } else {
-                        spawnSentinel(inv, level, chunkBox, random, 10, fy + 1, 2, color);
-                    }
-                }
-            }
-
-            for (int[] c : new int[][]{{2, 2}, {10, 10}}) {
-                BlockPos ceiling = inv.tfascension$worldPos(c[0], fy + 8, c[1]);
-                if (chunkBox.isInside(ceiling) && !level.getBlockState(ceiling).isAir()
-                        && level.getBlockState(ceiling.below()).isAir() && level.getBlockState(ceiling.below(2)).isAir()) {
-                    inv.tfascension$placeBlock(level, chain, c[0], fy + 7, c[1], chunkBox);
-                    inv.tfascension$placeBlock(level, hangingLantern, c[0], fy + 6, c[1], chunkBox);
-                }
-            }
-
-            if (fy + 8 >= height - 1) {
-                BlockPos topCeil = inv.tfascension$worldPos(6, fy + 8, 6);
-                if (chunkBox.isInside(topCeil) && !level.getBlockState(topCeil).isAir()) {
-                    placeIfAir(inv, level, chunkBox, 6, fy + 7, 6, chain);
-                    placeIfAir(inv, level, chunkBox, 6, fy + 6, 6, lamp);
-                }
-            }
-        }
+        TowerBuilder.mazeTower(tower, level, chunkBox, random);
     }
 
     public static void entranceTower(FinalCastleMazeTower13Component tower, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
-        StructurePieceInvoker inv = (StructurePieceInvoker) tower;
-        int height = tower.getBoundingBox().getYSpan() - 1;
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState yellowRune = TFBlocks.YELLOW_CASTLE_RUNE_BRICK.get().defaultBlockState();
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        BlockState lantern = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, false);
-        BlockState hangingLantern = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
-        BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
-        BlockState barrel = Blocks.BARREL.defaultBlockState();
-        BlockState moth = ModBlocks.MOTH_LANTERN.get().defaultBlockState();
-        BlockState brazier = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
-        BlockState sentry = ModBlocks.SENTRY_FLOORBOARD.get().defaultBlockState();
-        BlockState banner = Blocks.YELLOW_WALL_BANNER.defaultBlockState();
-
-        for (int fy = 0; fy <= height - 6; fy += 8) {
-            int floorIdx = fy / 8;
-            placeCornerColumn(inv, level, chunkBox, 1, fy, 1, wallPost, lamp);
-            placeCornerColumn(inv, level, chunkBox, 11, fy, 11, wallPost, lamp);
-            placeCornerColumn(inv, level, chunkBox, 11, fy, 1, barrel, lantern);
-            placeCornerColumn(inv, level, chunkBox, 1, fy, 11, yellowRune, floorIdx % 2 == 0 ? moth : brazier);
-
-            placeIfFloorAndAir(inv, level, chunkBox, 2, fy, 1, barrel);
-            placeIfFloorAndAir(inv, level, chunkBox, 10, fy, 1, floorIdx == 0 ? Blocks.CARTOGRAPHY_TABLE.defaultBlockState() : Blocks.SMITHING_TABLE.defaultBlockState());
-            placeIfFloorAndAir(inv, level, chunkBox, 10, fy, 11, barrel);
-            if (floorIdx == 0) {
-                placeIfFloorAndAir(inv, level, chunkBox, 2, fy, 2, sentry);
-            }
-            placeIfAir(inv, level, chunkBox, 1, fy + 3, 2, banner.setValue(WallBannerBlock.FACING, Direction.EAST));
-            placeIfAir(inv, level, chunkBox, 11, fy + 3, 10, banner.setValue(WallBannerBlock.FACING, Direction.WEST));
-
-            if (floorIdx % 2 == 0) {
-                placeLootChest(tower, inv, level, chunkBox, random, 2, fy, 11, Direction.NORTH);
-            } else {
-                placeCornerColumn(inv, level, chunkBox, 2, fy, 11, chiseled, lantern);
-            }
-
-            for (int[] c : new int[][]{{2, 10}, {10, 2}}) {
-                BlockPos ceiling = inv.tfascension$worldPos(c[0], fy + 8, c[1]);
-                if (chunkBox.isInside(ceiling) && !level.getBlockState(ceiling).isAir()
-                        && level.getBlockState(ceiling.below()).isAir() && level.getBlockState(ceiling.below(2)).isAir()) {
-                    inv.tfascension$placeBlock(level, chain, c[0], fy + 7, c[1], chunkBox);
-                    inv.tfascension$placeBlock(level, hangingLantern, c[0], fy + 6, c[1], chunkBox);
-                }
-            }
-
-            if (floorIdx % 2 == 1) {
-                spawnSentinel(inv, level, chunkBox, random, 2, fy + 1, 2, RuneColor.YELLOW);
-            } else if (floorIdx > 0) {
-                spawnCourtier(inv, level, chunkBox, random, 10, fy + 1, 2);
-            }
-        }
+        TowerBuilder.entranceTower(tower, level, chunkBox, random);
     }
 
     public static void conicalAttic(FinalCastleRoof13ConicalComponent roof, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
-        StructurePieceInvoker inv = (StructurePieceInvoker) roof;
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState wallPost = ModBlocks.GLOAM_BRICK_WALL.get().defaultBlockState().setValue(WallBlock.UP, true);
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        BlockState shelf = Blocks.BOOKSHELF.defaultBlockState();
-        BlockState barrel = Blocks.BARREL.defaultBlockState();
-        BlockState starAtlas = ModBlocks.STAR_ATLAS.get().defaultBlockState();
-        BlockState echoBell = ModBlocks.ECHO_BELL.get().defaultBlockState();
-        BlockState ember = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
-        BlockState moth = ModBlocks.MOTH_LANTERN.get().defaultBlockState();
-        BlockState sentry = ModBlocks.SENTRY_FLOORBOARD.get().defaultBlockState();
-
-        int maxScan = Math.min(roof.getBoundingBox().getYSpan() - 2, 16);
-        int topAir = -1;
-        for (int y = maxScan; y >= 6; y--) {
-            BlockPos p = inv.tfascension$worldPos(8, y, 8);
-            if (chunkBox.isInside(p) && level.getBlockState(p).isAir()) {
-                topAir = y;
-                break;
-            }
-        }
-        if (topAir >= 6) {
-            hangChandelier(inv, level, chunkBox, 8, 8, topAir, 5);
-        }
-
-        for (int[] c : new int[][]{{3, 3}, {13, 3}, {3, 13}, {13, 13}}) {
-            placeIfFloorAndAir(inv, level, chunkBox, c[0], 0, c[1], lamp);
-        }
-
-        int seed = Math.floorMod(roof.getBoundingBox().minX() * 23 + roof.getBoundingBox().minZ() * 19, 4);
-        switch (seed) {
-            case 0 -> {
-                if (!placeCornerColumn(inv, level, chunkBox, 8, 0, 8, chiseled, starAtlas)) {
-                    placeCornerColumn(inv, level, chunkBox, 6, 0, 6, chiseled, starAtlas);
-                }
-                for (int[] s : new int[][]{{4, 4}, {12, 4}, {4, 12}, {12, 12}}) {
-                    placeTallColumn(inv, level, chunkBox, s[0], 0, s[1], shelf, shelf, lamp);
-                }
-                placeIfFloorAndAir(inv, level, chunkBox, 4, 0, 8, Blocks.CARTOGRAPHY_TABLE.defaultBlockState());
-                placeCornerColumn(inv, level, chunkBox, 12, 0, 8, chiseled, moth);
-                placeLootChest(roof, inv, level, chunkBox, random, 8, 0, 12, Direction.NORTH);
-                spawnWisp(inv, level, chunkBox, random, 8, 3, 6);
-            }
-            case 1 -> {
-                placeCornerColumn(inv, level, chunkBox, 5, 0, 5, chiseled, echoBell);
-                placeCornerColumn(inv, level, chunkBox, 11, 0, 11, chiseled, echoBell);
-                placeCornerColumn(inv, level, chunkBox, 11, 0, 5, chiseled, moth);
-                placeIfFloorAndAir(inv, level, chunkBox, 8, 0, 6, sentry);
-                for (int[] p : new int[][]{{4, 4}, {12, 4}, {4, 12}, {12, 12}}) {
-                    placeCornerColumn(inv, level, chunkBox, p[0], 0, p[1], wallPost, lamp);
-                }
-                placeIfFloorAndAir(inv, level, chunkBox, 4, 0, 11, barrel);
-                placeLootChest(roof, inv, level, chunkBox, random, 5, 0, 12, Direction.NORTH);
-                spawnFieldweaver(inv, level, chunkBox, random, 8, 1, 10, RuneColor.BLUE);
-            }
-            case 2 -> {
-                if (!placeCornerColumn(inv, level, chunkBox, 8, 0, 8, chiseled, ember)) {
-                    placeCornerColumn(inv, level, chunkBox, 10, 0, 8, chiseled, ember);
-                }
-                for (int[] p : new int[][]{{4, 4}, {12, 4}, {4, 12}, {12, 12}}) {
-                    placeCornerColumn(inv, level, chunkBox, p[0], 0, p[1], chiseled, lamp);
-                }
-                placeIfFloorAndAir(inv, level, chunkBox, 4, 0, 8, Blocks.ANVIL.defaultBlockState());
-                placeIfFloorAndAir(inv, level, chunkBox, 4, 0, 9, Blocks.SMITHING_TABLE.defaultBlockState());
-                placeLootChest(roof, inv, level, chunkBox, random, 12, 0, 8, Direction.WEST);
-                spawnSentinel(inv, level, chunkBox, random, 8, 1, 5, RuneColor.BLUE);
-            }
-            default -> {
-                placeTallColumn(inv, level, chunkBox, 4, 0, 4, shelf, shelf, lamp);
-                placeIfFloorAndAir(inv, level, chunkBox, 4, 0, 5, Blocks.LECTERN.defaultBlockState());
-                placeCornerColumn(inv, level, chunkBox, 12, 0, 4, chiseled, moth);
-                placeCornerColumn(inv, level, chunkBox, 4, 0, 12, chiseled, ember);
-                placeIfFloorAndAir(inv, level, chunkBox, 11, 0, 12, barrel);
-                placeIfFloorAndAir(inv, level, chunkBox, 12, 0, 11, barrel);
-                placeIfFloorAndAir(inv, level, chunkBox, 12, 0, 12, barrel);
-                placeIfFloorAndAir(inv, level, chunkBox, 8, 0, 10, sentry);
-                placeLootChest(roof, inv, level, chunkBox, random, 8, 0, 4, Direction.SOUTH);
-                spawnCourtier(inv, level, chunkBox, random, 10, 1, 8);
-                spawnWisp(inv, level, chunkBox, random, 6, 3, 8);
-            }
-        }
+        TowerBuilder.conicalAttic(roof, level, chunkBox, random);
     }
 
     public static void peakedAttic(FinalCastleRoof13PeakedComponent roof, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
-        StructurePieceInvoker inv = (StructurePieceInvoker) roof;
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
-        BlockState hangingLantern = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
-        BlockState shelf = Blocks.BOOKSHELF.defaultBlockState();
-        BlockState barrel = Blocks.BARREL.defaultBlockState();
-
-        for (int x : new int[]{5, 8, 11}) {
-            for (int y = 7; y <= 11; y++) {
-                placeIfAir(inv, level, chunkBox, x, y, 8, chain);
-            }
-            placeIfAir(inv, level, chunkBox, x, 6, 8, lamp);
-            placeIfAir(inv, level, chunkBox, x, 5, 8, hangingLantern);
-        }
-
-        if (!placeCornerColumn(inv, level, chunkBox, 8, 0, 8, chiseled, ModBlocks.STAR_ATLAS.get().defaultBlockState())) {
-            placeCornerColumn(inv, level, chunkBox, 6, 0, 8, chiseled, ModBlocks.STAR_ATLAS.get().defaultBlockState());
-        }
-        placeIfFloorAndAir(inv, level, chunkBox, 5, 0, 8, ModBlocks.EMBER_BRAZIER.get().defaultBlockState());
-        placeIfFloorAndAir(inv, level, chunkBox, 11, 0, 8, ModBlocks.EMBER_BRAZIER.get().defaultBlockState());
-        placeCornerColumn(inv, level, chunkBox, 4, 0, 6, chiseled, ModBlocks.MOTH_LANTERN.get().defaultBlockState());
-        placeCornerColumn(inv, level, chunkBox, 12, 0, 10, chiseled, ModBlocks.MOTH_LANTERN.get().defaultBlockState());
-        placeTallColumn(inv, level, chunkBox, 4, 0, 10, shelf, shelf, lamp);
-        placeTallColumn(inv, level, chunkBox, 12, 0, 6, shelf, shelf, lamp);
-        placeIfFloorAndAir(inv, level, chunkBox, 8, 0, 6, ModBlocks.SENTRY_FLOORBOARD.get().defaultBlockState());
-        for (int z : new int[]{7, 8, 9}) {
-            placeIfFloorAndAir(inv, level, chunkBox, 3, 0, z, barrel);
-            placeIfFloorAndAir(inv, level, chunkBox, 13, 0, z, barrel);
-        }
-        placeLootChest(roof, inv, level, chunkBox, random, 8, 0, 11, Direction.NORTH);
-        spawnSentinel(inv, level, chunkBox, random, 6, 1, 9, RuneColor.YELLOW);
+        TowerBuilder.peakedAttic(roof, level, chunkBox, random);
     }
 
     public static void crenellatedRoof(FinalCastleRoof13CrenellatedComponent roof, WorldGenLevel level, BoundingBox chunkBox, RandomSource random) {
-        StructurePieceInvoker inv = (StructurePieceInvoker) roof;
-        int max = roof.getBoundingBox().getXSpan() - 1;
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
-        BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
-        BlockState brazier = ModBlocks.EMBER_BRAZIER.get().defaultBlockState();
-        BlockState barrel = Blocks.BARREL.defaultBlockState();
-
-        for (int[] m : new int[][]{{2, 2}, {max - 2, 2}, {2, max - 2}, {max - 2, max - 2}}) {
-            placeIfFloorAndAir(inv, level, chunkBox, m[0], 3, m[1], lamp);
-        }
-
-        for (int[] c : new int[][]{{4, 4}, {max - 4, 4}, {4, max - 4}, {max - 4, max - 4}}) {
-            placeCornerColumn(inv, level, chunkBox, c[0], 0, c[1], chiseled, brazier);
-        }
-
-        if (max == 16) {
-            placeCornerColumn(inv, level, chunkBox, 8, 0, 12, chiseled, ModBlocks.ECHO_BELL.get().defaultBlockState());
-            placeCornerColumn(inv, level, chunkBox, 12, 0, 8, chiseled, ModBlocks.MOTH_LANTERN.get().defaultBlockState());
-            placeIfFloorAndAir(inv, level, chunkBox, 6, 0, 4, barrel);
-            placeIfFloorAndAir(inv, level, chunkBox, 10, 0, 4, barrel);
-            placeLootChest(roof, inv, level, chunkBox, random, 8, 0, 4, Direction.SOUTH);
-        }
+        TowerBuilder.crenellatedRoof(roof, level, chunkBox, random);
     }
 
 
-    private static boolean hasFloorAndAir(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, int lx, int floorY, int lz) {
+    static Direction localToWorld(StructurePieceInvoker inv, Direction localDir) {
+        BlockPos origin = inv.tfascension$worldPos(0, 0, 0).immutable();
+        BlockPos stepped = inv.tfascension$worldPos(localDir.getStepX(), 0, localDir.getStepZ()).immutable();
+        int dx = stepped.getX() - origin.getX();
+        int dz = stepped.getZ() - origin.getZ();
+        if (dx > 0) return Direction.EAST;
+        if (dx < 0) return Direction.WEST;
+        if (dz > 0) return Direction.SOUTH;
+        return Direction.NORTH;
+    }
+
+    static boolean isCastleDoor(BlockState state) {
+        return state.is(TFBlocks.YELLOW_CASTLE_DOOR.get())
+                || state.is(TFBlocks.BLUE_CASTLE_DOOR.get())
+                || state.is(TFBlocks.PINK_CASTLE_DOOR.get())
+                || state.is(TFBlocks.VIOLET_CASTLE_DOOR.get());
+    }
+
+    static boolean isDoorOrField(BlockState state) {
+        return isCastleDoor(state)
+                || state.is(TFBlocks.VIOLET_FORCE_FIELD.get())
+                || state.is(TFBlocks.PINK_FORCE_FIELD.get())
+                || state.is(TFBlocks.BLUE_FORCE_FIELD.get())
+                || state.is(TFBlocks.GREEN_FORCE_FIELD.get())
+                || state.is(TFBlocks.ORANGE_FORCE_FIELD.get())
+                || state.is(ModBlocks.RUNE_BARRIER.get())
+                || state.is(ModBlocks.DISSOLVED_FIELD.get());
+    }
+
+    static boolean isAdjacentToDoorOrField(WorldGenLevel level, BlockPos pos) {
+        for (Direction dir : Direction.Plane.HORIZONTAL) {
+            if (isDoorOrField(level.getBlockState(pos.relative(dir)))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean isValidWallBacking(WorldGenLevel level, BlockPos backPos, Direction faceTowardProp) {
+        BlockState state = level.getBlockState(backPos);
+        if (state.isAir() || isDoorOrField(state)) {
+            return false;
+        }
+        Block block = state.getBlock();
+        if (block instanceof StairBlock || block instanceof SlabBlock || block instanceof WallBlock
+                || block instanceof IronBarsBlock || state.is(ModBlocks.RUNE_LATTICE_GLASS.get())) {
+            return false;
+        }
+        return state.isFaceSturdy(level, backPos, faceTowardProp);
+    }
+
+    static boolean isNearDoor(WorldGenLevel level, BlockPos pos, int radius) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dz = -radius; dz <= radius; dz++) {
+                for (int dy = -2; dy <= 2; dy++) {
+                    cursor.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz);
+                    if (isDoorOrField(level.getBlockState(cursor))) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    static boolean isNearDoorOrStairs(WorldGenLevel level, BlockPos pos, int radius) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dz = -radius; dz <= radius; dz++) {
+                for (int dy = -1; dy <= 1; dy++) {
+                    cursor.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz);
+                    BlockState state = level.getBlockState(cursor);
+                    if (isDoorOrField(state) || state.getBlock() instanceof StairBlock) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    static boolean hasFloorAndAir(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, int lx, int floorY, int lz) {
         BlockPos floorPos = inv.tfascension$worldPos(lx, floorY, lz).immutable();
+        BlockState floorState = level.getBlockState(floorPos);
         return chunkBox.isInside(floorPos)
-                && level.getBlockState(floorPos).isFaceSturdy(level, floorPos, Direction.UP)
+                && !(floorState.getBlock() instanceof StairBlock)
+                && floorState.isFaceSturdy(level, floorPos, Direction.UP)
                 && level.getBlockState(floorPos.above()).isAir();
     }
 
-    private static boolean placeIfAir(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, int lx, int ly, int lz, BlockState state) {
+    static boolean placeIfAir(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, int lx, int ly, int lz, BlockState state) {
         BlockPos pos = inv.tfascension$worldPos(lx, ly, lz).immutable();
         if (chunkBox.isInside(pos) && level.getBlockState(pos).isAir()) {
-            inv.tfascension$placeBlock(level, state, lx, ly, lz, chunkBox);
+            level.setBlock(pos, state, Block.UPDATE_CLIENTS);
             return true;
         }
         return false;
     }
 
-    private static boolean placeIfFloorAndAir(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
-                                              int lx, int floorY, int lz, BlockState state) {
+    static boolean placeIfFloorAndAir(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                      int lx, int floorY, int lz, BlockState state) {
         if (hasFloorAndAir(inv, level, chunkBox, lx, floorY, lz)) {
-            inv.tfascension$placeBlock(level, state, lx, floorY + 1, lz, chunkBox);
+            BlockPos pos = inv.tfascension$worldPos(lx, floorY + 1, lz).immutable();
+            if (!isNearDoor(level, pos, 1)) {
+                level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean placeStair(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                              int lx, int ly, int lz, BlockState stairTemplate, Direction localFacing) {
+        BlockPos pos = inv.tfascension$worldPos(lx, ly, lz).immutable();
+        if (chunkBox.isInside(pos) && level.getBlockState(pos).isAir()) {
+            Direction worldFacing = localToWorld(inv, localFacing);
+            level.setBlock(pos, stairTemplate.setValue(StairBlock.FACING, worldFacing), Block.UPDATE_CLIENTS);
             return true;
         }
         return false;
     }
 
-    private static boolean placeCornerColumn(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
-                                             int lx, int floorY, int lz, BlockState base, BlockState top) {
+    static boolean placeSafeBookshelfColumn(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                            int lx, int floorY, int lz, int height, BlockState shelf) {
         BlockPos floorPos = inv.tfascension$worldPos(lx, floorY, lz).immutable();
-        if (chunkBox.isInside(floorPos)
-                && level.getBlockState(floorPos).isFaceSturdy(level, floorPos, Direction.UP)
-                && level.getBlockState(floorPos.above()).isAir()
-                && level.getBlockState(floorPos.above(2)).isAir()) {
-            inv.tfascension$placeBlock(level, base, lx, floorY + 1, lz, chunkBox);
-            inv.tfascension$placeBlock(level, top, lx, floorY + 2, lz, chunkBox);
-            return true;
+        BlockPos base = floorPos.above();
+        if (!chunkBox.isInside(base) || !level.getBlockState(floorPos).isFaceSturdy(level, floorPos, Direction.UP)) {
+            return false;
         }
-        return false;
+        if (isNearDoorOrStairs(level, base, 2)) {
+            return false;
+        }
+        for (int dy = 0; dy < height; dy++) {
+            BlockPos p = base.above(dy);
+            if (!chunkBox.isInside(p) || !level.getBlockState(p).isAir() || isNearDoor(level, p, 2)) {
+                return false;
+            }
+        }
+        for (int dy = 0; dy < height; dy++) {
+            level.setBlock(base.above(dy), shelf, Block.UPDATE_CLIENTS);
+        }
+        return true;
     }
 
-    private static boolean placeTallColumn(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
-                                           int lx, int floorY, int lz, BlockState b1, BlockState b2, BlockState b3) {
+    static boolean placeStatue(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                               int lx, int floorY, int lz, Block statueBlock, Direction localFacing, StatueRune rune) {
         BlockPos floorPos = inv.tfascension$worldPos(lx, floorY, lz).immutable();
-        if (chunkBox.isInside(floorPos)
-                && level.getBlockState(floorPos).isFaceSturdy(level, floorPos, Direction.UP)
-                && level.getBlockState(floorPos.above()).isAir()
-                && level.getBlockState(floorPos.above(2)).isAir()
-                && level.getBlockState(floorPos.above(3)).isAir()) {
-            inv.tfascension$placeBlock(level, b1, lx, floorY + 1, lz, chunkBox);
-            inv.tfascension$placeBlock(level, b2, lx, floorY + 2, lz, chunkBox);
-            inv.tfascension$placeBlock(level, b3, lx, floorY + 3, lz, chunkBox);
+        BlockPos pos = floorPos.above();
+        if (!chunkBox.isInside(pos)) {
+            return false;
+        }
+        BlockState floorState = level.getBlockState(floorPos);
+        if (floorState.getBlock() instanceof StairBlock || !floorState.isFaceSturdy(level, floorPos, Direction.UP)) {
+            return false;
+        }
+        if (!level.getBlockState(pos).isAir() || !level.getBlockState(pos.above()).isAir()) {
+            return false;
+        }
+        if (isNearDoorOrStairs(level, pos, 2)) {
+            return false;
+        }
+        Direction worldFacing = localToWorld(inv, localFacing);
+        if (!level.getBlockState(pos.relative(worldFacing)).isAir()) {
+            return false;
+        }
+        BlockState state = statueBlock.defaultBlockState()
+                .setValue(CastleStatueBlock.FACING, worldFacing)
+                .setValue(CastleStatueBlock.RUNE, rune);
+        level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+        return true;
+    }
+
+    static boolean placeWallStatue(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                   int lx, int ly, int lz, Block statueBlock, Direction localFacing, StatueRune rune) {
+        return placeWallStatue(inv, level, chunkBox, lx, ly, lz, statueBlock, localFacing, rune, false);
+    }
+
+    static boolean placeWallStatue(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                   int lx, int ly, int lz, Block statueBlock, Direction localFacing, StatueRune rune,
+                                   boolean allowCrossChunkWall) {
+        BlockPos pos = inv.tfascension$worldPos(lx, ly, lz).immutable();
+        BlockPos above = pos.above();
+        if (!chunkBox.isInside(pos) || !chunkBox.isInside(above)) {
+            return false;
+        }
+        if (!level.getBlockState(pos).isAir() || !level.getBlockState(above).isAir()) {
+            return false;
+        }
+        Direction worldFacing = localToWorld(inv, localFacing);
+        BlockPos backPos = pos.relative(worldFacing.getOpposite());
+        BlockPos frontPos = pos.relative(worldFacing);
+        if (chunkBox.isInside(backPos)) {
+            if (!isValidWallBacking(level, backPos, worldFacing) || !isValidWallBacking(level, backPos.above(), worldFacing)) {
+                return false;
+            }
+        } else if (!allowCrossChunkWall) {
+            return false;
+        }
+        if (!level.getBlockState(frontPos).isAir() || !level.getBlockState(frontPos.above()).isAir()) {
+            return false;
+        }
+        if (isNearDoor(level, pos, 1) || isNearDoor(level, backPos, 1)) {
+            return false;
+        }
+        BlockState state = statueBlock.defaultBlockState()
+                .setValue(CastleStatueBlock.FACING, worldFacing)
+                .setValue(CastleStatueBlock.RUNE, rune);
+        level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+        return true;
+    }
+
+    static boolean placeTapestry(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                 int lx, int lowerY, int lz, Block tapestryBlock, Direction localFacing) {
+        return placeTapestry(inv, level, chunkBox, lx, lowerY, lz, tapestryBlock, localFacing, false);
+    }
+
+    static boolean placeTapestry(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                 int lx, int lowerY, int lz, Block tapestryBlock, Direction localFacing,
+                                 boolean allowCrossChunkWall) {
+        BlockPos low = inv.tfascension$worldPos(lx, lowerY, lz).immutable();
+        BlockPos high = low.above();
+        if (!chunkBox.isInside(low) || !chunkBox.isInside(high)) {
+            return false;
+        }
+        if (!level.getBlockState(low).isAir() || !level.getBlockState(high).isAir()) {
+            return false;
+        }
+        Direction worldFacing = localToWorld(inv, localFacing);
+        Direction opp = worldFacing.getOpposite();
+        BlockPos backLow = low.relative(opp);
+        if (chunkBox.isInside(backLow)) {
+            if (!isValidWallBacking(level, backLow, worldFacing)
+                    || !isValidWallBacking(level, high.relative(opp), worldFacing)) {
+                return false;
+            }
+        } else if (!allowCrossChunkWall) {
+            return false;
+        }
+        if (!level.getBlockState(low.relative(worldFacing)).isAir()
+                || !level.getBlockState(high.relative(worldFacing)).isAir()) {
+            return false;
+        }
+        if (isNearDoor(level, low, 1) || isNearDoor(level, low.relative(opp), 1)) {
+            return false;
+        }
+        BlockState base = tapestryBlock.defaultBlockState().setValue(CastleTapestryBlock.FACING, worldFacing);
+        level.setBlock(low, base.setValue(CastleTapestryBlock.HALF, DoubleBlockHalf.LOWER), Block.UPDATE_CLIENTS);
+        level.setBlock(high, base.setValue(CastleTapestryBlock.HALF, DoubleBlockHalf.UPPER), Block.UPDATE_CLIENTS);
+        return true;
+    }
+
+    static boolean placeSconce(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                               int lx, int ly, int lz, Direction localFacing) {
+        return placeSconce(inv, level, chunkBox, lx, ly, lz, localFacing, false);
+    }
+
+    static boolean placeSconce(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                               int lx, int ly, int lz, Direction localFacing, boolean allowCrossChunkWall) {
+        BlockPos pos = inv.tfascension$worldPos(lx, ly, lz).immutable();
+        if (!chunkBox.isInside(pos) || !level.getBlockState(pos).isAir()) {
+            return false;
+        }
+        Direction worldFacing = localToWorld(inv, localFacing);
+        BlockPos backPos = pos.relative(worldFacing.getOpposite());
+        if (chunkBox.isInside(backPos)) {
+            if (!isValidWallBacking(level, backPos, worldFacing)) {
+                return false;
+            }
+        } else if (!allowCrossChunkWall) {
+            return false;
+        }
+        if (!level.getBlockState(pos.relative(worldFacing)).isAir()) {
+            return false;
+        }
+        if (isNearDoor(level, pos, 1) || isNearDoor(level, backPos, 1)) {
+            return false;
+        }
+        level.setBlock(pos, ModBlocks.GLOAM_SCONCE.get().defaultBlockState()
+                .setValue(GloamSconceBlock.FACING, worldFacing), Block.UPDATE_CLIENTS);
+        return true;
+    }
+
+    static boolean placeWeaponRack(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                   RandomSource random, int lx, int ly, int lz, Direction localFacing) {
+        return placeWeaponRack(inv, level, chunkBox, random, lx, ly, lz, localFacing, false);
+    }
+
+    static boolean placeWeaponRack(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                   RandomSource random, int lx, int ly, int lz, Direction localFacing,
+                                   boolean allowCrossChunkWall) {
+        BlockPos pos = inv.tfascension$worldPos(lx, ly, lz).immutable();
+        if (!chunkBox.isInside(pos) || !level.getBlockState(pos).isAir()) {
+            return false;
+        }
+        Direction worldFacing = localToWorld(inv, localFacing);
+        BlockPos backPos = pos.relative(worldFacing.getOpposite());
+        if (chunkBox.isInside(backPos)) {
+            if (!isValidWallBacking(level, backPos, worldFacing)) {
+                return false;
+            }
+        } else if (!allowCrossChunkWall) {
+            return false;
+        }
+        if (!level.getBlockState(pos.relative(worldFacing)).isAir()) {
+            return false;
+        }
+        if (isNearDoorOrStairs(level, pos, 2) || isNearDoor(level, backPos, 1)) {
+            return false;
+        }
+        BlockState state = ModBlocks.CASTLE_WEAPON_RACK.get().defaultBlockState()
+                .setValue(CastleWeaponRackBlock.FACING, worldFacing);
+        level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+        if (level.getBlockEntity(pos) instanceof CastleWeaponRackBlockEntity rack) {
+            if (random.nextFloat() < .35f) {
+                rack.setItem(0, rollRackWeapon(random));
+                if (random.nextFloat() < .3f) {
+                    rack.setItem(1, rollRackWeapon(random));
+                }
+            }
+        }
+        return true;
+    }
+
+    private static ItemStack rollRackWeapon(RandomSource random) {
+        int roll = random.nextInt(100);
+        if (roll < 22) return new ItemStack(TFItems.IRONWOOD_SWORD.get());
+        if (roll < 36) return new ItemStack(TFItems.IRONWOOD_AXE.get());
+        if (roll < 52) return new ItemStack(TFItems.STEELEAF_SWORD.get());
+        if (roll < 64) return new ItemStack(TFItems.STEELEAF_AXE.get());
+        if (roll < 78) return new ItemStack(TFItems.KNIGHTMETAL_SWORD.get());
+        if (roll < 86) return new ItemStack(TFItems.KNIGHTMETAL_AXE.get());
+        if (roll < 92) return new ItemStack(TFItems.TRIPLE_BOW.get());
+        if (roll < 96) return new ItemStack(TFItems.FIERY_SWORD.get());
+        if (roll < 99) return new ItemStack(ModItems.BELL_HAMMER.get());
+        return new ItemStack(ModItems.ECLIPSE_BLADE.get());
+    }
+
+    static boolean placeLadder(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                               int lx, int ly, int lz, Direction localFacing) {
+        BlockPos pos = inv.tfascension$worldPos(lx, ly, lz).immutable();
+        if (!chunkBox.isInside(pos) || !level.getBlockState(pos).isAir()) {
+            return false;
+        }
+        Direction worldFacing = localToWorld(inv, localFacing);
+        BlockPos backPos = pos.relative(worldFacing.getOpposite());
+        if (!chunkBox.isInside(backPos)) {
+            return false;
+        }
+        if (!isValidWallBacking(level, backPos, worldFacing)) {
+            return false;
+        }
+        level.setBlock(pos, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, worldFacing), Block.UPDATE_CLIENTS);
+        return true;
+    }
+
+    public static void pruneInvalidPropsInBox(WorldGenLevel level, BoundingBox pieceBox, BoundingBox chunkBox) {
+        int minX = Math.max(pieceBox.minX() - 1, chunkBox.minX() - 1);
+        int maxX = Math.min(pieceBox.maxX() + 1, chunkBox.maxX() + 1);
+        int minY = Math.max(pieceBox.minY() - 1, chunkBox.minY());
+        int maxY = Math.min(pieceBox.maxY() + 1, chunkBox.maxY());
+        int minZ = Math.max(pieceBox.minZ() - 1, chunkBox.minZ() - 1);
+        int maxZ = Math.min(pieceBox.maxZ() + 1, chunkBox.maxZ() + 1);
+        if (minX > maxX || minY > maxY || minZ > maxZ) {
+            return;
+        }
+        BlockState air = Blocks.AIR.defaultBlockState();
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                for (int y = minY; y <= maxY; y++) {
+                    cursor.set(x, y, z);
+                    if (!level.ensureCanWrite(cursor)) {
+                        continue;
+                    }
+                    BlockState state = level.getBlockState(cursor);
+                    if (state.isAir()) {
+                        continue;
+                    }
+                    Block b = state.getBlock();
+                    if (b instanceof GloamSconceBlock) {
+                        Direction facing = state.getValue(GloamSconceBlock.FACING);
+                        BlockPos back = cursor.relative(facing.getOpposite());
+                        boolean badBacking = isBackingFinalized(level, chunkBox, back)
+                                && !isValidWallBacking(level, back, facing);
+                        if (badBacking || isAdjacentToDoorOrField(level, cursor)) {
+                            level.setBlock(cursor, air, Block.UPDATE_CLIENTS);
+                        }
+                    } else if (b instanceof CastleTapestryBlock) {
+                        Direction facing = state.getValue(CastleTapestryBlock.FACING);
+                        BlockPos back = cursor.relative(facing.getOpposite());
+                        boolean badBacking = isBackingFinalized(level, chunkBox, back)
+                                && !isValidWallBacking(level, back, facing);
+                        if (badBacking || isAdjacentToDoorOrField(level, cursor)) {
+                            DoubleBlockHalf half = state.getValue(CastleTapestryBlock.HALF);
+                            BlockPos other = half == DoubleBlockHalf.LOWER ? cursor.above() : cursor.below();
+                            level.setBlock(cursor, air, Block.UPDATE_CLIENTS);
+                            if (level.ensureCanWrite(other) && level.getBlockState(other).getBlock() instanceof CastleTapestryBlock) {
+                                level.setBlock(other, air, Block.UPDATE_CLIENTS);
+                            }
+                        }
+                    } else if (b instanceof CastleStatueBlock statue) {
+                        Direction facing = state.getValue(CastleStatueBlock.FACING);
+                        if (statue.statueType().wallMounted) {
+                            BlockPos back = cursor.relative(facing.getOpposite());
+                            boolean badBacking = isBackingFinalized(level, chunkBox, back)
+                                    && (!isValidWallBacking(level, back, facing)
+                                    || !isValidWallBacking(level, back.above(), facing));
+                            if (badBacking || isAdjacentToDoorOrField(level, cursor)) {
+                                level.setBlock(cursor, air, Block.UPDATE_CLIENTS);
+                            }
+                        } else {
+                            BlockPos below = cursor.below();
+                            if (!level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)
+                                    || !level.getBlockState(cursor.relative(facing)).isAir()
+                                    || isAdjacentToDoorOrField(level, cursor)) {
+                                level.setBlock(cursor, air, Block.UPDATE_CLIENTS);
+                            }
+                        }
+                    } else if (b instanceof CastleWeaponRackBlock) {
+                        Direction facing = state.getValue(CastleWeaponRackBlock.FACING);
+                        BlockPos back = cursor.relative(facing.getOpposite());
+                        boolean badBacking = isBackingFinalized(level, chunkBox, back)
+                                && !isValidWallBacking(level, back, facing);
+                        if (badBacking || isAdjacentToDoorOrField(level, cursor)) {
+                            level.setBlock(cursor, air, Block.UPDATE_CLIENTS);
+                        }
+                    } else if (b instanceof SoulCageBlock) {
+                        boolean hanging = state.getValue(SoulCageBlock.HANGING);
+                        BlockPos support = hanging ? cursor.above() : cursor.below();
+                        if (level.getBlockState(support).isAir() || isAdjacentToDoorOrField(level, cursor)) {
+                            level.setBlock(cursor, air, Block.UPDATE_CLIENTS);
+                        }
+                    } else if (state.is(ModBlocks.CASTLE_URN.get())
+                            || state.is(ModBlocks.GLOAM_CANDELABRA.get())
+                            || state.is(ModBlocks.EMBER_BRAZIER.get())
+                            || state.is(ModBlocks.MOTH_LANTERN.get())
+                            || state.is(ModBlocks.GLOAM_BOOKSHELF.get())) {
+                        BlockPos below = cursor.below();
+                        if (level.getBlockState(below).isAir() || isAdjacentToDoorOrField(level, cursor)) {
+                            level.setBlock(cursor, air, Block.UPDATE_CLIENTS);
+                        }
+                    } else if (b instanceof CastleBannerBlock || b instanceof CastleDecorBlock || b instanceof LayeredPileBlock
+                            || b instanceof CastleRugBlock || b instanceof DisplayCaseBlock || state.is(ModBlocks.SUPPLY_CRATE.get())) {
+                        if (!state.canSurvive(level, cursor) || isAdjacentToDoorOrField(level, cursor)) {
+                            level.setBlock(cursor, air, Block.UPDATE_CLIENTS);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private static boolean isBackingFinalized(WorldGenLevel level, BoundingBox chunkBox, BlockPos back) {
+        if (chunkBox.isInside(back)) {
+            return true;
+        }
+        int cx = back.getX() >> 4;
+        int cz = back.getZ() >> 4;
+        return level.hasChunk(cx, cz)
+                && level.getChunk(cx, cz).getPersistedStatus().isOrAfter(ChunkStatus.FEATURES);
+    }
+
+    static boolean placeChronicleLectern(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                         int lx, int ly, int lz, Direction localFacing, int page) {
+        BlockPos pos = inv.tfascension$worldPos(lx, ly, lz).immutable();
+        if (!chunkBox.isInside(pos) || !level.getBlockState(pos).isAir()) {
+            return false;
+        }
+        Direction worldFacing = localToWorld(inv, localFacing);
+        BlockState state = ModBlocks.CHRONICLE_LECTERN.get().defaultBlockState()
+                .setValue(HorizontalDirectionalBlock.FACING, worldFacing)
+                .setValue(ChronicleLecternBlock.PAGE, page);
+        level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+        return true;
+    }
+
+    static boolean placeReliquary(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                  int lx, int floorY, int lz, Direction localFacing, SealedReliquaryBlock.Seal seal) {
+        if (!hasFloorAndAir(inv, level, chunkBox, lx, floorY, lz)) {
+            return false;
+        }
+        BlockPos pos = inv.tfascension$worldPos(lx, floorY + 1, lz).immutable();
+        if (isNearDoorOrStairs(level, pos, 1)) {
+            return false;
+        }
+        Direction worldFacing = localToWorld(inv, localFacing);
+        level.setBlock(pos, ModBlocks.SEALED_RELIQUARY.get().defaultBlockState()
+                .setValue(SealedReliquaryBlock.FACING, worldFacing)
+                .setValue(SealedReliquaryBlock.SEAL, seal), Block.UPDATE_CLIENTS);
+        return true;
+    }
+
+    static boolean replaceFloorIfCastleBrick(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                             int lx, int fy, int lz, BlockState replacement) {
+        BlockPos pos = inv.tfascension$worldPos(lx, fy, lz).immutable();
+        if (!chunkBox.isInside(pos)) {
+            return false;
+        }
+        BlockState existing = level.getBlockState(pos);
+        if (existing.is(TFBlocks.CASTLE_BRICK.get()) || existing.is(TFBlocks.THICK_CASTLE_BRICK.get())
+                || existing.is(TFBlocks.WORN_CASTLE_BRICK.get()) || existing.is(TFBlocks.CRACKED_CASTLE_BRICK.get())
+                || existing.is(TFBlocks.MOSSY_CASTLE_BRICK.get())) {
+            level.setBlock(pos, replacement, Block.UPDATE_CLIENTS);
             return true;
         }
         return false;
     }
 
-    private static void hangChandelier(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
-                                       int lx, int lz, int topY, int hubY) {
+    static boolean replaceFloorIfDeadrock(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                          int lx, int fy, int lz, BlockState replacement) {
+        BlockPos pos = inv.tfascension$worldPos(lx, fy, lz).immutable();
+        if (!chunkBox.isInside(pos)) {
+            return false;
+        }
+        BlockState existing = level.getBlockState(pos);
+        if (existing.is(TFBlocks.DEADROCK.get()) || existing.is(TFBlocks.CRACKED_DEADROCK.get())
+                || existing.is(TFBlocks.WEATHERED_DEADROCK.get())) {
+            level.setBlock(pos, replacement, Block.UPDATE_CLIENTS);
+            return true;
+        }
+        return false;
+    }
+
+    static boolean replaceWallWindow(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                     int lx, int ly, int lz, BlockState glass) {
+        BlockPos pos = inv.tfascension$worldPos(lx, ly, lz).immutable();
+        if (!chunkBox.isInside(pos)) {
+            return false;
+        }
+        BlockState existing = level.getBlockState(pos);
+        if (existing.is(TFBlocks.CASTLE_BRICK.get()) || existing.is(TFBlocks.THICK_CASTLE_BRICK.get())) {
+            level.setBlock(pos, glass, Block.UPDATE_CLIENTS);
+            return true;
+        }
+        return false;
+    }
+
+    static boolean placeCornerColumn(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                     int lx, int floorY, int lz, BlockState base, BlockState top) {
+        BlockPos floorPos = inv.tfascension$worldPos(lx, floorY, lz).immutable();
+        BlockPos pos = floorPos.above();
+        if (chunkBox.isInside(pos)
+                && !(level.getBlockState(floorPos).getBlock() instanceof StairBlock)
+                && level.getBlockState(floorPos).isFaceSturdy(level, floorPos, Direction.UP)
+                && level.getBlockState(pos).isAir()
+                && level.getBlockState(pos.above()).isAir()
+                && !isNearDoorOrStairs(level, pos, 1)) {
+            level.setBlock(pos, base, Block.UPDATE_CLIENTS);
+            level.setBlock(pos.above(), top, Block.UPDATE_CLIENTS);
+            return true;
+        }
+        return false;
+    }
+
+    static boolean placeTallColumn(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                   int lx, int floorY, int lz, BlockState b1, BlockState b2, BlockState b3) {
+        BlockPos floorPos = inv.tfascension$worldPos(lx, floorY, lz).immutable();
+        BlockPos pos = floorPos.above();
+        if (chunkBox.isInside(pos)
+                && !(level.getBlockState(floorPos).getBlock() instanceof StairBlock)
+                && level.getBlockState(floorPos).isFaceSturdy(level, floorPos, Direction.UP)
+                && level.getBlockState(pos).isAir()
+                && level.getBlockState(pos.above()).isAir()
+                && level.getBlockState(pos.above(2)).isAir()
+                && !isNearDoorOrStairs(level, pos, 2)) {
+            level.setBlock(pos, b1, Block.UPDATE_CLIENTS);
+            level.setBlock(pos.above(), b2, Block.UPDATE_CLIENTS);
+            level.setBlock(pos.above(2), b3, Block.UPDATE_CLIENTS);
+            return true;
+        }
+        return false;
+    }
+
+    static void hangChandelier(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                               int lx, int lz, int topY, int hubY) {
         BlockState chain = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Y);
-        BlockState chiseled = ModBlocks.CHISELED_GLOAM_BRICKS.get().defaultBlockState();
+        BlockState chiseled = TFBlocks.BOLD_CASTLE_BRICK_TILE.get().defaultBlockState();
         BlockState lamp = ModBlocks.DAWN_LAMP.get().defaultBlockState();
         BlockState hangingLantern = Blocks.SOUL_LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
         for (int y = topY; y > hubY; y--) {
@@ -957,20 +1041,28 @@ public final class CastlePlacer {
         }
     }
 
-    private static boolean placeLootChest(StructurePiece piece, StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
-                                          RandomSource random, int lx, int floorY, int lz, Direction localFacing) {
+    static boolean placeLootChest(StructurePiece piece, StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                  RandomSource random, int lx, int floorY, int lz, Direction localFacing) {
+        return placeLootChest(piece, inv, level, chunkBox, random, lx, floorY, lz, localFacing, KEEP_LOOT);
+    }
+
+    static boolean placeLootChest(StructurePiece piece, StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox,
+                                  RandomSource random, int lx, int floorY, int lz, Direction localFacing, ResourceKey<LootTable> lootTable) {
         BlockPos chestPos = inv.tfascension$worldPos(lx, floorY + 1, lz).immutable();
-        if (chunkBox.isInside(chestPos) && level.getBlockState(chestPos).isAir()
-                && level.getBlockState(chestPos.below()).isFaceSturdy(level, chestPos.below(), Direction.UP)) {
-            BlockState chest = Blocks.CHEST.defaultBlockState()
-                    .setValue(ChestBlock.FACING, piece.getRotation().rotate(localFacing));
-            level.setBlock(chestPos, chest, Block.UPDATE_CLIENTS);
-            if (level.getBlockEntity(chestPos) instanceof ChestBlockEntity cbe) {
-                cbe.setLootTable(KEEP_LOOT, random.nextLong());
-            }
-            return true;
+        if (!chunkBox.isInside(chestPos) || !level.getBlockState(chestPos).isAir()
+                || !level.getBlockState(chestPos.below()).isFaceSturdy(level, chestPos.below(), Direction.UP)) {
+            return false;
         }
-        return false;
+        if (isNearDoorOrStairs(level, chestPos, 1)) {
+            return false;
+        }
+        Direction worldFacing = localToWorld(inv, localFacing);
+        BlockState chest = Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, worldFacing);
+        level.setBlock(chestPos, chest, Block.UPDATE_CLIENTS);
+        if (level.getBlockEntity(chestPos) instanceof ChestBlockEntity cbe) {
+            cbe.setLootTable(lootTable, random.nextLong());
+        }
+        return true;
     }
 
     private static boolean isFlatLanding(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, int lx, int ly, int lz) {
@@ -1004,8 +1096,8 @@ public final class CastlePlacer {
         }
     }
 
-    private static boolean spawnSentinel(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, RandomSource random,
-                                         int lx, int ly, int lz, RuneColor color) {
+    static boolean spawnSentinel(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, RandomSource random,
+                                 int lx, int ly, int lz, RuneColor color) {
         BlockPos spawnPos = inv.tfascension$worldPos(lx, ly, lz).immutable();
         if (chunkBox.isInside(spawnPos) && level.getBlockState(spawnPos).isAir()
                 && level.getBlockState(spawnPos.above()).isAir()
@@ -1023,8 +1115,8 @@ public final class CastlePlacer {
         return false;
     }
 
-    private static boolean spawnFieldweaver(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, RandomSource random,
-                                            int lx, int ly, int lz, RuneColor color) {
+    static boolean spawnFieldweaver(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, RandomSource random,
+                                    int lx, int ly, int lz, RuneColor color) {
         BlockPos spawnPos = inv.tfascension$worldPos(lx, ly, lz).immutable();
         if (chunkBox.isInside(spawnPos) && level.getBlockState(spawnPos).isAir()
                 && level.getBlockState(spawnPos.above()).isAir()
@@ -1042,8 +1134,8 @@ public final class CastlePlacer {
         return false;
     }
 
-    private static boolean spawnCourtier(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, RandomSource random,
-                                         int lx, int ly, int lz) {
+    static boolean spawnCourtier(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, RandomSource random,
+                                 int lx, int ly, int lz) {
         BlockPos spawnPos = inv.tfascension$worldPos(lx, ly, lz).immutable();
         if (chunkBox.isInside(spawnPos) && level.getBlockState(spawnPos).isAir()
                 && level.getBlockState(spawnPos.above()).isAir()
@@ -1060,8 +1152,8 @@ public final class CastlePlacer {
         return false;
     }
 
-    private static boolean spawnWisp(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, RandomSource random,
-                                     int lx, int ly, int lz) {
+    static boolean spawnWisp(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, RandomSource random,
+                             int lx, int ly, int lz) {
         BlockPos spawnPos = inv.tfascension$worldPos(lx, ly, lz).immutable();
         if (chunkBox.isInside(spawnPos) && level.getBlockState(spawnPos).isAir()) {
             GloamWisp wisp = ModEntities.GLOAM_WISP.get().create(level.getLevel());
@@ -1069,6 +1161,56 @@ public final class CastlePlacer {
                 wisp.setPersistenceRequired();
                 wisp.moveTo(spawnPos.getX() + 0.5, spawnPos.getY() + 0.2, spawnPos.getZ() + 0.5, random.nextFloat() * 360f, 0f);
                 level.addFreshEntity(wisp);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean spawnChainWarden(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, RandomSource random,
+                                    int lx, int ly, int lz) {
+        BlockPos spawnPos = inv.tfascension$worldPos(lx, ly, lz).immutable();
+        if (chunkBox.isInside(spawnPos) && level.getBlockState(spawnPos).isAir()
+                && level.getBlockState(spawnPos.above()).isAir()
+                && level.getBlockState(spawnPos.above(2)).isAir()
+                && level.getBlockState(spawnPos.below()).isFaceSturdy(level, spawnPos.below(), Direction.UP)) {
+            ChainWarden warden = ModEntities.CHAIN_WARDEN.get().create(level.getLevel());
+            if (warden != null) {
+                warden.setPersistenceRequired();
+                warden.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, random.nextFloat() * 360f, 0f);
+                level.addFreshEntity(warden);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean spawnGloomCrawler(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, RandomSource random,
+                                     int lx, int ly, int lz) {
+        BlockPos spawnPos = inv.tfascension$worldPos(lx, ly, lz).immutable();
+        if (chunkBox.isInside(spawnPos) && level.getBlockState(spawnPos).isAir()
+                && level.getBlockState(spawnPos.below()).isFaceSturdy(level, spawnPos.below(), Direction.UP)) {
+            GloomCrawler crawler = ModEntities.GLOOM_CRAWLER.get().create(level.getLevel());
+            if (crawler != null) {
+                crawler.setPersistenceRequired();
+                crawler.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, random.nextFloat() * 360f, 0f);
+                level.addFreshEntity(crawler);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean spawnShackledWraith(StructurePieceInvoker inv, WorldGenLevel level, BoundingBox chunkBox, RandomSource random,
+                                       int lx, int ly, int lz) {
+        BlockPos spawnPos = inv.tfascension$worldPos(lx, ly, lz).immutable();
+        if (chunkBox.isInside(spawnPos) && level.getBlockState(spawnPos).isAir()
+                && level.getBlockState(spawnPos.above()).isAir()) {
+            ShackledWraith wraith = ModEntities.SHACKLED_WRAITH.get().create(level.getLevel());
+            if (wraith != null) {
+                wraith.setPersistenceRequired();
+                wraith.moveTo(spawnPos.getX() + 0.5, spawnPos.getY() + 0.3, spawnPos.getZ() + 0.5, random.nextFloat() * 360f, 0f);
+                level.addFreshEntity(wraith);
                 return true;
             }
         }

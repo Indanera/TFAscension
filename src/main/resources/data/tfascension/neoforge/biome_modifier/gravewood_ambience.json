@@ -1,0 +1,10 @@
+{
+  "type": "tfascension:ambience",
+  "biomes": "twilightforest:spooky_forest",
+  "particle": {
+    "type": "minecraft:white_ash"
+  },
+  "particle_probability": 0.006,
+  "additions_sound": "tfascension:ambient.gravewood.additions",
+  "additions_chance": 0.0111
+}

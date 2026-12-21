@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.indanera.tfascension.TFAscension;
+import net.indanera.tfascension.block.GreatBellBlock;
 import net.indanera.tfascension.block.GreatBellBlockEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -13,6 +14,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4f;
 
@@ -57,6 +59,10 @@ public final class GreatBellRenderer implements BlockEntityRenderer<GreatBellBlo
 
         pose.pushPose();
         pose.translate(0.5, 0.0, 0.5);
+        BlockState state = be.getBlockState();
+        if (state.hasProperty(GreatBellBlock.FACING)) {
+            pose.mulPose(Axis.YP.rotationDegrees(180f - state.getValue(GreatBellBlock.FACING).toYRot()));
+        }
 
         VertexConsumer slate = buffers.getBuffer(RenderType.entitySolid(SLATE));
         for (float cx : new float[]{-1.16f, 1.16f}) {

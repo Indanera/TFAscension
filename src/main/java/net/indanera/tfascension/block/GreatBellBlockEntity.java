@@ -224,4 +224,20 @@ public class GreatBellBlockEntity extends BlockEntity {
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null) {
+            OversizedBlocks.add(level, worldPosition);
+        }
+    }
+
+    @Override
+    public void setRemoved() {
+        if (level != null) {
+            OversizedBlocks.remove(level, worldPosition);
+        }
+        super.setRemoved();
+    }
 }

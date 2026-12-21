@@ -15,8 +15,6 @@ public final class ModDataGen {
 
         gen.addProvider(event.includeClient(), new ModBlockStates(out, files));
         gen.addProvider(event.includeClient(), new ModItemModels(out, files));
-        gen.addProvider(event.includeClient(), new ModLang.English(out));
-        gen.addProvider(event.includeClient(), new ModLang.Russian(out));
 
         gen.addProvider(event.includeServer(), new LootTableProvider(out, Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLoot::new, LootContextParamSets.BLOCK),

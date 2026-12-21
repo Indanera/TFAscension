@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "tfascension:block/writing_set",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "tfascension:block/writing_set"
+    },
+    "facing=south": {
+      "model": "tfascension:block/writing_set",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tfascension:block/writing_set",
+      "y": 270
+    }
+  }
+}

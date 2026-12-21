@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "twilightforest:fire_swamp",
+  "spawners": [
+    {
+      "type": "tfascension:cinder_newt",
+      "weight": 12,
+      "minCount": 2,
+      "maxCount": 4
+    }
+  ]
+}

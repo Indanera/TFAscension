@@ -30,9 +30,18 @@
           }
         ]
       }
+    },
+    "shared": {
+      "trigger": "minecraft:impossible"
     }
   },
   "rewards": {
     "experience": 500
-  }
+  },
+  "requirements": [
+    [
+      "killed",
+      "shared"
+    ]
+  ]
 }

@@ -33,9 +33,9 @@ public final class CastleSpawns {
                             spawn(ModEntities.FIELDWEAVER.get(), 6, 1, 1),
                             spawn(ModEntities.GLOAM_WISP.get(), 3, 1, 2)),
                     "2", List.of(
-                            spawn(ModEntities.HOLLOW_COURTIER.get(), 10, 1, 2),
-                            spawn(ModEntities.RUNE_SENTINEL.get(), 4, 1, 1),
-                            spawn(ModEntities.GLOAM_WISP.get(), 3, 1, 1)),
+                            spawn(ModEntities.GLOOM_CRAWLER.get(), 10, 1, 2),
+                            spawn(ModEntities.SHACKLED_WRAITH.get(), 8, 1, 2),
+                            spawn(ModEntities.CHAIN_WARDEN.get(), 5, 1, 1)),
                     "3", List.of(
                             spawn(ModEntities.HOLLOW_COURTIER.get(), 6, 1, 1))
             ), List.of(), List.of());

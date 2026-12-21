@@ -27,9 +27,9 @@ public class ChroniclePageItem extends Item {
         if (page == null) {
             return;
         }
-        tooltip.add(Component.translatable("chronicle.tfascension.page" + page + ".title").withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable("chronicle.tfascension.page" + page + ".title").withStyle(ChatFormatting.GRAY));
         for (int i = 1; i <= LINES; i++) {
-            tooltip.add(Component.translatable("chronicle.tfascension.page" + page + "." + i).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            tooltip.add(Component.translatable("chronicle.tfascension.page" + page + "." + i).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
         }
     }
 }

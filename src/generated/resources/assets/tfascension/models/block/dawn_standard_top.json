@@ -1,0 +1,7 @@
+{
+  "parent": "tfascension:block/castle_standard_top",
+  "textures": {
+    "cloth": "tfascension:block/dawn_standard_top",
+    "rod": "tfascension:block/castle_standard_rod"
+  }
+}

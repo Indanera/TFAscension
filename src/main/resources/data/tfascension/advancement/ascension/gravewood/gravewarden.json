@@ -1,0 +1,24 @@
+{
+  "parent": "tfascension:ascension/gravewood/laid_to_rest",
+  "display": {
+    "icon": {
+      "id": "tfascension:grave_lantern",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.tfascension.gravewarden"
+    },
+    "description": {
+      "translate": "advancement.tfascension.gravewarden.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

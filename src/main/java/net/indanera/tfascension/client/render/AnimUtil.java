@@ -39,11 +39,23 @@ final class AnimUtil {
         if (remaining <= 0f) return 0f;
         float t = Mth.clamp(1f - remaining, 0f, 1f);
         if (t < .22f) {
-            return Mth.lerp(easeOutCubic(t / .22f), 0f, -.32f);
+            return Mth.lerp(easeOutCubic(t / .22f), 0f, -.38f);
         } else if (t < .45f) {
-            return Mth.lerp(easeOutCubic((t - .22f) / .23f), -.32f, 1f);
+            return Mth.lerp(easeOutCubic((t - .22f) / .23f), -.38f, 1f);
         } else {
             return Mth.lerp(easeInOut((t - .45f) / .55f), 1f, 0f);
+        }
+    }
+
+    static float slashCurve(float remaining) {
+        if (remaining <= 0f) return 0f;
+        float t = Mth.clamp(1f - remaining, 0f, 1f);
+        if (t < .25f) {
+            return Mth.lerp(easeOutCubic(t / .25f), 0f, -1f);
+        } else if (t < .52f) {
+            return Mth.lerp(easeOutCubic((t - .25f) / .27f), -1f, 1f);
+        } else {
+            return Mth.lerp(easeInOut((t - .52f) / .48f), 1f, 0f);
         }
     }
 

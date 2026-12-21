@@ -2,15 +2,28 @@ package net.indanera.tfascension.registry;
 
 import net.indanera.tfascension.TFAscension;
 import net.indanera.tfascension.entity.Bellwarden;
+import net.indanera.tfascension.entity.BrambleStag;
+import net.indanera.tfascension.entity.ChainWarden;
+import net.indanera.tfascension.entity.CarrionCrow;
+import net.indanera.tfascension.entity.CinderNewt;
+import net.indanera.tfascension.entity.SporebackHedgehog;
 import net.indanera.tfascension.entity.Fieldweaver;
+import net.indanera.tfascension.entity.GlacierOwl;
 import net.indanera.tfascension.entity.GloamWisp;
 import net.indanera.tfascension.entity.Gloamsmith;
+import net.indanera.tfascension.entity.GloomCrawler;
+import net.indanera.tfascension.entity.GraveClod;
 import net.indanera.tfascension.entity.HollowCourtier;
 import net.indanera.tfascension.entity.HotBillet;
 import net.indanera.tfascension.entity.ImprisonedSoul;
+import net.indanera.tfascension.entity.LanternMoth;
+import net.indanera.tfascension.entity.LostSoul;
 import net.indanera.tfascension.entity.RegentBolt;
 import net.indanera.tfascension.entity.RuneSentinel;
 import net.indanera.tfascension.entity.RuneWard;
+import net.indanera.tfascension.entity.Scarecrow;
+import net.indanera.tfascension.entity.Sexton;
+import net.indanera.tfascension.entity.ShackledWraith;
 import net.indanera.tfascension.entity.TwilightRegent;
 import net.indanera.tfascension.entity.WovenShuttle;
 import net.minecraft.core.registries.Registries;
@@ -36,6 +49,15 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<HollowCourtier>> HOLLOW_COURTIER = ENTITIES.register("hollow_courtier",
             () -> EntityType.Builder.of(HollowCourtier::new, MobCategory.MONSTER).sized(.7f, 2.5f).eyeHeight(2.15f)
                     .clientTrackingRange(8).build("hollow_courtier"));
+    public static final DeferredHolder<EntityType<?>, EntityType<ChainWarden>> CHAIN_WARDEN = ENTITIES.register("chain_warden",
+            () -> EntityType.Builder.of(ChainWarden::new, MobCategory.MONSTER).sized(.95f, 2.55f).eyeHeight(2.15f)
+                    .clientTrackingRange(8).build("chain_warden"));
+    public static final DeferredHolder<EntityType<?>, EntityType<GloomCrawler>> GLOOM_CRAWLER = ENTITIES.register("gloom_crawler",
+            () -> EntityType.Builder.of(GloomCrawler::new, MobCategory.MONSTER).sized(1.1f, .85f).eyeHeight(.55f)
+                    .clientTrackingRange(8).build("gloom_crawler"));
+    public static final DeferredHolder<EntityType<?>, EntityType<ShackledWraith>> SHACKLED_WRAITH = ENTITIES.register("shackled_wraith",
+            () -> EntityType.Builder.of(ShackledWraith::new, MobCategory.MONSTER).sized(.75f, 1.95f).eyeHeight(1.55f)
+                    .clientTrackingRange(8).build("shackled_wraith"));
     public static final DeferredHolder<EntityType<?>, EntityType<ImprisonedSoul>> IMPRISONED_SOUL = ENTITIES.register("imprisoned_soul",
             () -> EntityType.Builder.of(ImprisonedSoul::new, MobCategory.MISC).sized(.8f, 1.3f).eyeHeight(1.0f)
                     .clientTrackingRange(8).build("imprisoned_soul"));
@@ -62,16 +84,60 @@ public final class ModEntities {
             () -> EntityType.Builder.<WovenShuttle>of(WovenShuttle::new, MobCategory.MISC).sized(.9f, .4f)
                     .clientTrackingRange(10).updateInterval(1).build("woven_shuttle"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<LanternMoth>> LANTERN_MOTH = ENTITIES.register("lantern_moth",
+            () -> EntityType.Builder.of(LanternMoth::new, MobCategory.CREATURE).sized(.7f, .55f).eyeHeight(.3f)
+                    .clientTrackingRange(8).build("lantern_moth"));
+    public static final DeferredHolder<EntityType<?>, EntityType<SporebackHedgehog>> SPOREBACK_HEDGEHOG = ENTITIES.register("sporeback_hedgehog",
+            () -> EntityType.Builder.of(SporebackHedgehog::new, MobCategory.CREATURE).sized(.75f, .62f).eyeHeight(.32f)
+                    .clientTrackingRange(8).build("sporeback_hedgehog"));
+    public static final DeferredHolder<EntityType<?>, EntityType<BrambleStag>> BRAMBLE_STAG = ENTITIES.register("bramble_stag",
+            () -> EntityType.Builder.of(BrambleStag::new, MobCategory.CREATURE).sized(1.05f, 1.65f).eyeHeight(1.45f)
+                    .clientTrackingRange(10).build("bramble_stag"));
+    public static final DeferredHolder<EntityType<?>, EntityType<CinderNewt>> CINDER_NEWT = ENTITIES.register("cinder_newt",
+            () -> EntityType.Builder.of(CinderNewt::new, MobCategory.CREATURE).sized(.85f, .5f).eyeHeight(.32f).fireImmune()
+                    .clientTrackingRange(8).build("cinder_newt"));
+    public static final DeferredHolder<EntityType<?>, EntityType<GlacierOwl>> GLACIER_OWL = ENTITIES.register("glacier_owl",
+            () -> EntityType.Builder.of(GlacierOwl::new, MobCategory.CREATURE).sized(.72f, .95f).eyeHeight(.78f)
+                    .clientTrackingRange(10).build("glacier_owl"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<CarrionCrow>> CARRION_CROW = ENTITIES.register("carrion_crow",
+            () -> EntityType.Builder.of(CarrionCrow::new, MobCategory.CREATURE).sized(.5f, .6f).eyeHeight(.45f)
+                    .clientTrackingRange(10).build("carrion_crow"));
+    public static final DeferredHolder<EntityType<?>, EntityType<LostSoul>> LOST_SOUL = ENTITIES.register("lost_soul",
+            () -> EntityType.Builder.of(LostSoul::new, MobCategory.AMBIENT).sized(.6f, 1.1f).eyeHeight(.8f).fireImmune()
+                    .clientTrackingRange(10).build("lost_soul"));
+    public static final DeferredHolder<EntityType<?>, EntityType<Scarecrow>> SCARECROW = ENTITIES.register("scarecrow",
+            () -> EntityType.Builder.of(Scarecrow::new, MobCategory.MONSTER).sized(.7f, 2.2f).eyeHeight(1.95f)
+                    .clientTrackingRange(10).build("scarecrow"));
+    public static final DeferredHolder<EntityType<?>, EntityType<Sexton>> SEXTON = ENTITIES.register("sexton",
+            () -> EntityType.Builder.of(Sexton::new, MobCategory.MONSTER).sized(.9f, 2.9f).eyeHeight(2.55f)
+                    .clientTrackingRange(10).build("sexton"));
+    public static final DeferredHolder<EntityType<?>, EntityType<GraveClod>> GRAVE_CLOD = ENTITIES.register("grave_clod",
+            () -> EntityType.Builder.<GraveClod>of(GraveClod::new, MobCategory.MISC).sized(.4f, .4f)
+                    .clientTrackingRange(6).updateInterval(10).build("grave_clod"));
+
     public static void attributes(EntityAttributeCreationEvent event) {
         event.put(RUNE_SENTINEL.get(), RuneSentinel.createAttributes().build());
         event.put(FIELDWEAVER.get(), Fieldweaver.createAttributes().build());
         event.put(GLOAM_WISP.get(), GloamWisp.createAttributes().build());
         event.put(HOLLOW_COURTIER.get(), HollowCourtier.createAttributes().build());
+        event.put(CHAIN_WARDEN.get(), ChainWarden.createAttributes().build());
+        event.put(GLOOM_CRAWLER.get(), GloomCrawler.createAttributes().build());
+        event.put(SHACKLED_WRAITH.get(), ShackledWraith.createAttributes().build());
         event.put(IMPRISONED_SOUL.get(), ImprisonedSoul.createAttributes().build());
         event.put(BELLWARDEN.get(), Bellwarden.createAttributes().build());
         event.put(GLOAMSMITH.get(), Gloamsmith.createAttributes().build());
         event.put(TWILIGHT_REGENT.get(), TwilightRegent.createAttributes().build());
         event.put(RUNE_WARD.get(), RuneWard.createAttributes().build());
+        event.put(LANTERN_MOTH.get(), LanternMoth.createAttributes().build());
+        event.put(SPOREBACK_HEDGEHOG.get(), SporebackHedgehog.createAttributes().build());
+        event.put(BRAMBLE_STAG.get(), BrambleStag.createAttributes().build());
+        event.put(CINDER_NEWT.get(), CinderNewt.createAttributes().build());
+        event.put(GLACIER_OWL.get(), GlacierOwl.createAttributes().build());
+        event.put(CARRION_CROW.get(), CarrionCrow.createAttributes().build());
+        event.put(LOST_SOUL.get(), LostSoul.createAttributes().build());
+        event.put(SCARECROW.get(), Scarecrow.createAttributes().build());
+        event.put(SEXTON.get(), Sexton.createAttributes().build());
     }
 
     private ModEntities() {}

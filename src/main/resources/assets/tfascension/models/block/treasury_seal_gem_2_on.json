@@ -1,0 +1,75 @@
+{
+  "textures": {
+    "gem": "tfascension:block/blue_rune_anchor"
+  },
+  "elements": [
+    {
+      "from": [
+        9.8,
+        15,
+        6.5
+      ],
+      "to": [
+        12.8,
+        16.4,
+        9.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#gem",
+          "uv": [
+            9.8,
+            6.5,
+            12.8,
+            9.5
+          ]
+        },
+        "up": {
+          "texture": "#gem",
+          "uv": [
+            9.8,
+            6.5,
+            12.8,
+            9.5
+          ]
+        },
+        "north": {
+          "texture": "#gem",
+          "uv": [
+            9.8,
+            14.6,
+            12.8,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#gem",
+          "uv": [
+            9.8,
+            14.6,
+            12.8,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#gem",
+          "uv": [
+            6.5,
+            14.6,
+            9.5,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#gem",
+          "uv": [
+            6.5,
+            14.6,
+            9.5,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

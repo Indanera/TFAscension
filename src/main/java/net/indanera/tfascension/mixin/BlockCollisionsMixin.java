@@ -4,14 +4,15 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.function.BiFunction;
+import net.indanera.tfascension.block.CastleStatueBlock;
 import net.indanera.tfascension.block.GreatBellBlock;
+import net.indanera.tfascension.block.OversizedBlocks;
 import net.indanera.tfascension.block.RegentThroneBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.SectionPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.BlockCollisions;
 import net.minecraft.world.level.CollisionGetter;
-import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -57,21 +58,20 @@ abstract class BlockCollisionsMixin<T> {
 
     @Unique
     private List<BlockPos> tfascension$findOversizedBlocks() {
-        List<BlockPos> candidates = new ArrayList<>();
-        for (int x = SectionPos.blockToSectionCoord(Mth.floor(box.minX - 2)); x <= SectionPos.blockToSectionCoord(Mth.floor(box.maxX + 2)); x++) {
-            for (int z = SectionPos.blockToSectionCoord(Mth.floor(box.minZ - 2)); z <= SectionPos.blockToSectionCoord(Mth.floor(box.maxZ + 2)); z++) {
-                if (collisionGetter.getChunkForCollisions(x, z) instanceof LevelChunk chunk) {
-                    chunk.getBlockEntities().forEach((pos, blockEntity) -> {
-                        if (pos.getY() + 5.05 < box.minY || pos.getY() > box.maxY || blockEntity.isRemoved()) {
-                            return;
-                        }
-                        var state = blockEntity.getBlockState();
-                        if ((state.getBlock() instanceof GreatBellBlock || state.getBlock() instanceof RegentThroneBlock)
-                                && (!state.hasLargeCollisionShape() || tfascension$outsideVanillaSearch(pos))) {
-                            candidates.add(pos);
-                        }
-                    });
-                }
+        if (!(collisionGetter instanceof Level level)) {
+            return List.of();
+        }
+        List<BlockPos> near = OversizedBlocks.near(level, box);
+        if (near.isEmpty()) {
+            return near;
+        }
+        List<BlockPos> candidates = new ArrayList<>(near.size());
+        for (BlockPos pos : near) {
+            var state = level.getBlockState(pos);
+            var b = state.getBlock();
+            if ((b instanceof GreatBellBlock || b instanceof RegentThroneBlock || b instanceof CastleStatueBlock)
+                    && (!state.hasLargeCollisionShape() || tfascension$outsideVanillaSearch(pos))) {
+                candidates.add(pos);
             }
         }
         return candidates;
