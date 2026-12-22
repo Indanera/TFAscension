@@ -31,10 +31,10 @@ abstract class BlockCollisionsMixin<T> {
     @Shadow @Final private AABB box;
     @Shadow @Final private CollisionContext context;
     @Shadow @Final private CollisionGetter collisionGetter;
-    @Shadow @Final private VoxelShape entityShape;
     @Shadow @Final private boolean onlySuffocatingBlocks;
     @Shadow @Final private BiFunction<BlockPos.MutableBlockPos, VoxelShape, T> resultProvider;
     @Unique private Iterator<BlockPos> tfascension$oversized;
+    @Unique private VoxelShape tfascension$boxShape;
 
     @Inject(method = "computeNext", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/BlockCollisions;endOfData()Ljava/lang/Object;"), cancellable = true)
@@ -45,11 +45,14 @@ abstract class BlockCollisionsMixin<T> {
         if (tfascension$oversized == null) {
             tfascension$oversized = tfascension$findOversizedBlocks().iterator();
         }
+        if (tfascension$boxShape == null && tfascension$oversized.hasNext()) {
+            tfascension$boxShape = Shapes.create(box);
+        }
         while (tfascension$oversized.hasNext()) {
             BlockPos pos = tfascension$oversized.next();
             VoxelShape shape = collisionGetter.getBlockState(pos).getCollisionShape(collisionGetter, pos, context)
                     .move(pos.getX(), pos.getY(), pos.getZ());
-            if (Shapes.joinIsNotEmpty(shape, entityShape, BooleanOp.AND)) {
+            if (Shapes.joinIsNotEmpty(shape, tfascension$boxShape, BooleanOp.AND)) {
                 cir.setReturnValue(resultProvider.apply(pos.mutable(), shape));
                 return;
             }
