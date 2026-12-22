@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "twilightforest:glacier",
+    "twilightforest:snowy_forest"
+  ],
+  "spawners": [
+    {
+      "type": "tfascension:glacier_owl",
+      "weight": 12,
+      "minCount": 1,
+      "maxCount": 3
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,soul=awaiting": {
+      "model": "tfascension:block/gravestone",
+      "y": 90
+    },
+    "facing=east,soul=none": {
+      "model": "tfascension:block/gravestone",
+      "y": 90
+    },
+    "facing=east,soul=rested": {
+      "model": "tfascension:block/gravestone_rested",
+      "y": 90
+    },
+    "facing=north,soul=awaiting": {
+      "model": "tfascension:block/gravestone"
+    },
+    "facing=north,soul=none": {
+      "model": "tfascension:block/gravestone"
+    },
+    "facing=north,soul=rested": {
+      "model": "tfascension:block/gravestone_rested"
+    },
+    "facing=south,soul=awaiting": {
+      "model": "tfascension:block/gravestone",
+      "y": 180
+    },
+    "facing=south,soul=none": {
+      "model": "tfascension:block/gravestone",
+      "y": 180
+    },
+    "facing=south,soul=rested": {
+      "model": "tfascension:block/gravestone_rested",
+      "y": 180
+    },
+    "facing=west,soul=awaiting": {
+      "model": "tfascension:block/gravestone",
+      "y": 270
+    },
+    "facing=west,soul=none": {
+      "model": "tfascension:block/gravestone",
+      "y": 270
+    },
+    "facing=west,soul=rested": {
+      "model": "tfascension:block/gravestone_rested",
+      "y": 270
+    }
+  }
+}

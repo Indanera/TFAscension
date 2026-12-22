@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tfascension:roasted_morel",
+    "tfascension:glimmer_nectar",
+    "minecraft:wheat",
+    "minecraft:egg"
+  ],
+  "result": {
+    "count": 2,
+    "id": "tfascension:honeyed_morel_tart"
+  }
+}

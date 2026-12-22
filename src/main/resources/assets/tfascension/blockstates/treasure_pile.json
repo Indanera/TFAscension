@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "layers=1": {
+      "model": "tfascension:block/treasure_pile_1"
+    },
+    "layers=2": {
+      "model": "tfascension:block/treasure_pile_2"
+    },
+    "layers=3": {
+      "model": "tfascension:block/treasure_pile_3"
+    },
+    "layers=4": {
+      "model": "tfascension:block/treasure_pile_4"
+    }
+  }
+}

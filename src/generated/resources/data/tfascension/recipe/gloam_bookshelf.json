@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:book",
+    "G": "tfascension:gloam_brick_slab"
+  },
+  "pattern": [
+    "GGG",
+    "BBB",
+    "GGG"
+  ],
+  "result": {
+    "id": "tfascension:gloam_bookshelf"
+  }
+}

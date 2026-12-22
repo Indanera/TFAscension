@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "tfascension:block/soul_cage"
+    },
+    "hanging=true": {
+      "model": "tfascension:block/soul_cage_hanging"
+    }
+  }
+}

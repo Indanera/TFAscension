@@ -4,7 +4,8 @@ Copyright (c) 2026 Indanera. All rights reserved.
 
 The following parts of Twilight Forest: Ascension are **not** covered by the LGPL. All rights to them are reserved:
 
-- textures and images: `src/main/resources/assets/tfascension/textures/**`, `src/main/resources/tfascension_logo.png`;
+- textures and images: `src/main/resources/assets/tfascension/textures/**`, `src/main/resources/tfascension_logo.png`,
+  `src/main/resources/assets/twilightforest/textures/map/decorations/final_castle.png`;
 - entity skins and glow sheets, wherever they are stored, and the generated mob model geometry they belong to;
 - structure templates: `src/main/resources/data/tfascension/structure/**`;
 - the lore texts of the Regent's Chronicle and the castle notes, in every language.

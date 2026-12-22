@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "tfascension:gloamsteel_fragment",
+    "G": "minecraft:glass"
+  },
+  "pattern": [
+    " F ",
+    "FGF",
+    " F "
+  ],
+  "result": {
+    "count": 4,
+    "id": "tfascension:rune_lattice_glass"
+  }
+}

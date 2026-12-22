@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=east": {
-      "model": "tfascension:block/regent_throne",
+      "model": "tfascension:block/regent_throne_particle",
       "y": 90
     },
     "facing=north": {
-      "model": "tfascension:block/regent_throne"
+      "model": "tfascension:block/regent_throne_particle"
     },
     "facing=south": {
-      "model": "tfascension:block/regent_throne",
+      "model": "tfascension:block/regent_throne_particle",
       "y": 180
     },
     "facing=west": {
-      "model": "tfascension:block/regent_throne",
+      "model": "tfascension:block/regent_throne_particle",
       "y": 270
     }
   }

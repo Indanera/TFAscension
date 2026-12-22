@@ -1,0 +1,139 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "tfascension:block/chiseled_gloam_bricks",
+    "gloam": "tfascension:block/chiseled_gloam_bricks",
+    "ivory": "tfascension:block/castle_ivory_trim",
+    "bronze": "tfascension:block/bell_bronze_block"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#gloam"
+        },
+        "up": {
+          "texture": "#gloam"
+        },
+        "north": {
+          "texture": "#gloam"
+        },
+        "south": {
+          "texture": "#gloam"
+        },
+        "west": {
+          "texture": "#gloam"
+        },
+        "east": {
+          "texture": "#gloam"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        11,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#ivory"
+        },
+        "up": {
+          "texture": "#ivory"
+        },
+        "north": {
+          "texture": "#ivory"
+        },
+        "south": {
+          "texture": "#ivory"
+        },
+        "west": {
+          "texture": "#ivory"
+        },
+        "east": {
+          "texture": "#ivory"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        11,
+        1
+      ],
+      "to": [
+        15,
+        14,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#gloam"
+        },
+        "up": {
+          "texture": "#gloam"
+        },
+        "north": {
+          "texture": "#gloam"
+        },
+        "south": {
+          "texture": "#gloam"
+        },
+        "west": {
+          "texture": "#gloam"
+        },
+        "east": {
+          "texture": "#gloam"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        14,
+        2
+      ],
+      "to": [
+        14,
+        15,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bronze"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "north": {
+          "texture": "#bronze"
+        },
+        "south": {
+          "texture": "#bronze"
+        },
+        "west": {
+          "texture": "#bronze"
+        },
+        "east": {
+          "texture": "#bronze"
+        }
+      }
+    }
+  ]
+}

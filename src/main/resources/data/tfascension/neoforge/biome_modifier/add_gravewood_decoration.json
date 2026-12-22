@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "twilightforest:spooky_forest",
+  "features": [
+    "tfascension:spider_nest",
+    "tfascension:patch_ghostcap"
+  ],
+  "step": "vegetal_decoration"
+}

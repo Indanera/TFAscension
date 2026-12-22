@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "tfascension:block/treasury_seal"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/treasury_seal_gem_0_on"
+      },
+      "when": {
+        "sigils": "1|2|3"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/treasury_seal_gem_0_off"
+      },
+      "when": {
+        "sigils": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/treasury_seal_gem_1_on"
+      },
+      "when": {
+        "sigils": "2|3"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/treasury_seal_gem_1_off"
+      },
+      "when": {
+        "sigils": "0|1"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/treasury_seal_gem_2_on"
+      },
+      "when": {
+        "sigils": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfascension:block/treasury_seal_gem_2_off"
+      },
+      "when": {
+        "sigils": "0|1|2"
+      }
+    }
+  ]
+}

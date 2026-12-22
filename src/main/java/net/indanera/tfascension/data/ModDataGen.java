@@ -8,8 +8,6 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public final class ModDataGen {
     public static void gather(GatherDataEvent.Client event) {
-        event.createProvider(ModLang.English::new);
-        event.createProvider(ModLang.Russian::new);
         event.createProvider((out, lookup) -> new LootTableProvider(out, Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLoot::new, LootContextParamSets.BLOCK),
                         new LootTableProvider.SubProviderEntry(ModEntityLoot::new, LootContextParamSets.ENTITY),

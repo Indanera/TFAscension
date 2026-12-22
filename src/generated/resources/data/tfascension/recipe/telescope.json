@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "B": "tfascension:bell_bronze_ingot",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " AB",
+    " BS",
+    "S S"
+  ],
+  "result": {
+    "id": "tfascension:telescope"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,seal=open": {
+      "model": "tfascension:block/sealed_reliquary_open",
+      "y": 90
+    },
+    "facing=east,seal=tower": {
+      "model": "tfascension:block/sealed_reliquary_tower",
+      "y": 90
+    },
+    "facing=east,seal=warden": {
+      "model": "tfascension:block/sealed_reliquary_warden",
+      "y": 90
+    },
+    "facing=north,seal=open": {
+      "model": "tfascension:block/sealed_reliquary_open"
+    },
+    "facing=north,seal=tower": {
+      "model": "tfascension:block/sealed_reliquary_tower"
+    },
+    "facing=north,seal=warden": {
+      "model": "tfascension:block/sealed_reliquary_warden"
+    },
+    "facing=south,seal=open": {
+      "model": "tfascension:block/sealed_reliquary_open",
+      "y": 180
+    },
+    "facing=south,seal=tower": {
+      "model": "tfascension:block/sealed_reliquary_tower",
+      "y": 180
+    },
+    "facing=south,seal=warden": {
+      "model": "tfascension:block/sealed_reliquary_warden",
+      "y": 180
+    },
+    "facing=west,seal=open": {
+      "model": "tfascension:block/sealed_reliquary_open",
+      "y": 270
+    },
+    "facing=west,seal=tower": {
+      "model": "tfascension:block/sealed_reliquary_tower",
+      "y": 270
+    },
+    "facing=west,seal=warden": {
+      "model": "tfascension:block/sealed_reliquary_warden",
+      "y": 270
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package net.indanera.tfascension.mixin.client;
 
+import net.indanera.tfascension.block.CastleStatueBlock;
 import net.indanera.tfascension.block.GreatBellBlock;
 import net.indanera.tfascension.block.RegentThroneBlock;
 import net.minecraft.client.player.LocalPlayer;
@@ -47,7 +48,8 @@ abstract class LocalPlayerPickMixin {
                 }
                 for (BlockEntity be : chunk.getBlockEntities().values()) {
                     BlockState state = be.getBlockState();
-                    if (!(state.getBlock() instanceof GreatBellBlock || state.getBlock() instanceof RegentThroneBlock)) {
+                    var b = state.getBlock();
+                    if (!(b instanceof GreatBellBlock || b instanceof RegentThroneBlock || b instanceof CastleStatueBlock)) {
                         continue;
                     }
                     BlockPos pos = be.getBlockPos();

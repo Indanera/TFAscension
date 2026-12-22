@@ -3,24 +3,41 @@ package net.indanera.tfascension.registry;
 import java.util.List;
 import java.util.function.Supplier;
 import net.indanera.tfascension.TFAscension;
+import net.indanera.tfascension.item.TooltipBlockItem;
 import net.indanera.tfascension.item.BellHammerItem;
+import net.indanera.tfascension.item.BrassTelescopeItem;
 import net.indanera.tfascension.item.ChroniclePageItem;
 import net.indanera.tfascension.item.DawnArmorItem;
+import net.indanera.tfascension.item.DawnDewVialItem;
 import net.indanera.tfascension.item.EclipseBladeItem;
 import net.indanera.tfascension.item.GloamsteelTier;
+import net.indanera.tfascension.item.GraveLanternItem;
 import net.indanera.tfascension.item.RegentKeyItem;
 import net.indanera.tfascension.item.RegentScepterItem;
 import net.indanera.tfascension.item.RegentTalismanItem;
+import net.indanera.tfascension.item.RegentTrophyItem;
 import net.indanera.tfascension.item.RuneBowItem;
+import net.indanera.tfascension.item.SextonSpadeItem;
+import net.indanera.tfascension.item.SimpleTooltipItem;
+import net.indanera.tfascension.item.TwilightFoodItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SmithingTemplateItem;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -38,6 +55,76 @@ public final class ModItems {
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<RegentTalismanItem> REGENT_TALISMAN = ITEMS.registerItem("regent_talisman", RegentTalismanItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+    public static final DeferredItem<RegentTrophyItem> REGENT_TROPHY = ITEMS.registerItem("regent_trophy",
+            properties -> new RegentTrophyItem(ModBlocks.REGENT_TROPHY.get(), ModBlocks.REGENT_WALL_TROPHY.get(), properties),
+            () -> new Item.Properties().rarity(Rarity.EPIC).fireResistant().equippableUnswappable(EquipmentSlot.HEAD)
+                    .useBlockDescriptionPrefix());
+    public static final DeferredItem<BrassTelescopeItem> TELESCOPE = ITEMS.registerItem("telescope",
+            properties -> new BrassTelescopeItem(ModBlocks.TELESCOPE.get(), properties),
+            () -> new Item.Properties().rarity(Rarity.UNCOMMON).useBlockDescriptionPrefix());
+
+    public static final DeferredItem<Item> WARDEN_KEY = ITEMS.registerItem("warden_key",
+            properties -> new SimpleTooltipItem(properties, "item.tfascension.warden_key.desc"),
+            () -> new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> TOWER_SIGIL = ITEMS.registerItem("tower_sigil",
+            properties -> new SimpleTooltipItem(properties, "item.tfascension.tower_sigil.desc"),
+            () -> new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+    public static final DeferredItem<Item> SOUL_SPARK = ITEMS.registerItem("soul_spark",
+            properties -> new SimpleTooltipItem(properties, "item.tfascension.soul_spark.desc"),
+            () -> new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+    public static final DeferredItem<DawnDewVialItem> DAWN_DEW_VIAL = ITEMS.registerItem("dawn_dew_vial", DawnDewVialItem::new,
+            () -> new Item.Properties().stacksTo(8).rarity(Rarity.RARE));
+
+    public static final DeferredItem<TwilightFoodItem> GLIMMER_NECTAR = food("glimmer_nectar", false, false,
+            () -> new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON),
+            new FoodProperties.Builder().nutrition(4).saturationModifier(0.7f).alwaysEdible().build(),
+            Consumables.defaultDrink().sound(SoundEvents.HONEY_DRINK),
+            new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 60, 0),
+            new MobEffectInstance(MobEffects.SPEED, 20 * 25, 0));
+    public static final DeferredItem<TwilightFoodItem> TWILIGHT_MOREL = food("twilight_morel", false, false,
+            Item.Properties::new,
+            new FoodProperties.Builder().nutrition(3).saturationModifier(0.4f).build(),
+            Consumables.defaultFood());
+    public static final DeferredItem<TwilightFoodItem> ROASTED_MOREL = food("roasted_morel", false, false,
+            Item.Properties::new,
+            new FoodProperties.Builder().nutrition(6).saturationModifier(0.8f).build(),
+            Consumables.defaultFood());
+    public static final DeferredItem<TwilightFoodItem> FOREST_DEW_STEW = food("forest_dew_stew", false, false,
+            () -> new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).usingConvertsTo(Items.BOWL),
+            new FoodProperties.Builder().nutrition(10).saturationModifier(1.0f).build(),
+            Consumables.defaultFood(),
+            new MobEffectInstance(MobEffects.REGENERATION, 20 * 12, 0),
+            new MobEffectInstance(MobEffects.RESISTANCE, 20 * 30, 0));
+    public static final DeferredItem<TwilightFoodItem> HONEYED_MOREL_TART = food("honeyed_morel_tart", false, false,
+            () -> new Item.Properties().rarity(Rarity.UNCOMMON),
+            new FoodProperties.Builder().nutrition(8).saturationModifier(0.9f).build(),
+            Consumables.defaultFood().consumeSeconds(0.8f),
+            new MobEffectInstance(MobEffects.ABSORPTION, 20 * 40, 0),
+            new MobEffectInstance(MobEffects.SPEED, 20 * 20, 0));
+    public static final DeferredItem<TwilightFoodItem> THORNBERRY = food("thornberry", true, false,
+            Item.Properties::new,
+            new FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).alwaysEdible().build(),
+            Consumables.defaultFood(),
+            new MobEffectInstance(MobEffects.RESISTANCE, 20 * 20, 0));
+    public static final DeferredItem<TwilightFoodItem> CINDER_PEPPER = food("cinder_pepper", false, false,
+            () -> new Item.Properties().fireResistant(),
+            new FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).alwaysEdible().build(),
+            Consumables.defaultFood(),
+            new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 35, 0),
+            new MobEffectInstance(MobEffects.SPEED, 20 * 20, 0));
+    public static final DeferredItem<TwilightFoodItem> FROSTBERRY = food("frostberry", false, true,
+            Item.Properties::new,
+            new FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).alwaysEdible().build(),
+            Consumables.defaultFood(),
+            new MobEffectInstance(MobEffects.ABSORPTION, 20 * 30, 0));
+    public static final DeferredItem<TwilightFoodItem> TWILIGHT_FEAST_SKEWER = food("twilight_feast_skewer", false, false,
+            () -> new Item.Properties().rarity(Rarity.RARE),
+            new FoodProperties.Builder().nutrition(12).saturationModifier(1.1f).build(),
+            Consumables.defaultFood(),
+            new MobEffectInstance(MobEffects.REGENERATION, 20 * 15, 0),
+            new MobEffectInstance(MobEffects.RESISTANCE, 20 * 45, 0),
+            new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 45, 0),
+            new MobEffectInstance(MobEffects.STRENGTH, 20 * 45, 0));
 
     public static final DeferredItem<SpawnEggItem> RUNE_SENTINEL_SPAWN_EGG = egg("rune_sentinel_spawn_egg", ModEntities.RUNE_SENTINEL);
     public static final DeferredItem<SpawnEggItem> TWILIGHT_REGENT_SPAWN_EGG = egg("twilight_regent_spawn_egg", ModEntities.TWILIGHT_REGENT);
@@ -69,6 +156,18 @@ public final class ModItems {
         return ITEMS.registerItem(name, SpawnEggItem::new, () -> new Item.Properties().spawnEgg(type.get()));
     }
 
+    private static DeferredItem<TwilightFoodItem> food(String name, boolean curePoison, boolean extinguishFire,
+                                                       Supplier<Item.Properties> base, FoodProperties food,
+                                                       Consumable.Builder use, MobEffectInstance... effects) {
+        if (effects.length > 0) {
+            use.onConsume(new ApplyStatusEffectsConsumeEffect(List.of(effects)));
+        }
+        Consumable consumable = use.build();
+        return ITEMS.registerItem(name,
+                properties -> new TwilightFoodItem(properties, "item.tfascension." + name + ".desc", curePoison, extinguishFire),
+                () -> base.get().food(food, consumable));
+    }
+
     private static SmithingTemplateItem template(Item.Properties properties) {
         var gray = ChatFormatting.GRAY;
         var blue = ChatFormatting.BLUE;
@@ -90,13 +189,33 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> FIELDWEAVER_SPAWN_EGG = egg("fieldweaver_spawn_egg", ModEntities.FIELDWEAVER);
     public static final DeferredItem<SpawnEggItem> GLOAM_WISP_SPAWN_EGG = egg("gloam_wisp_spawn_egg", ModEntities.GLOAM_WISP);
     public static final DeferredItem<SpawnEggItem> HOLLOW_COURTIER_SPAWN_EGG = egg("hollow_courtier_spawn_egg", ModEntities.HOLLOW_COURTIER);
+    public static final DeferredItem<SpawnEggItem> CHAIN_WARDEN_SPAWN_EGG = egg("chain_warden_spawn_egg", ModEntities.CHAIN_WARDEN);
+    public static final DeferredItem<SpawnEggItem> GLOOM_CRAWLER_SPAWN_EGG = egg("gloom_crawler_spawn_egg", ModEntities.GLOOM_CRAWLER);
+    public static final DeferredItem<SpawnEggItem> SHACKLED_WRAITH_SPAWN_EGG = egg("shackled_wraith_spawn_egg", ModEntities.SHACKLED_WRAITH);
     public static final DeferredItem<SpawnEggItem> BELLWARDEN_SPAWN_EGG = egg("bellwarden_spawn_egg", ModEntities.BELLWARDEN);
     public static final DeferredItem<SpawnEggItem> GLOAMSMITH_SPAWN_EGG = egg("gloamsmith_spawn_egg", ModEntities.GLOAMSMITH);
+    public static final DeferredItem<SpawnEggItem> LANTERN_MOTH_SPAWN_EGG = egg("lantern_moth_spawn_egg", ModEntities.LANTERN_MOTH);
+    public static final DeferredItem<SpawnEggItem> SPOREBACK_HEDGEHOG_SPAWN_EGG = egg("sporeback_hedgehog_spawn_egg", ModEntities.SPOREBACK_HEDGEHOG);
+    public static final DeferredItem<SpawnEggItem> BRAMBLE_STAG_SPAWN_EGG = egg("bramble_stag_spawn_egg", ModEntities.BRAMBLE_STAG);
+    public static final DeferredItem<SpawnEggItem> CINDER_NEWT_SPAWN_EGG = egg("cinder_newt_spawn_egg", ModEntities.CINDER_NEWT);
+    public static final DeferredItem<SpawnEggItem> GLACIER_OWL_SPAWN_EGG = egg("glacier_owl_spawn_egg", ModEntities.GLACIER_OWL);
+
+    public static final DeferredItem<SextonSpadeItem> SEXTON_SPADE = ITEMS.registerItem("sexton_spade", SextonSpadeItem::new,
+            () -> new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<GraveLanternItem> GRAVE_LANTERN = ITEMS.registerItem("grave_lantern", GraveLanternItem::new,
+            () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<SpawnEggItem> CARRION_CROW_SPAWN_EGG = egg("carrion_crow_spawn_egg", ModEntities.CARRION_CROW);
+    public static final DeferredItem<SpawnEggItem> LOST_SOUL_SPAWN_EGG = egg("lost_soul_spawn_egg", ModEntities.LOST_SOUL);
+    public static final DeferredItem<SpawnEggItem> SCARECROW_SPAWN_EGG = egg("scarecrow_spawn_egg", ModEntities.SCARECROW);
+    public static final DeferredItem<SpawnEggItem> SEXTON_SPAWN_EGG = egg("sexton_spawn_egg", ModEntities.SEXTON);
 
     static {
         for (var block : ModBlocks.BLOCKS.getEntries()) {
-            if (block != ModBlocks.DISSOLVED_FIELD && block != ModBlocks.RUNE_BARRIER) {
-                ITEMS.registerSimpleBlockItem(block);
+            if (block != ModBlocks.DISSOLVED_FIELD && block != ModBlocks.RUNE_BARRIER
+                    && block != ModBlocks.REGENT_TROPHY && block != ModBlocks.REGENT_WALL_TROPHY
+                    && block != ModBlocks.TELESCOPE) {
+                ITEMS.registerItem(block.getId().getPath(), p -> new TooltipBlockItem(block.get(), p),
+                        () -> new Item.Properties().useBlockDescriptionPrefix());
             }
         }
     }

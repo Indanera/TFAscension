@@ -30,8 +30,11 @@ public class HollowCourtier extends Monster {
     public static final int AMBUSH_TICKS = 40;
     public static final float AMBUSH_BONUS = .5f;
     private static final byte EVENT_THRUST = 4;
+    private static final byte EVENT_SLASH = 5;
+    private static final byte EVENT_BLINK = 6;
 
-    private int blinkCooldown = 60, thrustTicks;
+    private int blinkCooldown = 60, thrustTicks, slashTicks, blinkAnimTicks;
+    private boolean nextSlash = false;
 
     public HollowCourtier(EntityType<? extends HollowCourtier> type, Level level) {
         super(type, level);
@@ -69,7 +72,15 @@ public class HollowCourtier extends Monster {
     }
 
     public float thrustProgress(float partial) {
-        return thrustTicks <= 0 ? 0 : Math.max(0, (thrustTicks - partial) / 10f);
+        return thrustTicks <= 0 ? 0 : Math.max(0, (thrustTicks - partial) / 12f);
+    }
+
+    public float slashProgress(float partial) {
+        return slashTicks <= 0 ? 0 : Math.max(0, (slashTicks - partial) / 12f);
+    }
+
+    public float blinkProgress(float partial) {
+        return blinkAnimTicks <= 0 ? 0 : Math.max(0, (blinkAnimTicks - partial) / 12f);
     }
 
     @Override
@@ -84,8 +95,24 @@ public class HollowCourtier extends Monster {
         if (thrustTicks > 0) {
             thrustTicks--;
         }
-        if (level().isClientSide() && tickCount % 4 == 0) {
-            level().addParticle(ParticleTypes.SOUL, getRandomX(.5), getY() + random.nextDouble() * .4, getRandomZ(.5), 0, .02, 0);
+        if (slashTicks > 0) {
+            slashTicks--;
+        }
+        if (blinkAnimTicks > 0) {
+            blinkAnimTicks--;
+        }
+        if (level().isClientSide()) {
+            if (tickCount % (isAmbushing() ? 2 : 4) == 0) {
+                level().addParticle(ParticleTypes.SOUL, getRandomX(.5), getY() + random.nextDouble() * .45, getRandomZ(.5), 0, .025, 0);
+            }
+            if ((isAmbushing() || thrustTicks > 4 || slashTicks > 4) && tickCount % 2 == 0) {
+                Vec3 look = Vec3.directionFromRotation(0, yBodyRot);
+                level().addParticle(ParticleTypes.SOUL_FIRE_FLAME,
+                        getX() + look.x * 0.6 + (random.nextDouble() - 0.5) * 0.3,
+                        getY() + 1.25 + (random.nextDouble() - 0.5) * 0.3,
+                        getZ() + look.z * 0.6 + (random.nextDouble() - 0.5) * 0.3,
+                        0, 0.01, 0);
+            }
         }
     }
 
@@ -109,7 +136,9 @@ public class HollowCourtier extends Monster {
         yBodyRot = getYRot();
         yHeadRot = getYRot();
         entityData.set(AMBUSH, AMBUSH_TICKS);
+        level().broadcastEntityEvent(this, EVENT_BLINK);
         puff(from);
+        puff(position());
         playSound(ModSounds.HOLLOW_COURTIER_BLINK.get(), 1f, 1f);
         return true;
     }
@@ -122,9 +151,15 @@ public class HollowCourtier extends Monster {
 
     @Override
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
-        level().broadcastEntityEvent(this, EVENT_THRUST);
+        boolean ambushStrike = isAmbushing();
+        if (ambushStrike || !nextSlash) {
+            level().broadcastEntityEvent(this, EVENT_THRUST);
+        } else {
+            level().broadcastEntityEvent(this, EVENT_SLASH);
+        }
+        nextSlash = !nextSlash;
         boolean hit = super.doHurtTarget(serverLevel, target);
-        if (hit && isAmbushing() && target instanceof LivingEntity living) {
+        if (hit && ambushStrike && target instanceof LivingEntity living) {
             living.invulnerableTime = 0;
             living.hurtOrSimulate(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * AMBUSH_BONUS);
             entityData.set(AMBUSH, 0);
@@ -135,7 +170,13 @@ public class HollowCourtier extends Monster {
     @Override
     public void handleEntityEvent(byte id) {
         if (id == EVENT_THRUST) {
-            thrustTicks = 10;
+            thrustTicks = 12;
+            slashTicks = 0;
+        } else if (id == EVENT_SLASH) {
+            slashTicks = 12;
+            thrustTicks = 0;
+        } else if (id == EVENT_BLINK) {
+            blinkAnimTicks = 12;
         } else {
             super.handleEntityEvent(id);
         }
@@ -148,7 +189,9 @@ public class HollowCourtier extends Monster {
             Vec3 from = position();
             for (int i = 0; i < 8; i++) {
                 if (randomTeleport(getX() + (random.nextDouble() - .5) * 10, getY(), getZ() + (random.nextDouble() - .5) * 10, true)) {
+                    level().broadcastEntityEvent(this, EVENT_BLINK);
                     puff(from);
+                    puff(position());
                     playSound(ModSounds.HOLLOW_COURTIER_BLINK.get(), 1f, 1.2f);
                     break;
                 }

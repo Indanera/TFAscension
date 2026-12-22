@@ -1,6 +1,136 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "tfascension:item/regent_trophy"
-  }
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "none",
+        "model": {
+          "type": "minecraft:special",
+          "base": "tfascension:item/regent_trophy",
+          "model": {
+            "type": "tfascension:regent_trophy",
+            "display": "none"
+          }
+        }
+      },
+      {
+        "when": "thirdperson_lefthand",
+        "model": {
+          "type": "minecraft:special",
+          "base": "tfascension:item/regent_trophy",
+          "model": {
+            "type": "tfascension:regent_trophy",
+            "display": "thirdperson_lefthand"
+          }
+        }
+      },
+      {
+        "when": "thirdperson_righthand",
+        "model": {
+          "type": "minecraft:special",
+          "base": "tfascension:item/regent_trophy",
+          "model": {
+            "type": "tfascension:regent_trophy",
+            "display": "thirdperson_righthand"
+          }
+        }
+      },
+      {
+        "when": "firstperson_lefthand",
+        "model": {
+          "type": "minecraft:special",
+          "base": "tfascension:item/regent_trophy",
+          "model": {
+            "type": "tfascension:regent_trophy",
+            "display": "firstperson_lefthand"
+          }
+        }
+      },
+      {
+        "when": "firstperson_righthand",
+        "model": {
+          "type": "minecraft:special",
+          "base": "tfascension:item/regent_trophy",
+          "model": {
+            "type": "tfascension:regent_trophy",
+            "display": "firstperson_righthand"
+          }
+        }
+      },
+      {
+        "when": "head",
+        "model": {
+          "type": "minecraft:special",
+          "base": "tfascension:item/regent_trophy",
+          "model": {
+            "type": "tfascension:regent_trophy",
+            "display": "head"
+          }
+        }
+      },
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "twilightforest:item/major_boss_trophy"
+            },
+            {
+              "type": "minecraft:special",
+              "base": "tfascension:item/regent_trophy",
+              "model": {
+                "type": "tfascension:regent_trophy",
+                "display": "gui"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "when": "ground",
+        "model": {
+          "type": "minecraft:special",
+          "base": "tfascension:item/regent_trophy",
+          "model": {
+            "type": "tfascension:regent_trophy",
+            "display": "ground"
+          }
+        }
+      },
+      {
+        "when": "fixed",
+        "model": {
+          "type": "minecraft:special",
+          "base": "tfascension:item/regent_trophy",
+          "model": {
+            "type": "tfascension:regent_trophy",
+            "display": "fixed"
+          }
+        }
+      },
+      {
+        "when": "on_shelf",
+        "model": {
+          "type": "minecraft:special",
+          "base": "tfascension:item/regent_trophy",
+          "model": {
+            "type": "tfascension:regent_trophy",
+            "display": "on_shelf"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "tfascension:item/regent_trophy",
+      "model": {
+        "type": "tfascension:regent_trophy",
+        "display": "none"
+      }
+    }
+  },
+  "oversized_in_gui": true
 }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_roasted_morel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "tfascension:roasted_morel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "tfascension:honeyed_morel_tart"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_roasted_morel"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tfascension:honeyed_morel_tart"
+    ]
+  }
+}

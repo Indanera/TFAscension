@@ -1,0 +1,70 @@
+{
+  "parent": "tfascension:ascension/root",
+  "display": {
+    "icon": {
+      "id": "tfascension:stag_knight_statue",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.tfascension.statue_collector"
+    },
+    "description": {
+      "translate": "advancement.tfascension.statue_collector.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dawn_guardian": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "tfascension:dawn_guardian_statue" }] }
+    },
+    "stag_knight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "tfascension:stag_knight_statue" }] }
+    },
+    "twilight_owl": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "tfascension:twilight_owl_statue" }] }
+    },
+    "chained_pilgrim": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "tfascension:chained_pilgrim_statue" }] }
+    },
+    "forge_colossus": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "tfascension:forge_colossus_statue" }] }
+    },
+    "bell_seraph": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "tfascension:bell_seraph_statue" }] }
+    },
+    "wall_dawn_sentinel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "tfascension:wall_dawn_sentinel_statue" }] }
+    },
+    "wall_gargoyle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "tfascension:wall_gargoyle_statue" }] }
+    },
+    "wall_stag_herald": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "tfascension:wall_stag_herald_statue" }] }
+    }
+  },
+  "requirements": [
+    [
+      "dawn_guardian",
+      "stag_knight",
+      "twilight_owl",
+      "chained_pilgrim",
+      "forge_colossus",
+      "bell_seraph",
+      "wall_dawn_sentinel",
+      "wall_gargoyle",
+      "wall_stag_herald"
+    ]
+  ]
+}

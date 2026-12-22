@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "tfascension:block/bone_pile",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "tfascension:block/bone_pile"
+    },
+    "facing=south": {
+      "model": "tfascension:block/bone_pile",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tfascension:block/bone_pile",
+      "y": 270
+    }
+  }
+}

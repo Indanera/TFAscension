@@ -2,6 +2,7 @@ package net.indanera.tfascension.entity;
 
 import java.util.EnumSet;
 import javax.annotation.Nullable;
+import net.indanera.tfascension.castle.Awards;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -100,6 +101,21 @@ public abstract class CastleBoss extends Monster {
     @Override
     public boolean removeWhenFarAway(double distance) {
         return false;
+    }
+
+    @Nullable
+    protected String killAdvancement() {
+        return null;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        boolean wasDead = dead;
+        super.die(source);
+        String advancement = killAdvancement();
+        if (!wasDead && dead && advancement != null && !level().isClientSide()) {
+            Awards.shareKill(this, advancement);
+        }
     }
 
     @Override

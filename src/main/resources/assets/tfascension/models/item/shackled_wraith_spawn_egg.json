@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tfascension:item/shackled_wraith_spawn_egg"
+  }
+}

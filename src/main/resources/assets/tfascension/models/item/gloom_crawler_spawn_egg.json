@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tfascension:item/gloom_crawler_spawn_egg"
+  }
+}

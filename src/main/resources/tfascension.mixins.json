@@ -6,6 +6,7 @@
   "mixins": [
     "BlockCollisionsMixin",
     "ControlledSpawningStructureMixin",
+    "FinalCastleAfterPlaceMixin",
     "FinalCastleBridgeMixin",
     "FinalCastleDamagedTowerMixin",
     "FinalCastleDungeonEntranceMixin",
@@ -23,10 +24,14 @@
     "DungeonRoomInvoker",
     "LandmarkStructureMixin",
     "ProgressionStructureMixin",
-    "StructurePieceInvoker"
+    "StructurePieceInvoker",
+    "StructurePiecesBuilderMixin",
+    "TFStructureComponentOldMixin"
   ],
   "client": [
-    "client.LocalPlayerPickMixin"
+    "client.LocalPlayerPickMixin",
+    "client.TelescopeCameraMixin",
+    "client.TelescopeEntityTurnMixin"
   ],
   "injectors": {
     "defaultRequire": 1

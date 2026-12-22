@@ -1,0 +1,6 @@
+{
+  "parent": "tfascension:block/castle_tapestry_upper",
+  "textures": {
+    "cloth": "tfascension:block/dawn_tapestry_upper"
+  }
+}

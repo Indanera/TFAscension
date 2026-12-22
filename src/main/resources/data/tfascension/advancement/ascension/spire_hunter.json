@@ -1,0 +1,34 @@
+{
+  "parent": "tfascension:ascension/root",
+  "display": {
+    "icon": {
+      "id": "tfascension:tower_sigil",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.tfascension.spire_hunter"
+    },
+    "description": {
+      "translate": "advancement.tfascension.spire_hunter.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sigils": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tfascension:tower_sigil",
+            "count": {
+              "min": 3
+            }
+          }
+        ]
+      }
+    }
+  }
+}

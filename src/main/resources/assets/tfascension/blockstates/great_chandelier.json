@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "tfascension:block/great_chandelier",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "tfascension:block/great_chandelier"
+    },
+    "facing=south": {
+      "model": "tfascension:block/great_chandelier",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tfascension:block/great_chandelier",
+      "y": 270
+    }
+  }
+}
