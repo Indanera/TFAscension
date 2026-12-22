@@ -1,3 +1,4 @@
 {
-  "parent": "tfascension:block/regent_trophy"
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "front"
 }

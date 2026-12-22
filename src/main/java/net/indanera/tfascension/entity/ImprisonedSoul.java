@@ -1,6 +1,7 @@
 package net.indanera.tfascension.entity;
 
 import net.indanera.tfascension.castle.Awards;
+import net.indanera.tfascension.registry.ModItems;
 import net.indanera.tfascension.registry.ModSounds;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -21,6 +22,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public class ImprisonedSoul extends PathfinderMob {
@@ -70,6 +72,10 @@ public class ImprisonedSoul extends PathfinderMob {
     public void free(Player player) {
         int level = DawnBlessing.grant(player) + 1;
         Awards.award(player, Awards.FREED_SOUL);
+        ItemStack spark = new ItemStack(ModItems.SOUL_SPARK);
+        if (!player.getInventory().add(spark)) {
+            player.drop(spark, false);
+        }
         player.displayClientMessage(Component.translatable("message.tfascension.soul_freed", level), true);
         entityData.set(RISING, RISE_TICKS);
         setNoGravity(true);

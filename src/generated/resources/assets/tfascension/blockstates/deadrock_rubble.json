@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "layers=1": {
+      "model": "tfascension:block/deadrock_rubble_1"
+    },
+    "layers=2": {
+      "model": "tfascension:block/deadrock_rubble_2"
+    },
+    "layers=3": {
+      "model": "tfascension:block/deadrock_rubble_3"
+    },
+    "layers=4": {
+      "model": "tfascension:block/deadrock_rubble_4"
+    }
+  }
+}

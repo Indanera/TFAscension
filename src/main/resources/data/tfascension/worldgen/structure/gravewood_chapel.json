@@ -1,0 +1,8 @@
+{
+  "type": "tfascension:gravewood_ruin",
+  "layout": "chapel",
+  "biomes": "#tfascension:has_structure/gravewood",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

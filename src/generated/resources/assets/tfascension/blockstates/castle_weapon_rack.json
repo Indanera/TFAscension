@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "tfascension:block/castle_weapon_rack",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "tfascension:block/castle_weapon_rack"
+    },
+    "facing=south": {
+      "model": "tfascension:block/castle_weapon_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tfascension:block/castle_weapon_rack",
+      "y": 270
+    }
+  }
+}

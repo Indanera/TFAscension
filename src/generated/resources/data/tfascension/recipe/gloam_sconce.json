@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "tfascension:bell_bronze_ingot"
+    },
+    "F": {
+      "item": "tfascension:gloamsteel_fragment"
+    },
+    "T": {
+      "item": "minecraft:soul_torch"
+    }
+  },
+  "pattern": [
+    " T ",
+    " B ",
+    " F "
+  ],
+  "result": {
+    "count": 2,
+    "id": "tfascension:gloam_sconce"
+  }
+}

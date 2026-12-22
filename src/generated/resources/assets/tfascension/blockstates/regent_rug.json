@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,part=center": {
+      "model": "tfascension:block/regent_rug_center",
+      "y": 90
+    },
+    "facing=east,part=corner": {
+      "model": "tfascension:block/regent_rug_corner",
+      "y": 90
+    },
+    "facing=east,part=edge": {
+      "model": "tfascension:block/regent_rug_edge",
+      "y": 90
+    },
+    "facing=north,part=center": {
+      "model": "tfascension:block/regent_rug_center"
+    },
+    "facing=north,part=corner": {
+      "model": "tfascension:block/regent_rug_corner"
+    },
+    "facing=north,part=edge": {
+      "model": "tfascension:block/regent_rug_edge"
+    },
+    "facing=south,part=center": {
+      "model": "tfascension:block/regent_rug_center",
+      "y": 180
+    },
+    "facing=south,part=corner": {
+      "model": "tfascension:block/regent_rug_corner",
+      "y": 180
+    },
+    "facing=south,part=edge": {
+      "model": "tfascension:block/regent_rug_edge",
+      "y": 180
+    },
+    "facing=west,part=center": {
+      "model": "tfascension:block/regent_rug_center",
+      "y": 270
+    },
+    "facing=west,part=corner": {
+      "model": "tfascension:block/regent_rug_corner",
+      "y": 270
+    },
+    "facing=west,part=edge": {
+      "model": "tfascension:block/regent_rug_edge",
+      "y": 270
+    }
+  }
+}

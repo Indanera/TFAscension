@@ -11,6 +11,8 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
 public final class RegentBoltRenderer extends EntityRenderer<RegentBolt> {
@@ -29,42 +31,118 @@ public final class RegentBoltRenderer extends EntityRenderer<RegentBolt> {
     public void render(RegentBolt entity, float entityYaw, float partialTick, PoseStack pose,
                        MultiBufferSource buffers, int packedLight) {
         float t = entity.tickCount + partialTick;
+        RegentBolt.Kind kind = entity.kind();
         int cr, cg, cb;
-        switch (entity.kind()) {
-            case ICE -> { cr = 128; cg = 236; cb = 255; }
-            case VIOLET -> { cr = 204; cg = 128; cb = 255; }
-            default -> { cr = 112; cg = 255; cb = 148; }
+        switch (kind) {
+            case ICE -> { cr = 110; cg = 232; cb = 255; }
+            case VIOLET -> { cr = 204; cg = 116; cb = 255; }
+            case GOLD_SPEAR -> { cr = 255; cg = 216; cb = 92; }
+            case CRESCENT -> { cr = 255; cg = 200; cb = 82; }
+            case ECLIPSE -> { cr = 216; cg = 64; cb = 210; }
+            case LOOM -> {
+                int rgb = entity.runeColor().rgb();
+                cr = rgb >> 16 & 255;
+                cg = rgb >> 8 & 255;
+                cb = rgb & 255;
+            }
+            default -> { cr = 100; cg = 255; cb = 142; }
         }
 
         pose.pushPose();
-        pose.translate(0, 0.12, 0);
+        pose.translate(0, 0.14, 0);
         VertexConsumer vc = buffers.getBuffer(RenderType.eyes(TEX));
 
-        pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(t * 22f));
-        pose.mulPose(Axis.XP.rotationDegrees(t * 17f));
-        drawCube(pose, vc, 0.14f, 255, 255, 255);
-        pose.popPose();
+        if (kind == RegentBolt.Kind.CRESCENT) {
+            Vec3 vel = entity.getDeltaMovement();
+            float yaw = vel.horizontalDistanceSqr() > 1.0E-4
+                    ? (float) (Mth.atan2(-vel.x, vel.z) * Mth.RAD_TO_DEG)
+                    : entityYaw;
+            pose.mulPose(Axis.YP.rotationDegrees(-yaw));
+            for (int i = -4; i <= 4; i++) {
+                float frac = i / 4.0f;
+                float x = frac * 1.38f;
+                float z = -frac * frac * 0.55f + 0.2f;
+                float thick = 0.08f * (1.15f - Math.abs(frac) * 0.5f);
+                pose.pushPose();
+                pose.translate(x, 0.06, z);
+                pose.mulPose(Axis.YP.rotationDegrees(-frac * 32f));
+                drawBox(pose, vc, 0.22f, thick * 0.65f, 0.16f, cr, cg, cb);
+                drawBox(pose, vc, 0.16f, thick * 0.35f, 0.08f, 255, 250, 225);
+                pose.popPose();
+            }
+        } else if (kind == RegentBolt.Kind.GOLD_SPEAR) {
+            Vec3 vel = entity.getDeltaMovement();
+            if (vel.lengthSqr() > 1.0E-4) {
+                float yaw = (float) (Mth.atan2(vel.x, vel.z) * Mth.RAD_TO_DEG);
+                float pitch = (float) (Mth.atan2(vel.y, vel.horizontalDistance()) * Mth.RAD_TO_DEG);
+                pose.mulPose(Axis.YP.rotationDegrees(yaw));
+                pose.mulPose(Axis.XP.rotationDegrees(-pitch));
+            }
+            pose.mulPose(Axis.ZP.rotationDegrees(t * 28f));
+            drawBox(pose, vc, 0.10f, 0.10f, 0.62f, cr, cg, cb);
+            drawBox(pose, vc, 0.055f, 0.055f, 0.72f, 255, 255, 240);
+            pose.pushPose();
+            pose.translate(0, 0, -0.22);
+            pose.mulPose(Axis.ZP.rotationDegrees(45f));
+            drawBox(pose, vc, 0.22f, 0.22f, 0.08f, 215, 130, 255);
+            pose.popPose();
+        } else if (kind == RegentBolt.Kind.ECLIPSE) {
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(t * 26f));
+            pose.mulPose(Axis.XP.rotationDegrees(t * 19f));
+            drawBox(pose, vc, 0.16f, 0.16f, 0.16f, 255, 220, 255);
+            pose.popPose();
 
-        pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(-t * 15f));
-        pose.mulPose(Axis.ZP.rotationDegrees(45f + t * 13f));
-        drawCube(pose, vc, 0.24f, cr, cg, cb);
-        pose.popPose();
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(-t * 18f));
+            pose.mulPose(Axis.ZP.rotationDegrees(45f + t * 14f));
+            drawBox(pose, vc, 0.29f, 0.29f, 0.29f, cr, cg, cb);
+            pose.popPose();
+
+            pose.pushPose();
+            pose.mulPose(Axis.XP.rotationDegrees(45f - t * 20f));
+            pose.mulPose(Axis.YP.rotationDegrees(t * 20f));
+            drawBox(pose, vc, 0.34f, 0.07f, 0.34f, 255, 200, 90);
+            pose.popPose();
+        } else if (kind == RegentBolt.Kind.LOOM) {
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(t * 30f));
+            pose.mulPose(Axis.ZP.rotationDegrees(45f));
+            drawBox(pose, vc, 0.16f, 0.16f, 0.16f, 255, 255, 255);
+            pose.popPose();
+
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(-t * 22f));
+            pose.mulPose(Axis.XP.rotationDegrees(45f));
+            drawBox(pose, vc, 0.26f, 0.26f, 0.26f, cr, cg, cb);
+            pose.popPose();
+        } else {
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(t * 22f));
+            pose.mulPose(Axis.XP.rotationDegrees(t * 17f));
+            drawBox(pose, vc, 0.14f, 0.14f, 0.14f, 255, 255, 255);
+            pose.popPose();
+
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(-t * 15f));
+            pose.mulPose(Axis.ZP.rotationDegrees(45f + t * 13f));
+            drawBox(pose, vc, 0.24f, 0.24f, 0.24f, cr, cg, cb);
+            pose.popPose();
+        }
 
         pose.popPose();
         super.render(entity, entityYaw, partialTick, pose, buffers, packedLight);
     }
 
-    private static void drawCube(PoseStack pose, VertexConsumer vc, float s, int r, int g, int b) {
+    private static void drawBox(PoseStack pose, VertexConsumer vc, float sx, float sy, float sz, int r, int g, int b) {
         PoseStack.Pose p = pose.last();
         Matrix4f m = p.pose();
-        face(m, p, vc, -s, s, -s, -s, s, s, s, s, s, s, s, -s, r, g, b);
-        face(m, p, vc, -s, -s, s, -s, -s, -s, s, -s, -s, s, -s, s, r, g, b);
-        face(m, p, vc, -s, s, s, -s, -s, s, s, -s, s, s, s, s, r, g, b);
-        face(m, p, vc, s, s, -s, s, -s, -s, -s, -s, -s, -s, s, -s, r, g, b);
-        face(m, p, vc, s, s, s, s, -s, s, s, -s, -s, s, s, -s, r, g, b);
-        face(m, p, vc, -s, s, -s, -s, -s, -s, -s, -s, s, -s, s, s, r, g, b);
+        face(m, p, vc, -sx, sy, -sz, -sx, sy, sz, sx, sy, sz, sx, sy, -sz, r, g, b);
+        face(m, p, vc, -sx, -sy, sz, -sx, -sy, -sz, sx, -sy, -sz, sx, -sy, sz, r, g, b);
+        face(m, p, vc, -sx, sy, sz, -sx, -sy, sz, sx, -sy, sz, sx, sy, sz, r, g, b);
+        face(m, p, vc, sx, sy, -sz, sx, -sy, -sz, -sx, -sy, -sz, -sx, sy, -sz, r, g, b);
+        face(m, p, vc, sx, sy, sz, sx, -sy, sz, sx, -sy, -sz, sx, sy, -sz, r, g, b);
+        face(m, p, vc, -sx, sy, -sz, -sx, -sy, -sz, -sx, -sy, sz, -sx, sy, sz, r, g, b);
     }
 
     private static void face(Matrix4f m, PoseStack.Pose p, VertexConsumer vc,

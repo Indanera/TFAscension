@@ -17,7 +17,8 @@ final class ModEntityTags extends EntityTypeTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         tag(ModTags.CASTLE_GARRISON).add(ModEntities.RUNE_SENTINEL.get(), ModEntities.FIELDWEAVER.get(), ModEntities.GLOAM_WISP.get(),
-                ModEntities.HOLLOW_COURTIER.get(), ModEntities.BELLWARDEN.get(), ModEntities.GLOAMSMITH.get());
+                ModEntities.HOLLOW_COURTIER.get(), ModEntities.CHAIN_WARDEN.get(), ModEntities.GLOOM_CRAWLER.get(),
+                ModEntities.SHACKLED_WRAITH.get(), ModEntities.BELLWARDEN.get(), ModEntities.GLOAMSMITH.get());
         tag(ModTags.DAWN_BLESSING_WARDS).add(ModEntities.GLOAMSMITH.get());
     }
 }

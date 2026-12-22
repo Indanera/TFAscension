@@ -34,16 +34,16 @@ public final class RuneSentinelModel extends EntityModel<RuneSentinel> {
     private static LayerDefinition createLayer() {
         var mesh = new MeshDefinition();
         var root = mesh.getRoot();
-        var waistDef = root.addOrReplaceChild("Waist", CubeListBuilder.create().texOffs(32, 31).addBox(-5f, -1f, -3f, 10, 4, 6), PartPose.offset(0f, 8f, 0f));
-        waistDef.addOrReplaceChild("TassetR", CubeListBuilder.create().texOffs(48, 19).addBox(-1f, 0f, -3f, 1, 6, 6), PartPose.offsetAndRotation(-5f, 1f, 0f, 0f, 0f, 0.22f));
-        waistDef.addOrReplaceChild("TassetL", CubeListBuilder.create().texOffs(48, 19).mirror().addBox(0f, 0f, -3f, 1, 6, 6), PartPose.offsetAndRotation(5f, 1f, 0f, 0f, 0f, -0.22f));
+        var waistDef = root.addOrReplaceChild("Waist", CubeListBuilder.create().texOffs(32, 31).addBox(-5f, -1f, -3f, 10, 4, 6, new CubeDeformation(0.06f)), PartPose.offset(0f, 8f, 0f));
+        waistDef.addOrReplaceChild("TassetR", CubeListBuilder.create().texOffs(48, 19).addBox(-1f, 0f, -3f, 1, 6, 6, new CubeDeformation(-0.04f)), PartPose.offsetAndRotation(-5f, 1f, 0f, 0f, 0f, 0.22f));
+        waistDef.addOrReplaceChild("TassetL", CubeListBuilder.create().texOffs(48, 19).mirror().addBox(0f, 0f, -3f, 1, 6, 6, new CubeDeformation(-0.04f)), PartPose.offsetAndRotation(5f, 1f, 0f, 0f, 0f, -0.22f));
         var tabard1Def = waistDef.addOrReplaceChild("Tabard1", CubeListBuilder.create().texOffs(48, 42).addBox(-3f, 0f, -0.5f, 6, 6, 1), PartPose.offsetAndRotation(0f, 2f, -3.2f, -0.08f, 0f, 0f));
-        tabard1Def.addOrReplaceChild("Tabard2", CubeListBuilder.create().texOffs(62, 42).addBox(-3f, 0f, -0.5f, 6, 5, 1), PartPose.offsetAndRotation(0f, 6f, 0f, -0.06f, 0f, 0f));
+        tabard1Def.addOrReplaceChild("Tabard2", CubeListBuilder.create().texOffs(62, 42).addBox(-3f, 0f, -0.5f, 6, 5, 1, new CubeDeformation(-0.05f)), PartPose.offsetAndRotation(0f, 6f, 0f, -0.06f, 0f, 0f));
         root.addOrReplaceChild("LegR", CubeListBuilder.create().texOffs(84, 31).addBox(-2f, 0f, -2f, 4, 6, 4).texOffs(96, 0).addBox(-2.5f, 6f, -3f, 5, 8, 5).texOffs(114, 42).addBox(-2f, 5f, -3.5f, 4, 3, 1), PartPose.offset(-2.5f, 10f, 0f));
         root.addOrReplaceChild("LegL", CubeListBuilder.create().texOffs(84, 31).mirror().addBox(-2f, 0f, -2f, 4, 6, 4).texOffs(96, 0).mirror().addBox(-2.5f, 6f, -3f, 5, 8, 5).texOffs(114, 42).mirror().addBox(-2f, 5f, -3.5f, 4, 3, 1), PartPose.offset(2.5f, 10f, 0f));
         var torsoDef = root.addOrReplaceChild("Torso", CubeListBuilder.create().texOffs(0, 0).addBox(-6f, -14f, -4f, 12, 11, 8).texOffs(0, 42).addBox(-4f, -3f, -3f, 8, 3, 6).texOffs(28, 42).addBox(-4.5f, -13f, -5f, 9, 7, 1).texOffs(0, 51).addBox(-1.5f, -11.5f, -5.5f, 3, 3, 1), PartPose.offsetAndRotation(0f, 8f, 0f, 0.1f, 0f, 0f));
         torsoDef.addOrReplaceChild("Gorget", CubeListBuilder.create().texOffs(62, 19).addBox(-4.5f, -1f, -4.5f, 9, 2, 9), PartPose.offset(0f, -14f, 0f));
-        torsoDef.addOrReplaceChild("Head", CubeListBuilder.create().texOffs(60, 0).addBox(-3.5f, -8f, -3.5f, 7, 8, 7).texOffs(92, 42).addBox(-3f, -5.5f, -4.2f, 6, 4, 1).texOffs(100, 31).addBox(-0.5f, -11f, -3f, 1, 4, 6), PartPose.offset(0f, -14f, -0.5f));
+        torsoDef.addOrReplaceChild("Head", CubeListBuilder.create().texOffs(60, 0).addBox(-3.5f, -8f, -3.5f, 7, 8, 7, new CubeDeformation(0.05f)).texOffs(92, 42).addBox(-3f, -5.5f, -4.2f, 6, 4, 1).texOffs(100, 31).addBox(-0.5f, -11f, -3f, 1, 4, 6), PartPose.offset(0f, -14f, -0.5f));
         torsoDef.addOrReplaceChild("ShoulderR", CubeListBuilder.create().texOffs(0, 19).addBox(-4f, -2f, -4f, 6, 4, 8, new CubeDeformation(0.05f)).texOffs(98, 19).addBox(-4.5f, -1f, -3.5f, 1, 4, 7), PartPose.offsetAndRotation(-7f, -12f, 0f, 0f, 0f, 0.3f));
         var armRDef = torsoDef.addOrReplaceChild("ArmR", CubeListBuilder.create().texOffs(0, 31).addBox(-2f, 0f, -2f, 4, 7, 4).texOffs(28, 19).addBox(-2.5f, 7f, -2.5f, 5, 7, 5), PartPose.offset(-7.5f, -11f, 0f));
         torsoDef.addOrReplaceChild("ShoulderL", CubeListBuilder.create().texOffs(0, 19).mirror().addBox(-2f, -2f, -4f, 6, 4, 8, new CubeDeformation(0.05f)).texOffs(98, 19).mirror().addBox(3.5f, -1f, -3.5f, 1, 4, 7), PartPose.offsetAndRotation(7f, -12f, 0f, 0f, 0f, -0.3f));

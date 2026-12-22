@@ -40,6 +40,19 @@ builds on the castle Twilight Forest already generates and does not replace it.
   (lightning, frost or healing arrows).
 - **Regent's Key**: a harder rematch for servers.
 
+**The Gravewood** (Twilight Forest's Spooky Forest)
+- *Lost Souls* drift between the trees. Lead them to a gravestone that still waits (pale soul light) to lay them
+  to rest, for the Blessing of Dawn, experience and now and then a Soul Spark.
+- *Carrion Crows* scatter when you blunder in; feed them, or bring them a bone, and they bring you a trinket.
+- *Scarecrows* hang on their posts in the pumpkin patches. Once woken they only move while you aren't looking.
+- Scattered graves, open graves with a chest, gibbets, candle stumps, spider egg sacs that hatch, and Ghostcap
+  mushrooms. Falling ash and the occasional distant caw or creak, with thicker fog.
+- *Forsaken Mausoleum*: a stone tomb over a crypt.
+- *Sexton's Chapel*: a ruined chapel and bell tower above a churchyard, where **the Sexton** sleeps in the grave he dug.
+  He throws grave earth, burrows to come up under you, and raises the dead, who shield him; put them down first.
+  At half health the lights go out and he spreads rings of soulfire. He drops the **Sexton's Spade** and the
+  **Grave Lantern**, which lets you lead three souls at once and shows nearby graves that still wait.
+
 ## Fixes to Twilight Forest
 TF 4.8.3344 places the Final Castle's second dungeon level and forge room at the wrong x coordinate, often
 thousands of blocks away from the castle. Ascension corrects the coordinate. In castles that already generated

@@ -55,6 +55,80 @@ final class ModRecipes extends RecipeProvider {
                 .pattern(" I ").pattern("IGI").pattern(" I ")
                 .define('I', ModItems.BELL_BRONZE_INGOT.get()).define('G', Items.GLOWSTONE)
                 .unlockedBy("has_bronze", has(ModItems.BELL_BRONZE_INGOT.get())).save(out);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.GLOAM_BOOKSHELF.get())
+                .pattern("GGG").pattern("BBB").pattern("GGG")
+                .define('G', ModBlocks.GLOAM_BRICK_SLAB.get()).define('B', Items.BOOK)
+                .unlockedBy("has_bricks", has(ModBlocks.GLOAM_BRICKS.get())).save(out);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.GLOAM_CANDELABRA.get())
+                .pattern("C C").pattern("BBB").pattern(" B ")
+                .define('C', Items.CANDLE).define('B', ModItems.BELL_BRONZE_INGOT.get())
+                .unlockedBy("has_bronze", has(ModItems.BELL_BRONZE_INGOT.get())).save(out);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.GLOAM_SCONCE.get(), 2)
+                .pattern(" T ").pattern(" B ").pattern(" F ")
+                .define('T', Items.SOUL_TORCH).define('B', ModItems.BELL_BRONZE_INGOT.get()).define('F', ModItems.GLOAMSTEEL_FRAGMENT.get())
+                .unlockedBy("has_bronze", has(ModItems.BELL_BRONZE_INGOT.get())).save(out);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNE_LATTICE_GLASS.get(), 4)
+                .pattern(" F ").pattern("FGF").pattern(" F ")
+                .define('F', ModItems.GLOAMSTEEL_FRAGMENT.get()).define('G', Items.GLASS)
+                .unlockedBy("has_fragment", has(ModItems.GLOAMSTEEL_FRAGMENT.get())).save(out);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.CASTLE_WEAPON_RACK.get())
+                .pattern("B B").pattern("GGG").pattern("B B")
+                .define('B', ModItems.BELL_BRONZE_INGOT.get()).define('G', ModBlocks.GLOAM_BRICK_SLAB.get())
+                .unlockedBy("has_bricks", has(ModBlocks.GLOAM_BRICKS.get())).save(out);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.TELESCOPE.get())
+                .pattern(" AB").pattern(" BS").pattern("S S")
+                .define('A', Items.AMETHYST_SHARD)
+                .define('B', ModItems.BELL_BRONZE_INGOT.get())
+                .define('S', Items.STICK)
+                .unlockedBy("has_bronze", has(ModItems.BELL_BRONZE_INGOT.get())).save(out);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.REGENT_RUG.get(), 8)
+                .pattern("CCC").pattern("CNC").pattern("CCC")
+                .define('C', Items.PURPLE_CARPET).define('N', Items.GOLD_NUGGET)
+                .unlockedBy("has_purple_carpet", has(Items.PURPLE_CARPET)).save(out);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.DUSK_RUG.get(), 8)
+                .pattern("CCC").pattern("CNC").pattern("CCC")
+                .define('C', Items.BLUE_CARPET).define('N', Items.IRON_NUGGET)
+                .unlockedBy("has_blue_carpet", has(Items.BLUE_CARPET)).save(out);
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.TWILIGHT_MOREL.get()), RecipeCategory.FOOD,
+                        ModItems.ROASTED_MOREL.get(), 0.35f, 200)
+                .unlockedBy("has_morel", has(ModItems.TWILIGHT_MOREL.get()))
+                .save(out, TFAscension.id("roasted_morel_from_smelting"));
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.TWILIGHT_MOREL.get()), RecipeCategory.FOOD,
+                        ModItems.ROASTED_MOREL.get(), 0.35f, 100)
+                .unlockedBy("has_morel", has(ModItems.TWILIGHT_MOREL.get()))
+                .save(out, TFAscension.id("roasted_morel_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.TWILIGHT_MOREL.get()), RecipeCategory.FOOD,
+                        ModItems.ROASTED_MOREL.get(), 0.35f, 600)
+                .unlockedBy("has_morel", has(ModItems.TWILIGHT_MOREL.get()))
+                .save(out, TFAscension.id("roasted_morel_from_campfire"));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.FOREST_DEW_STEW.get())
+                .requires(Items.BOWL)
+                .requires(ModItems.TWILIGHT_MOREL.get())
+                .requires(ModItems.GLIMMER_NECTAR.get())
+                .requires(Items.BROWN_MUSHROOM)
+                .unlockedBy("has_morel", has(ModItems.TWILIGHT_MOREL.get()))
+                .save(out);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.HONEYED_MOREL_TART.get(), 2)
+                .requires(ModItems.ROASTED_MOREL.get())
+                .requires(ModItems.GLIMMER_NECTAR.get())
+                .requires(Items.WHEAT)
+                .requires(Items.EGG)
+                .unlockedBy("has_roasted_morel", has(ModItems.ROASTED_MOREL.get()))
+                .save(out);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.TWILIGHT_FEAST_SKEWER.get(), 2)
+                .requires(Items.STICK)
+                .requires(ModItems.ROASTED_MOREL.get())
+                .requires(ModItems.THORNBERRY.get())
+                .requires(ModItems.CINDER_PEPPER.get())
+                .requires(ModItems.FROSTBERRY.get())
+                .unlockedBy("has_cinder_pepper", has(ModItems.CINDER_PEPPER.get()))
+                .save(out);
+
         gear(out);
     }
 

@@ -55,6 +55,11 @@ public class Bellwarden extends CastleBoss {
     }
 
     @Override
+    protected String killAdvancement() {
+        return "ascension/bellwarden";
+    }
+
+    @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new StunnedGoal());

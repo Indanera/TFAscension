@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "tfascension:block/scroll_pile",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "tfascension:block/scroll_pile"
+    },
+    "facing=south": {
+      "model": "tfascension:block/scroll_pile",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tfascension:block/scroll_pile",
+      "y": 270
+    }
+  }
+}

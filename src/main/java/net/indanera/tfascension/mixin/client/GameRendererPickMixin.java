@@ -1,5 +1,6 @@
 package net.indanera.tfascension.mixin.client;
 
+import net.indanera.tfascension.block.CastleStatueBlock;
 import net.indanera.tfascension.block.GreatBellBlock;
 import net.indanera.tfascension.block.RegentThroneBlock;
 import net.minecraft.client.renderer.GameRenderer;
@@ -17,7 +18,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -47,7 +47,8 @@ abstract class GameRendererPickMixin {
                 }
                 for (BlockEntity be : chunk.getBlockEntities().values()) {
                     BlockState state = be.getBlockState();
-                    if (!(state.getBlock() instanceof GreatBellBlock || state.getBlock() instanceof RegentThroneBlock)) {
+                    var b = state.getBlock();
+                    if (!(b instanceof GreatBellBlock || b instanceof RegentThroneBlock || b instanceof CastleStatueBlock)) {
                         continue;
                     }
                     BlockPos pos = be.getBlockPos();

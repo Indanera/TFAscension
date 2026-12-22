@@ -12,6 +12,7 @@
     "ProjectileMixin",
     "SpawnPlacementsInvoker",
     "ControlledSpawningStructureMixin",
+    "FinalCastleAfterPlaceMixin",
     "FinalCastleBridgeMixin",
     "FinalCastleDamagedTowerMixin",
     "FinalCastleDungeonEntranceMixin",
@@ -29,10 +30,23 @@
     "DungeonRoomInvoker",
     "LandmarkStructureMixin",
     "ProgressionStructureMixin",
-    "StructurePieceInvoker"
+    "StructurePieceInvoker",
+    "StructurePiecesBuilderMixin",
+    "TFStructureComponentOldMixin",
+    "MobDespawnMixin",
+    "ServerLevelSoundMixin"
   ],
   "client": [
-    "client.GameRendererPickMixin"
+    "client.GameRendererPickMixin",
+    "client.TelescopeCameraMixin",
+    "client.TelescopeEntityTurnMixin",
+    "client.FogRendererMixin",
+    "client.TelescopeFovMixin",
+    "client.TelescopeFovModifierMixin",
+    "client.TelescopeGuiMixin",
+    "client.TelescopeHandMixin",
+    "client.TelescopeInputMixin",
+    "client.TelescopeScrollMixin"
   ],
   "injectors": {
     "defaultRequire": 1
