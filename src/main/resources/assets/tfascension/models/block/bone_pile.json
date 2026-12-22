@@ -1,0 +1,377 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "t": "tfascension:block/bone_pile",
+    "particle": "tfascension:block/bone_pile"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        10,
+        4.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            5,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            5,
+            4.5
+          ]
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            5,
+            4.5
+          ]
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            5,
+            4.5
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            5,
+            4.5
+          ]
+        },
+        "down": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            5,
+            4.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.5,
+          0,
+          7.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        13,
+        1.5,
+        3.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            12,
+            9.5
+          ]
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            12,
+            9.5
+          ]
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            12,
+            9.5
+          ]
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            12,
+            9.5
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            12,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            12,
+            9.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7,
+          0,
+          3
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        3,
+        0,
+        11
+      ],
+      "to": [
+        15,
+        1.5,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            12,
+            9.5
+          ]
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            12,
+            9.5
+          ]
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            12,
+            9.5
+          ]
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            12,
+            9.5
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            12,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#t",
+          "uv": [
+            0,
+            8,
+            12,
+            9.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          9,
+          0,
+          12
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        10,
+        0.03,
+        4
+      ],
+      "to": [
+        11.5,
+        1.47,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "uv": [
+            0,
+            10,
+            10,
+            11.5
+          ]
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            0,
+            10,
+            10,
+            11.5
+          ]
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            0,
+            10,
+            10,
+            11.5
+          ]
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            0,
+            10,
+            10,
+            11.5
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            0,
+            10,
+            10,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#t",
+          "uv": [
+            0,
+            10,
+            10,
+            11.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0.03,
+        8
+      ],
+      "to": [
+        6,
+        1,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#t",
+          "uv": [
+            0,
+            10,
+            6,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

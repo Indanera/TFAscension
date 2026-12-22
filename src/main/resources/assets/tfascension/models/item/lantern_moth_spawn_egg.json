@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tfascension:item/lantern_moth_spawn_egg"
+  }
+}

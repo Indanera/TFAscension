@@ -1,0 +1,20 @@
+{
+  "placement": {
+    "type": "twilightforest:avoid_landmark_grid",
+    "avoid_additional_structures": {
+      "twilightforest:hollow_tree": 1,
+      "twilightforest:camp": 2,
+      "twilightforest:fallen_trunk": 2
+    },
+    "salt": 846163020,
+    "separation": 12,
+    "spacing": 28,
+    "spread_type": "triangular"
+  },
+  "structures": [
+    {
+      "structure": "tfascension:gravewood_chapel",
+      "weight": 1
+    }
+  ]
+}

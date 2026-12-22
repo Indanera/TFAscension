@@ -50,6 +50,7 @@ public class AscensionMobRenderer<T extends Mob, M extends EntityModel<Ascension
     public void extractRenderState(T entity, AscensionRenderState<T> state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
         state.entity = entity;
+        state.partialTick = partialTicks;
         state.glow = glow == null ? 0 : glow.applyAsInt(entity);
     }
 
@@ -81,7 +82,7 @@ public class AscensionMobRenderer<T extends Mob, M extends EntityModel<Ascension
 
     public static int scaled(int rgb, float k) {
         k = Math.max(0, Math.min(1, k));
-        return 0xFF000000 | (int) ((rgb >> 16 & 255) * k) << 16 | (int) ((rgb >> 8 & 255) * k) << 8 | (int) ((rgb & 255) * k);
+        return (int) (255 * k) << 24 | rgb & 0xFFFFFF;
     }
 
     static final class GlowLayer<T extends Mob, M extends EntityModel<AscensionRenderState<T>>>

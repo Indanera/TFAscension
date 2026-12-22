@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "tfascension:block/telescope",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "tfascension:block/telescope"
+    },
+    "facing=south": {
+      "model": "tfascension:block/telescope",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tfascension:block/telescope",
+      "y": 270
+    }
+  }
+}

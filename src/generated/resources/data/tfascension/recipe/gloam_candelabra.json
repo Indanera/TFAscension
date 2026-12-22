@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "tfascension:bell_bronze_ingot",
+    "C": "minecraft:candle"
+  },
+  "pattern": [
+    "C C",
+    "BBB",
+    " B "
+  ],
+  "result": {
+    "id": "tfascension:gloam_candelabra"
+  }
+}

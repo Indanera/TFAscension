@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "tfascension:block/great_bell"
+      "model": "tfascension:block/great_bell_particle"
     }
   }
 }

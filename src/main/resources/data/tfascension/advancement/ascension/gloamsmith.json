@@ -30,6 +30,15 @@
           }
         ]
       }
+    },
+    "shared": {
+      "trigger": "minecraft:impossible"
     }
-  }
+  },
+  "requirements": [
+    [
+      "killed",
+      "shared"
+    ]
+  ]
 }

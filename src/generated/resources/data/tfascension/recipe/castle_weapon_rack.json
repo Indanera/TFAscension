@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "tfascension:bell_bronze_ingot",
+    "G": "tfascension:gloam_brick_slab"
+  },
+  "pattern": [
+    "B B",
+    "GGG",
+    "B B"
+  ],
+  "result": {
+    "id": "tfascension:castle_weapon_rack"
+  }
+}

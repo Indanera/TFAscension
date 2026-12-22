@@ -24,8 +24,10 @@ Twilight Forest content:
 - `src/main/resources/data/twilightforest/twilight/template_definition/final_castle/temp/bell_tower.json`,
   `gazebo.json` and `large_tower.json` are emptied, so Twilight Forest's placeholder templates are not used.
   Ascension's own templates take their place.
-- `src/main/resources/assets/twilightforest/lang/en_us.json` and `ru_ru.json` replace the title and description of
+- `src/main/resources/assets/twilightforest/lang/en_us.json`, `ru_ru.json`, `uk_ua.json` and `pl_pl.json` replace the title and description of
   Twilight Forest's `progression_end` advancement. The replacement text is Ascension's own.
+- `src/main/resources/assets/twilightforest/textures/map/decorations/final_castle.png` replaces the Final Castle icon
+  on Twilight Forest's magic maps. The image is Ascension's own drawing.
 
 Ascension's structure templates include the jigsaw connector settings (connector name and target, such as `twilightforest:final_castle/bridge`) of Twilight Forest's
 placeholder templates, so that Twilight Forest places them where its placeholders were. These templates contain no

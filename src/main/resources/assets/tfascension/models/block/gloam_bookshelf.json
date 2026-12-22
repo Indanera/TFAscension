@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "tfascension:block/gloam_bookshelf_top",
+    "side": "tfascension:block/gloam_bookshelf"
+  }
+}

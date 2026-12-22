@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "tfascension:twilight_morel",
+    "tfascension:glimmer_nectar",
+    "minecraft:brown_mushroom"
+  ],
+  "result": {
+    "id": "tfascension:forest_dew_stew"
+  }
+}

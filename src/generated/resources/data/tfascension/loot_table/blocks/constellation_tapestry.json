@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "tfascension:constellation_tapestry",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "half": "upper"
+              }
+            }
+          ],
+          "name": "tfascension:constellation_tapestry"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "tfascension:blocks/constellation_tapestry"
+}

@@ -210,7 +210,7 @@ public class GreatBellBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(ValueInput tag) {
         super.loadAdditional(tag);
-        tag.getLong("LastRung").ifPresent(v -> lastRung = v);
+        lastRung = tag.getLongOr("LastRung", lastRung);
         revealing = tag.getBooleanOr("Revealing", false);
     }
 
@@ -223,5 +223,21 @@ public class GreatBellBlockEntity extends BlockEntity {
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
+        if (level != null) {
+            OversizedBlocks.add(level, worldPosition);
+        }
+    }
+
+    @Override
+    public void setRemoved() {
+        if (level != null) {
+            OversizedBlocks.remove(level, worldPosition);
+        }
+        super.setRemoved();
     }
 }

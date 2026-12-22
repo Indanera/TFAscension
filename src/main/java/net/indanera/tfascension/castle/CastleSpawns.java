@@ -35,9 +35,9 @@ public final class CastleSpawns {
                             .add(spawn(ModEntities.FIELDWEAVER, 1, 1), 6)
                             .add(spawn(ModEntities.GLOAM_WISP, 1, 2), 3).build(),
                     "2", WeightedList.<SpawnerData>builder()
-                            .add(spawn(ModEntities.HOLLOW_COURTIER, 1, 2), 10)
-                            .add(spawn(ModEntities.RUNE_SENTINEL, 1, 1), 4)
-                            .add(spawn(ModEntities.GLOAM_WISP, 1, 1), 3).build(),
+                            .add(spawn(ModEntities.GLOOM_CRAWLER, 1, 2), 10)
+                            .add(spawn(ModEntities.SHACKLED_WRAITH, 1, 2), 8)
+                            .add(spawn(ModEntities.CHAIN_WARDEN, 1, 1), 5).build(),
                     "3", WeightedList.<SpawnerData>builder()
                             .add(spawn(ModEntities.HOLLOW_COURTIER, 1, 1), 6).build()
             ), WeightedList.of(), WeightedList.of());

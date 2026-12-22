@@ -2,5 +2,8 @@
   "parent": "minecraft:item/bow",
   "textures": {
     "layer0": "tfascension:item/rune_bow"
+  },
+  "display": {
+    "gui": {"translation": [0, -1, 0]}
   }
 }

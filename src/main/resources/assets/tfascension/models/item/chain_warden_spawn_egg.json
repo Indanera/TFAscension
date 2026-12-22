@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tfascension:item/chain_warden_spawn_egg"
+  }
+}
